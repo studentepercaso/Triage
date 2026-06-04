@@ -2730,6 +2730,14 @@ a {
   font-size: var(--fs-2xs);
 }
 
+/* Segnalamento iniziale del triage: griglia ordinata e responsiva */
+.triage-signalment {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+  gap: var(--sp-2);
+  margin-bottom: var(--sp-2);
+}
+
 /* Fieldset 'Metodo di conferma' e consenso: erano senza stile (rendering UA grezzo) */
 .triage-feedback__methods {
   border: 1px solid var(--border);

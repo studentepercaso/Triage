@@ -229,17 +229,70 @@
     <!-- Input triage — UNA SOLA RIGA -->
     <section class="triage-hero">
       <div class="triage-hero__inner">
-        <div class="triage-start-row">
-          <label class="field field--small">
-            <select id="triageSpecies" class="field__control field__control--lg">
+        <!-- Segnalamento iniziale: il triage si basa su questi dati -->
+        <div class="triage-signalment">
+          <label class="field">
+            <span class="field__label">Specie</span>
+            <select id="triageSpecies" class="field__control">
               <option value="dog" selected>Cane</option>
               <option value="cat">Gatto</option>
               <option value="all">Tutte</option>
             </select>
           </label>
+          <label class="field">
+            <span class="field__label">Età</span>
+            <select id="triageAge" class="field__control">
+              <option value="all" selected>Tutte</option>
+              <option value="young">Giovane</option>
+              <option value="adult">Adulto</option>
+              <option value="senior">Senior</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Sesso</span>
+            <select id="triageSex" class="field__control">
+              <option value="all" selected>Tutti</option>
+              <option value="male_intact">Maschio intero</option>
+              <option value="male_neutered">Maschio castrato</option>
+              <option value="female_intact">Femmina intera</option>
+              <option value="female_spayed">Femmina sterilizzata</option>
+              <option value="male">Maschio</option>
+              <option value="female">Femmina</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Taglia</span>
+            <select id="triageSize" class="field__control">
+              <option value="all" selected>Tutte</option>
+              <option value="toy">Toy (&lt;5 kg)</option>
+              <option value="small">Piccola (5-10 kg)</option>
+              <option value="medium">Media (10-25 kg)</option>
+              <option value="large">Grande (25-45 kg)</option>
+              <option value="giant">Gigante (&gt;45 kg)</option>
+            </select>
+          </label>
+          <label class="field">
+            <span class="field__label">Razza</span>
+            <input id="triageBreed" class="field__control" type="text"
+              placeholder="Es. Labrador, Persiano..." autocomplete="off" list="breedSuggestions" />
+            <datalist id="breedSuggestions">
+              <option value="Meticcio"><option value="Labrador Retriever"><option value="Golden Retriever">
+              <option value="Pastore Tedesco"><option value="Bulldog Francese"><option value="Beagle">
+              <option value="Barboncino"><option value="Rottweiler"><option value="Yorkshire Terrier">
+              <option value="Boxer"><option value="Dobermann"><option value="Cavalier King Charles">
+              <option value="Cocker Spaniel"><option value="Chihuahua"><option value="Shih Tzu">
+              <option value="Jack Russell Terrier"><option value="Alano"><option value="Cane Corso">
+              <option value="Maltese"><option value="Europeo (gatto)"><option value="Persiano">
+              <option value="Siamese"><option value="Maine Coon"><option value="Ragdoll">
+              <option value="British Shorthair"><option value="Bengala"><option value="Sphynx">
+            </datalist>
+          </label>
+        </div>
+        <div class="triage-start-row">
           <label class="field field--grow">
+            <span class="field__label">Sintomo principale</span>
             <input id="triageSymptom" class="field__control field__control--lg" type="search"
-              placeholder="Sintomo principale (es. vomito, tosse, zoppia...)" autocomplete="off" spellcheck="false" />
+              placeholder="es. vomito, tosse, zoppia..." autocomplete="off" spellcheck="false" />
           </label>
           <button class="btn btn--primary btn--lg" id="triageStartBtn" type="button">Avvia triage</button>
           <button class="btn btn--ghost" id="triageResetBtn" type="button">Reset</button>
@@ -257,58 +310,14 @@
           <button class="emergency-chip" data-query="paralisi arti posteriori">Paralisi acuta</button>
         </div>
 
-        <!-- Dettagli paziente — collassati -->
+        <!-- Altri dettagli — opzionali -->
         <details class="triage-advanced" id="triageAdvanced">
-          <summary class="triage-advanced__summary">Dettagli paziente (opzionale)</summary>
+          <summary class="triage-advanced__summary">Altri dettagli (opzionale)</summary>
           <div class="triage-advanced__body">
             <div class="controls__row">
               <label class="field field--small">
-                <span class="field__label">Età</span>
-                <select id="triageAge" class="field__control">
-                  <option value="all" selected>Tutte</option>
-                  <option value="young">Giovane</option>
-                  <option value="adult">Adulto</option>
-                  <option value="senior">Senior</option>
-                </select>
-              </label>
-              <label class="field field--small">
-                <span class="field__label">Sesso</span>
-                <select id="triageSex" class="field__control">
-                  <option value="all" selected>Tutti</option>
-                  <option value="male_intact">Maschio intero</option>
-                  <option value="male_neutered">Maschio castrato</option>
-                  <option value="female_intact">Femmina intera</option>
-                  <option value="female_spayed">Femmina sterilizzata</option>
-                  <option value="male">Maschio</option>
-                  <option value="female">Femmina</option>
-                </select>
-              </label>
-              <label class="field field--small">
-                <span class="field__label">Taglia</span>
-                <select id="triageSize" class="field__control">
-                  <option value="all" selected>Tutte</option>
-                  <option value="toy">Toy (&lt;5 kg)</option>
-                  <option value="small">Piccola (5-10 kg)</option>
-                  <option value="medium">Media (10-25 kg)</option>
-                  <option value="large">Grande (25-45 kg)</option>
-                  <option value="giant">Gigante (&gt;45 kg)</option>
-                </select>
-              </label>
-              <label class="field field--grow">
-                <span class="field__label">Razza</span>
-                <input id="triageBreed" class="field__control" type="text"
-                  placeholder="Es. Labrador, Persiano..." autocomplete="off" list="breedSuggestions" />
-                <datalist id="breedSuggestions">
-                  <option value="Meticcio"><option value="Labrador Retriever"><option value="Golden Retriever">
-                  <option value="Pastore Tedesco"><option value="Bulldog Francese"><option value="Beagle">
-                  <option value="Barboncino"><option value="Rottweiler"><option value="Yorkshire Terrier">
-                  <option value="Boxer"><option value="Dobermann"><option value="Cavalier King Charles">
-                  <option value="Cocker Spaniel"><option value="Chihuahua"><option value="Shih Tzu">
-                  <option value="Jack Russell Terrier"><option value="Alano"><option value="Cane Corso">
-                  <option value="Maltese"><option value="Europeo (gatto)"><option value="Persiano">
-                  <option value="Siamese"><option value="Maine Coon"><option value="Ragdoll">
-                  <option value="British Shorthair"><option value="Bengala"><option value="Sphynx">
-                </datalist>
+                <span class="field__label">Peso (kg)</span>
+                <input id="triageWeight" class="field__control" type="number" min="0" step="0.1" placeholder="es. 12" />
               </label>
             </div>
           </div>

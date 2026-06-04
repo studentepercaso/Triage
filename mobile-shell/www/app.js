@@ -7104,8 +7104,8 @@ function buildCaseClosureRecord() {
     age_bucket: snap.age_filter,
     age_months: ageMonthsFromPatient(patient),
     sex: snap.sex_filter,
-    breed: (patient.breed ?? "").toString(),
-    weight_bucket: weightBucketFromKg(patient.weight_kg),
+    breed: (patient.breed ?? $("triageBreed")?.value ?? "").toString(),
+    weight_bucket: weightBucketFromKg(patient.weight_kg || $("triageWeight")?.value),
     // quadro clinico normalizzato
     first_symptom: snap.first_symptom,
     present_symptoms: snap.present,
@@ -7803,7 +7803,7 @@ function runSearch(opts = {}) {
 
   $("suggestions").hidden = true;
 
-  const results = [];
+  let results = [];
   const sectionKey = getSectionKeyForSearch(state.section);
   let fallbackNote = "";
   const kindSortRank = (entry) => {
@@ -8486,6 +8486,8 @@ function moveActive(delta) {
 async function main() {
   installHandlers();
   applyRuntimePresentation();
+  // syncUiToState() imposta state.datasetUrl: DEVE precedere loadDatabase().
+  syncUiToState();
   // Avvia SUBITO il caricamento del dataset (contenuto principale): non farlo bloccare
   // dietro refresh pazienti/feedback/service worker.
   const dbReady = loadDatabase(state.datasetUrl);
@@ -8501,7 +8503,6 @@ async function main() {
   } else {
     setTriageFeedbackStatus("Modalita mobile/offline: feedback, pazienti e casi vengono salvati in locale sul dispositivo.", "info");
   }
-  syncUiToState();
 
   await dbReady; // dataset pronto -> render principale e focus
   $("queryInput").focus();
