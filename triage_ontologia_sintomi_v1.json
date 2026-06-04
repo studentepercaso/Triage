@@ -1,0 +1,1900 @@
+{
+  "version": "1.0.0",
+  "generated_at": "2026-06-01T21:35:07.512Z",
+  "source_db": "veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_farmaci_it_repair_full_linee_guida_web.json",
+  "phrase_aliases": [
+    {
+      "pattern": "\\bpu\\s*\\/\\s*pd\\b",
+      "flags": "g",
+      "replace_with": "poliuria polidipsia"
+    },
+    {
+      "pattern": "\\bpupd\\b",
+      "flags": "g",
+      "replace_with": "poliuria polidipsia"
+    },
+    {
+      "pattern": "\\bpoliuria\\s*\\/\\s*polidipsia\\b",
+      "flags": "g",
+      "replace_with": "poliuria polidipsia"
+    },
+    {
+      "pattern": "\\bpolidipsia\\s*\\/\\s*poliuria\\b",
+      "flags": "g",
+      "replace_with": "poliuria polidipsia"
+    },
+    {
+      "pattern": "\\bdimagrimento\\b",
+      "flags": "g",
+      "replace_with": "perdita_peso"
+    },
+    {
+      "pattern": "\\bcalo ponderale\\b",
+      "flags": "g",
+      "replace_with": "perdita_peso"
+    },
+    {
+      "pattern": "\\bperdita di peso\\b",
+      "flags": "g",
+      "replace_with": "perdita_peso"
+    },
+    {
+      "pattern": "\\bperde peso\\b",
+      "flags": "g",
+      "replace_with": "perdita_peso"
+    },
+    {
+      "pattern": "\\blesioni cutanee\\b",
+      "flags": "g",
+      "replace_with": "lesioni_cutanee"
+    },
+    {
+      "pattern": "\\blesioni circolari\\b",
+      "flags": "g",
+      "replace_with": "lesioni_circolari"
+    },
+    {
+      "pattern": "\\binfezioni ricorrenti\\b",
+      "flags": "g",
+      "replace_with": "infezioni_ricorrenti"
+    },
+    {
+      "pattern": "\\bappetito ridotto\\b",
+      "flags": "g",
+      "replace_with": "anoressia"
+    },
+    {
+      "pattern": "\\bscarso appetito\\b",
+      "flags": "g",
+      "replace_with": "anoressia"
+    },
+    {
+      "pattern": "\\bnon mangia\\b",
+      "flags": "g",
+      "replace_with": "anoressia"
+    },
+    {
+      "pattern": "\\bfeci molli\\b",
+      "flags": "g",
+      "replace_with": "diarrea"
+    },
+    {
+      "pattern": "\\bfeci liquide\\b",
+      "flags": "g",
+      "replace_with": "diarrea"
+    },
+    {
+      "pattern": "\\bscariche liquide\\b",
+      "flags": "g",
+      "replace_with": "diarrea"
+    },
+    {
+      "pattern": "\\bstanchezza\\b",
+      "flags": "g",
+      "replace_with": "letargia"
+    },
+    {
+      "pattern": "\\babbattimento\\b",
+      "flags": "g",
+      "replace_with": "letargia"
+    },
+    {
+      "pattern": "\\bapatia\\b",
+      "flags": "g",
+      "replace_with": "letargia"
+    },
+    {
+      "pattern": "\\bbeve molto\\b",
+      "flags": "g",
+      "replace_with": "polidipsia"
+    },
+    {
+      "pattern": "\\baumentata sete\\b",
+      "flags": "g",
+      "replace_with": "polidipsia"
+    },
+    {
+      "pattern": "\\burina molto\\b",
+      "flags": "g",
+      "replace_with": "poliuria"
+    },
+    {
+      "pattern": "\\bminzione frequente\\b",
+      "flags": "g",
+      "replace_with": "poliuria"
+    },
+    {
+      "pattern": "\\brespiro rapido\\b",
+      "flags": "g",
+      "replace_with": "tachipnea"
+    },
+    {
+      "pattern": "\\brespirazione rapida\\b",
+      "flags": "g",
+      "replace_with": "tachipnea"
+    },
+    {
+      "pattern": "\\bdeperimento\\b",
+      "flags": "g",
+      "replace_with": "letargia"
+    },
+    {
+      "pattern": "\\bdifficolta respiratoria\\b",
+      "flags": "g",
+      "replace_with": "dispnea"
+    },
+    {
+      "pattern": "\\brespiro affannoso\\b",
+      "flags": "g",
+      "replace_with": "dispnea"
+    },
+    {
+      "pattern": "\\brespiro rumoroso\\b",
+      "flags": "g",
+      "replace_with": "dispnea"
+    },
+    {
+      "pattern": "\\btachipnea\\b",
+      "flags": "g",
+      "replace_with": "respirazione"
+    },
+    {
+      "pattern": "\\bsangue nelle urine\\b",
+      "flags": "g",
+      "replace_with": "ematuria"
+    },
+    {
+      "pattern": "\\burine con sangue\\b",
+      "flags": "g",
+      "replace_with": "ematuria"
+    },
+    {
+      "pattern": "\\bdifficolta a urinare\\b",
+      "flags": "g",
+      "replace_with": "stranguria disuria urina"
+    },
+    {
+      "pattern": "\\bsforzo a urinare\\b",
+      "flags": "g",
+      "replace_with": "stranguria disuria urina"
+    },
+    {
+      "pattern": "\\bstarnuti\\b",
+      "flags": "g",
+      "replace_with": "starnuti rinite"
+    },
+    {
+      "pattern": "\\brinosinusite\\b",
+      "flags": "g",
+      "replace_with": "starnuti rinite"
+    },
+    {
+      "pattern": "\\brinite\\b",
+      "flags": "g",
+      "replace_with": "starnuti rinite"
+    },
+    {
+      "pattern": "\\bscolo nasale\\b",
+      "flags": "g",
+      "replace_with": "starnuti rinite"
+    },
+    {
+      "pattern": "\\bulcere orali\\b",
+      "flags": "g",
+      "replace_with": "stomatite"
+    },
+    {
+      "pattern": "\\bcongiuntivite\\b",
+      "flags": "g",
+      "replace_with": "congiuntiva"
+    },
+    {
+      "pattern": "\\bpallore mucose\\b",
+      "flags": "g",
+      "replace_with": "pallore"
+    },
+    {
+      "pattern": "\\bmucose\\s+secche\\b",
+      "flags": "g",
+      "replace_with": "disidratazione"
+    },
+    {
+      "pattern": "\\bmucose\\s+asciutte\\b",
+      "flags": "g",
+      "replace_with": "disidratazione"
+    },
+    {
+      "pattern": "\\bsecchezza\\s+delle\\s+mucose\\b",
+      "flags": "g",
+      "replace_with": "disidratazione"
+    },
+    {
+      "pattern": "\\bcongiuntiva\\b",
+      "flags": "g",
+      "replace_with": "congiuntivite"
+    },
+    {
+      "pattern": "\\bdisuria\\b",
+      "flags": "g",
+      "replace_with": "disuria urina"
+    },
+    {
+      "pattern": "\\bstranguria\\b",
+      "flags": "g",
+      "replace_with": "stranguria urina"
+    },
+    {
+      "pattern": "\\bpollachiuria\\b",
+      "flags": "g",
+      "replace_with": "pollachiuria urina"
+    },
+    {
+      "pattern": "\\bematuria\\b",
+      "flags": "g",
+      "replace_with": "ematuria urina"
+    }
+  ],
+  "token_aliases": [
+    {
+      "from": "iporessia",
+      "to": "anoressia"
+    },
+    {
+      "from": "iporexia",
+      "to": "anoressia"
+    },
+    {
+      "from": "anoressico",
+      "to": "anoressia"
+    },
+    {
+      "from": "anoressica",
+      "to": "anoressia"
+    },
+    {
+      "from": "anoressici",
+      "to": "anoressia"
+    },
+    {
+      "from": "anoressiche",
+      "to": "anoressia"
+    },
+    {
+      "from": "astenia",
+      "to": "letargia"
+    },
+    {
+      "from": "abbattuto",
+      "to": "letargia"
+    },
+    {
+      "from": "abbattuta",
+      "to": "letargia"
+    },
+    {
+      "from": "abbattuti",
+      "to": "letargia"
+    },
+    {
+      "from": "abbattute",
+      "to": "letargia"
+    },
+    {
+      "from": "emesi",
+      "to": "vomito"
+    },
+    {
+      "from": "emetico",
+      "to": "vomito"
+    },
+    {
+      "from": "emetica",
+      "to": "vomito"
+    },
+    {
+      "from": "vomita",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitano",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitato",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitati",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitata",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitate",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitazione",
+      "to": "vomito"
+    },
+    {
+      "from": "vomitazioni",
+      "to": "vomito"
+    },
+    {
+      "from": "diarroico",
+      "to": "diarrea"
+    },
+    {
+      "from": "diarroica",
+      "to": "diarrea"
+    },
+    {
+      "from": "diarroici",
+      "to": "diarrea"
+    },
+    {
+      "from": "diarroiche",
+      "to": "diarrea"
+    },
+    {
+      "from": "poliurico",
+      "to": "poliuria"
+    },
+    {
+      "from": "poliurica",
+      "to": "poliuria"
+    },
+    {
+      "from": "poliurici",
+      "to": "poliuria"
+    },
+    {
+      "from": "poliuriche",
+      "to": "poliuria"
+    },
+    {
+      "from": "ipersalivazione",
+      "to": "ptialismo"
+    },
+    {
+      "from": "ptialismo",
+      "to": "salivazione"
+    },
+    {
+      "from": "polidipsico",
+      "to": "polidipsia"
+    },
+    {
+      "from": "polidipsica",
+      "to": "polidipsia"
+    },
+    {
+      "from": "polidipsici",
+      "to": "polidipsia"
+    },
+    {
+      "from": "polidipsiche",
+      "to": "polidipsia"
+    },
+    {
+      "from": "disurico",
+      "to": "disuria"
+    },
+    {
+      "from": "disurica",
+      "to": "disuria"
+    },
+    {
+      "from": "strangurico",
+      "to": "stranguria"
+    },
+    {
+      "from": "strangurica",
+      "to": "stranguria"
+    },
+    {
+      "from": "ematurico",
+      "to": "ematuria"
+    },
+    {
+      "from": "ematurica",
+      "to": "ematuria"
+    },
+    {
+      "from": "tachipnoico",
+      "to": "tachipnea"
+    },
+    {
+      "from": "tachipnoica",
+      "to": "tachipnea"
+    },
+    {
+      "from": "dispnoico",
+      "to": "dispnea"
+    },
+    {
+      "from": "dispnoica",
+      "to": "dispnea"
+    },
+    {
+      "from": "dispnea",
+      "to": "dispnea"
+    },
+    {
+      "from": "depressione",
+      "to": "letargia"
+    },
+    {
+      "from": "inappetenza",
+      "to": "anoressia"
+    },
+    {
+      "from": "anoressia",
+      "to": "inappetenza"
+    },
+    {
+      "from": "atassiche",
+      "to": "atassia"
+    },
+    {
+      "from": "atassici",
+      "to": "atassia"
+    },
+    {
+      "from": "atassico",
+      "to": "atassia"
+    },
+    {
+      "from": "pallore",
+      "to": "mucose"
+    },
+    {
+      "from": "ascite",
+      "to": "versamento"
+    },
+    {
+      "from": "salivazione",
+      "to": "saliva"
+    },
+    {
+      "from": "congiuntiviti",
+      "to": "congiuntiva"
+    },
+    {
+      "from": "congiuntivite",
+      "to": "congiuntiva"
+    },
+    {
+      "from": "stomatite",
+      "to": "stomatiti"
+    },
+    {
+      "from": "stomatiti",
+      "to": "stomatite"
+    },
+    {
+      "from": "ulcere",
+      "to": "stomatite"
+    },
+    {
+      "from": "pustole",
+      "to": "foruncolosi"
+    },
+    {
+      "from": "croste",
+      "to": "squame"
+    },
+    {
+      "from": "circolari",
+      "to": "circolare"
+    },
+    {
+      "from": "mucosita",
+      "to": "mucose"
+    },
+    {
+      "from": "pruriginoso",
+      "to": "prurito"
+    },
+    {
+      "from": "pruriginosa",
+      "to": "prurito"
+    },
+    {
+      "from": "pruriginosi",
+      "to": "prurito"
+    },
+    {
+      "from": "pruriginose",
+      "to": "prurito"
+    },
+    {
+      "from": "zoppo",
+      "to": "zoppia"
+    },
+    {
+      "from": "zoppa",
+      "to": "zoppia"
+    },
+    {
+      "from": "zoppica",
+      "to": "zoppia"
+    },
+    {
+      "from": "itterico",
+      "to": "ittero"
+    },
+    {
+      "from": "itterica",
+      "to": "ittero"
+    },
+    {
+      "from": "itterizia",
+      "to": "ittero"
+    },
+    {
+      "from": "piressia",
+      "to": "febbre"
+    },
+    {
+      "from": "ipertermia",
+      "to": "febbre"
+    },
+    {
+      "from": "disidratato",
+      "to": "disidratazione"
+    },
+    {
+      "from": "disidratata",
+      "to": "disidratazione"
+    },
+    {
+      "from": "disidratati",
+      "to": "disidratazione"
+    },
+    {
+      "from": "disidratate",
+      "to": "disidratazione"
+    },
+    {
+      "from": "deperimento",
+      "to": "letargia"
+    },
+    {
+      "from": "ckd",
+      "to": "malattia_renale_cronica"
+    },
+    {
+      "from": "crf",
+      "to": "malattia_renale_cronica"
+    },
+    {
+      "from": "aki",
+      "to": "insufficienza_renale_acuta"
+    },
+    {
+      "from": "arf",
+      "to": "insufficienza_renale_acuta"
+    },
+    {
+      "from": "imha",
+      "to": "anemia_immunomediata"
+    },
+    {
+      "from": "ivdd",
+      "to": "disco_intervertebrale"
+    },
+    {
+      "from": "hcm",
+      "to": "cardiomiopatia_ipertrofica"
+    },
+    {
+      "from": "dcm",
+      "to": "cardiomiopatia_dilatativa"
+    },
+    {
+      "from": "mmvd",
+      "to": "valvola_mitrale"
+    },
+    {
+      "from": "uti",
+      "to": "infezione_urinaria"
+    },
+    {
+      "from": "letarggia",
+      "to": "letargia"
+    },
+    {
+      "from": "vomitto",
+      "to": "vomito"
+    },
+    {
+      "from": "diarreaa",
+      "to": "diarrea"
+    },
+    {
+      "from": "dissuria",
+      "to": "disuria"
+    },
+    {
+      "from": "stranguriaa",
+      "to": "stranguria"
+    },
+    {
+      "from": "convulsione",
+      "to": "convulsioni"
+    },
+    {
+      "from": "polidpsia",
+      "to": "polidipsia"
+    },
+    {
+      "from": "poliurua",
+      "to": "poliuria"
+    }
+  ],
+  "negation_cues": [
+    "assente",
+    "assenza",
+    "mai",
+    "nessun",
+    "nessuna",
+    "nessuno",
+    "no",
+    "non",
+    "senza"
+  ],
+  "severity_hints": [
+    {
+      "level": "severe",
+      "pattern": "\\bgrave|gravi|severo|severa|severi|severe|marcato|marcata|intenso|intensa|profondo|profonda\\b"
+    },
+    {
+      "level": "moderate",
+      "pattern": "\\bmoderato|moderata|moderati|moderate|medio|media\\b"
+    },
+    {
+      "level": "mild",
+      "pattern": "\\blieve|lievi|mild|modesto|modesta\\b"
+    }
+  ],
+  "duration_hints": [
+    {
+      "bucket": "acute",
+      "pattern": "\\bacut|improvvis|sudden|oggi|ieri|ore|ora|<\\s*48h\\b"
+    },
+    {
+      "bucket": "subacute",
+      "pattern": "\\bsubacut|giorni|1-2 settimane|7-14 giorni\\b"
+    },
+    {
+      "bucket": "chronic",
+      "pattern": "\\bcronic|da mesi|da settimane|persisten|ricorrent|recurrent\\b"
+    }
+  ],
+  "common_symptoms_df_top300": [
+    {
+      "symptom": "obiettivo",
+      "df": 240
+    },
+    {
+      "symptom": "vomito",
+      "df": 209
+    },
+    {
+      "symptom": "storici",
+      "df": 205
+    },
+    {
+      "symptom": "letargia",
+      "df": 186
+    },
+    {
+      "symptom": "dolore",
+      "df": 172
+    },
+    {
+      "symptom": "inappetenza",
+      "df": 148
+    },
+    {
+      "symptom": "inoltre",
+      "df": 146
+    },
+    {
+      "symptom": "perdita",
+      "df": 144
+    },
+    {
+      "symptom": "che",
+      "df": 138
+    },
+    {
+      "symptom": "diarrea",
+      "df": 137
+    },
+    {
+      "symptom": "alla",
+      "df": 132
+    },
+    {
+      "symptom": "febbre",
+      "df": 132
+    },
+    {
+      "symptom": "peso",
+      "df": 118
+    },
+    {
+      "symptom": "commenti",
+      "df": 117
+    },
+    {
+      "symptom": "generali",
+      "df": 117
+    },
+    {
+      "symptom": "debolezza",
+      "df": 112
+    },
+    {
+      "symptom": "addominale",
+      "df": 109
+    },
+    {
+      "symptom": "perdita_peso",
+      "df": 106
+    },
+    {
+      "symptom": "piu",
+      "df": 106
+    },
+    {
+      "symptom": "malattia",
+      "df": 100
+    },
+    {
+      "symptom": "sono",
+      "df": 100
+    },
+    {
+      "symptom": "nei",
+      "df": 95
+    },
+    {
+      "symptom": "convulsioni",
+      "df": 90
+    },
+    {
+      "symptom": "dispnea",
+      "df": 89
+    },
+    {
+      "symptom": "edema",
+      "df": 88
+    },
+    {
+      "symptom": "disidratazione",
+      "df": 83
+    },
+    {
+      "symptom": "tachicardia",
+      "df": 80
+    },
+    {
+      "symptom": "respirazione",
+      "df": 74
+    },
+    {
+      "symptom": "causa",
+      "df": 72
+    },
+    {
+      "symptom": "tosse",
+      "df": 72
+    },
+    {
+      "symptom": "atassia",
+      "df": 69
+    },
+    {
+      "symptom": "mucose",
+      "df": 69
+    },
+    {
+      "symptom": "poliuria",
+      "df": 67
+    },
+    {
+      "symptom": "polidipsia",
+      "df": 66
+    },
+    {
+      "symptom": "comune",
+      "df": 65
+    },
+    {
+      "symptom": "arti",
+      "df": 64
+    },
+    {
+      "symptom": "solitamente",
+      "df": 63
+    },
+    {
+      "symptom": "versamento",
+      "df": 62
+    },
+    {
+      "symptom": "collasso",
+      "df": 61
+    },
+    {
+      "symptom": "massa",
+      "df": 60
+    },
+    {
+      "symptom": "aumento",
+      "df": 59
+    },
+    {
+      "symptom": "lesioni",
+      "df": 58
+    },
+    {
+      "symptom": "normale",
+      "df": 58
+    },
+    {
+      "symptom": "secrezione",
+      "df": 58
+    },
+    {
+      "symptom": "anemia",
+      "df": 57
+    },
+    {
+      "symptom": "gli",
+      "df": 57
+    },
+    {
+      "symptom": "testa",
+      "df": 55
+    },
+    {
+      "symptom": "emorragia",
+      "df": 54
+    },
+    {
+      "symptom": "acuta",
+      "df": 52
+    },
+    {
+      "symptom": "parte",
+      "df": 52
+    },
+    {
+      "symptom": "ipotensione",
+      "df": 51
+    },
+    {
+      "symptom": "urina",
+      "df": 51
+    },
+    {
+      "symptom": "animali",
+      "df": 50
+    },
+    {
+      "symptom": "dolore_addominale",
+      "df": 50
+    },
+    {
+      "symptom": "shock",
+      "df": 50
+    },
+    {
+      "symptom": "zoppia",
+      "df": 50
+    },
+    {
+      "symptom": "esercizio",
+      "df": 49
+    },
+    {
+      "symptom": "ipertensione",
+      "df": 49
+    },
+    {
+      "symptom": "pazienti",
+      "df": 47
+    },
+    {
+      "symptom": "fino",
+      "df": 44
+    },
+    {
+      "symptom": "meno",
+      "df": 44
+    },
+    {
+      "symptom": "senza",
+      "df": 44
+    },
+    {
+      "symptom": "acuto",
+      "df": 43
+    },
+    {
+      "symptom": "verificarsi",
+      "df": 43
+    },
+    {
+      "symptom": "comuni",
+      "df": 42
+    },
+    {
+      "symptom": "dopo",
+      "df": 42
+    },
+    {
+      "symptom": "casi",
+      "df": 41
+    },
+    {
+      "symptom": "insufficienza",
+      "df": 41
+    },
+    {
+      "symptom": "muscolare",
+      "df": 41
+    },
+    {
+      "symptom": "paralisi",
+      "df": 41
+    },
+    {
+      "symptom": "segno",
+      "df": 41
+    },
+    {
+      "symptom": "distensione",
+      "df": 40
+    },
+    {
+      "symptom": "ittero",
+      "df": 40
+    },
+    {
+      "symptom": "sistema",
+      "df": 40
+    },
+    {
+      "symptom": "stomatite",
+      "df": 40
+    },
+    {
+      "symptom": "cianosi",
+      "df": 39
+    },
+    {
+      "symptom": "gonfiore",
+      "df": 39
+    },
+    {
+      "symptom": "infezione",
+      "df": 39
+    },
+    {
+      "symptom": "intolleranza",
+      "df": 39
+    },
+    {
+      "symptom": "ipotermia",
+      "df": 39
+    },
+    {
+      "symptom": "morte",
+      "df": 39
+    },
+    {
+      "symptom": "suoni",
+      "df": 39
+    },
+    {
+      "symptom": "alopecia",
+      "df": 38
+    },
+    {
+      "symptom": "anamnestici",
+      "df": 38
+    },
+    {
+      "symptom": "cardiaca",
+      "df": 38
+    },
+    {
+      "symptom": "diminuzione",
+      "df": 38
+    },
+    {
+      "symptom": "prurito",
+      "df": 38
+    },
+    {
+      "symptom": "deficit",
+      "df": 37
+    },
+    {
+      "symptom": "lesione",
+      "df": 37
+    },
+    {
+      "symptom": "sincope",
+      "df": 37
+    },
+    {
+      "symptom": "uveite",
+      "df": 37
+    },
+    {
+      "symptom": "gravita",
+      "df": 36
+    },
+    {
+      "symptom": "seconda",
+      "df": 36
+    },
+    {
+      "symptom": "anomalie",
+      "df": 35
+    },
+    {
+      "symptom": "centrale",
+      "df": 35
+    },
+    {
+      "symptom": "dall",
+      "df": 35
+    },
+    {
+      "symptom": "maggior",
+      "df": 35
+    },
+    {
+      "symptom": "neurologici",
+      "df": 35
+    },
+    {
+      "symptom": "normali",
+      "df": 35
+    },
+    {
+      "symptom": "palpazione",
+      "df": 35
+    },
+    {
+      "symptom": "paresi",
+      "df": 35
+    },
+    {
+      "symptom": "pelle",
+      "df": 35
+    },
+    {
+      "symptom": "potrebbe",
+      "df": 35
+    },
+    {
+      "symptom": "rigurgito",
+      "df": 35
+    },
+    {
+      "symptom": "secondaria",
+      "df": 35
+    },
+    {
+      "symptom": "solito",
+      "df": 35
+    },
+    {
+      "symptom": "variabile",
+      "df": 35
+    },
+    {
+      "symptom": "anoressia",
+      "df": 34
+    },
+    {
+      "symptom": "ansia",
+      "df": 34
+    },
+    {
+      "symptom": "associati",
+      "df": 34
+    },
+    {
+      "symptom": "associato",
+      "df": 34
+    },
+    {
+      "symptom": "caso",
+      "df": 34
+    },
+    {
+      "symptom": "collo",
+      "df": 34
+    },
+    {
+      "symptom": "esordio",
+      "df": 34
+    },
+    {
+      "symptom": "soprattutto",
+      "df": 34
+    },
+    {
+      "symptom": "sottostante",
+      "df": 34
+    },
+    {
+      "symptom": "tremori",
+      "df": 34
+    },
+    {
+      "symptom": "linfoadenopatia",
+      "df": 33
+    },
+    {
+      "symptom": "progressiva",
+      "df": 33
+    },
+    {
+      "symptom": "soffio",
+      "df": 33
+    },
+    {
+      "symptom": "trombocitopenia",
+      "df": 33
+    },
+    {
+      "symptom": "base",
+      "df": 32
+    },
+    {
+      "symptom": "cardiaco",
+      "df": 32
+    },
+    {
+      "symptom": "ematuria",
+      "df": 32
+    },
+    {
+      "symptom": "nasale",
+      "df": 32
+    },
+    {
+      "symptom": "presenti",
+      "df": 32
+    },
+    {
+      "symptom": "reperti",
+      "df": 32
+    },
+    {
+      "symptom": "sindrome",
+      "df": 32
+    },
+    {
+      "symptom": "aritmia",
+      "df": 31
+    },
+    {
+      "symptom": "coinvolgimento",
+      "df": 31
+    },
+    {
+      "symptom": "comunemente",
+      "df": 31
+    },
+    {
+      "symptom": "raramente",
+      "df": 31
+    },
+    {
+      "symptom": "respiratorio",
+      "df": 31
+    },
+    {
+      "symptom": "storia",
+      "df": 31
+    },
+    {
+      "symptom": "cecita",
+      "df": 30
+    },
+    {
+      "symptom": "melena",
+      "df": 30
+    },
+    {
+      "symptom": "nervoso",
+      "df": 30
+    },
+    {
+      "symptom": "tipicamente",
+      "df": 30
+    },
+    {
+      "symptom": "bradicardia",
+      "df": 29
+    },
+    {
+      "symptom": "comportamento",
+      "df": 29
+    },
+    {
+      "symptom": "pallide",
+      "df": 29
+    },
+    {
+      "symptom": "tra",
+      "df": 29
+    },
+    {
+      "symptom": "dermatite",
+      "df": 28
+    },
+    {
+      "symptom": "esposizione",
+      "df": 28
+    },
+    {
+      "symptom": "fisico",
+      "df": 28
+    },
+    {
+      "symptom": "notare",
+      "df": 28
+    },
+    {
+      "symptom": "occasionalmente",
+      "df": 28
+    },
+    {
+      "symptom": "ore",
+      "df": 28
+    },
+    {
+      "symptom": "respiratori",
+      "df": 28
+    },
+    {
+      "symptom": "sul",
+      "df": 28
+    },
+    {
+      "symptom": "sulla",
+      "df": 28
+    },
+    {
+      "symptom": "variano",
+      "df": 28
+    },
+    {
+      "symptom": "associata",
+      "df": 27
+    },
+    {
+      "symptom": "entro",
+      "df": 27
+    },
+    {
+      "symptom": "infezioni",
+      "df": 27
+    },
+    {
+      "symptom": "malattie",
+      "df": 27
+    },
+    {
+      "symptom": "mesi",
+      "df": 27
+    },
+    {
+      "symptom": "nell",
+      "df": 27
+    },
+    {
+      "symptom": "polmonare",
+      "df": 27
+    },
+    {
+      "symptom": "renale",
+      "df": 27
+    },
+    {
+      "symptom": "risposta",
+      "df": 27
+    },
+    {
+      "symptom": "aggressivita",
+      "df": 26
+    },
+    {
+      "symptom": "atrofia",
+      "df": 26
+    },
+    {
+      "symptom": "cervicale",
+      "df": 26
+    },
+    {
+      "symptom": "frequenza",
+      "df": 26
+    },
+    {
+      "symptom": "infiammazione",
+      "df": 26
+    },
+    {
+      "symptom": "nessun",
+      "df": 26
+    },
+    {
+      "symptom": "noduli",
+      "df": 26
+    },
+    {
+      "symptom": "oculare",
+      "df": 26
+    },
+    {
+      "symptom": "rinite",
+      "df": 26
+    },
+    {
+      "symptom": "saliva",
+      "df": 26
+    },
+    {
+      "symptom": "sangue",
+      "df": 26
+    },
+    {
+      "symptom": "squame",
+      "df": 26
+    },
+    {
+      "symptom": "starnuti",
+      "df": 26
+    },
+    {
+      "symptom": "vie",
+      "df": 26
+    },
+    {
+      "symptom": "addome",
+      "df": 25
+    },
+    {
+      "symptom": "affetti",
+      "df": 25
+    },
+    {
+      "symptom": "altre",
+      "df": 25
+    },
+    {
+      "symptom": "bilaterale",
+      "df": 25
+    },
+    {
+      "symptom": "coma",
+      "df": 25
+    },
+    {
+      "symptom": "congiuntiva",
+      "df": 25
+    },
+    {
+      "symptom": "corpo",
+      "df": 25
+    },
+    {
+      "symptom": "negli",
+      "df": 25
+    },
+    {
+      "symptom": "polso",
+      "df": 25
+    },
+    {
+      "symptom": "posizione",
+      "df": 25
+    },
+    {
+      "symptom": "settimane",
+      "df": 25
+    },
+    {
+      "symptom": "ulcerazione",
+      "df": 25
+    },
+    {
+      "symptom": "alle",
+      "df": 24
+    },
+    {
+      "symptom": "attivita",
+      "df": 24
+    },
+    {
+      "symptom": "cambiamenti",
+      "df": 24
+    },
+    {
+      "symptom": "colpiti",
+      "df": 24
+    },
+    {
+      "symptom": "dipende",
+      "df": 24
+    },
+    {
+      "symptom": "disuria",
+      "df": 24
+    },
+    {
+      "symptom": "generalizzata",
+      "df": 24
+    },
+    {
+      "symptom": "incontinenza",
+      "df": 24
+    },
+    {
+      "symptom": "ostruzione",
+      "df": 24
+    },
+    {
+      "symptom": "palpabile",
+      "df": 24
+    },
+    {
+      "symptom": "pelo",
+      "df": 24
+    },
+    {
+      "symptom": "potrebbero",
+      "df": 24
+    },
+    {
+      "symptom": "presenza",
+      "df": 24
+    },
+    {
+      "symptom": "tessuti",
+      "df": 24
+    },
+    {
+      "symptom": "andatura",
+      "df": 23
+    },
+    {
+      "symptom": "asintomatici",
+      "df": 23
+    },
+    {
+      "symptom": "crescita",
+      "df": 23
+    },
+    {
+      "symptom": "deboli",
+      "df": 23
+    },
+    {
+      "symptom": "dimensioni",
+      "df": 23
+    },
+    {
+      "symptom": "esempio",
+      "df": 23
+    },
+    {
+      "symptom": "facciale",
+      "df": 23
+    },
+    {
+      "symptom": "intermittente",
+      "df": 23
+    },
+    {
+      "symptom": "orale",
+      "df": 23
+    },
+    {
+      "symptom": "piedi",
+      "df": 23
+    },
+    {
+      "symptom": "presentare",
+      "df": 23
+    },
+    {
+      "symptom": "spinale",
+      "df": 23
+    },
+    {
+      "symptom": "uno",
+      "df": 23
+    },
+    {
+      "symptom": "verso",
+      "df": 23
+    },
+    {
+      "symptom": "cardiaci",
+      "df": 22
+    },
+    {
+      "symptom": "condizioni",
+      "df": 22
+    },
+    {
+      "symptom": "dipendono",
+      "df": 22
+    },
+    {
+      "symptom": "disfagia",
+      "df": 22
+    },
+    {
+      "symptom": "epatomegalia",
+      "df": 22
+    },
+    {
+      "symptom": "insorgenza",
+      "df": 22
+    },
+    {
+      "symptom": "midollo",
+      "df": 22
+    },
+    {
+      "symptom": "polsi",
+      "df": 22
+    },
+    {
+      "symptom": "unilaterale",
+      "df": 22
+    },
+    {
+      "symptom": "bocca",
+      "df": 21
+    },
+    {
+      "symptom": "eritema",
+      "df": 21
+    },
+    {
+      "symptom": "insufficienza_cardiaca",
+      "df": 21
+    },
+    {
+      "symptom": "muscoli",
+      "df": 21
+    },
+    {
+      "symptom": "proprietario",
+      "df": 21
+    },
+    {
+      "symptom": "varia",
+      "df": 21
+    },
+    {
+      "symptom": "aritmie",
+      "df": 20
+    },
+    {
+      "symptom": "avere",
+      "df": 20
+    },
+    {
+      "symptom": "eccessiva",
+      "df": 20
+    },
+    {
+      "symptom": "epistassi",
+      "df": 20
+    },
+    {
+      "symptom": "gastrointestinali",
+      "df": 20
+    },
+    {
+      "symptom": "grado",
+      "df": 20
+    },
+    {
+      "symptom": "lesioni_cutanee",
+      "df": 20
+    },
+    {
+      "symptom": "midriasi",
+      "df": 20
+    },
+    {
+      "symptom": "neurologico",
+      "df": 20
+    },
+    {
+      "symptom": "polifagia",
+      "df": 20
+    },
+    {
+      "symptom": "pollachiuria",
+      "df": 20
+    },
+    {
+      "symptom": "respiratorie",
+      "df": 20
+    },
+    {
+      "symptom": "superiori",
+      "df": 20
+    },
+    {
+      "symptom": "trauma",
+      "df": 20
+    },
+    {
+      "symptom": "urinaria",
+      "df": 20
+    },
+    {
+      "symptom": "viso",
+      "df": 20
+    },
+    {
+      "symptom": "agli",
+      "df": 19
+    },
+    {
+      "symptom": "animale",
+      "df": 19
+    },
+    {
+      "symptom": "anteriori",
+      "df": 19
+    },
+    {
+      "symptom": "area",
+      "df": 19
+    },
+    {
+      "symptom": "aree",
+      "df": 19
+    },
+    {
+      "symptom": "aspetto",
+      "df": 19
+    },
+    {
+      "symptom": "coda",
+      "df": 19
+    },
+    {
+      "symptom": "crepitii",
+      "df": 19
+    },
+    {
+      "symptom": "cutanea",
+      "df": 19
+    },
+    {
+      "symptom": "improvvisa",
+      "df": 19
+    },
+    {
+      "symptom": "inappetenza_perdita",
+      "df": 19
+    },
+    {
+      "symptom": "includere",
+      "df": 19
+    },
+    {
+      "symptom": "osservare",
+      "df": 19
+    },
+    {
+      "symptom": "polmonari",
+      "df": 19
+    },
+    {
+      "symptom": "proteinuria",
+      "df": 19
+    },
+    {
+      "symptom": "riflessi",
+      "df": 19
+    },
+    {
+      "symptom": "riflesso",
+      "df": 19
+    },
+    {
+      "symptom": "sistemica",
+      "df": 19
+    },
+    {
+      "symptom": "tratto",
+      "df": 19
+    },
+    {
+      "symptom": "anteriore",
+      "df": 18
+    },
+    {
+      "symptom": "appetito",
+      "df": 18
+    },
+    {
+      "symptom": "batterica",
+      "df": 18
+    },
+    {
+      "symptom": "cavita",
+      "df": 18
+    },
+    {
+      "symptom": "disorientamento",
+      "df": 18
+    },
+    {
+      "symptom": "dovuta",
+      "df": 18
+    },
+    {
+      "symptom": "forma",
+      "df": 18
+    },
+    {
+      "symptom": "hanno",
+      "df": 18
+    },
+    {
+      "symptom": "inferiore",
+      "df": 18
+    },
+    {
+      "symptom": "intestino",
+      "df": 18
+    },
+    {
+      "symptom": "letargia_debolezza",
+      "df": 18
+    },
+    {
+      "symptom": "mucosa",
+      "df": 18
+    },
+    {
+      "symptom": "nausea",
+      "df": 18
+    },
+    {
+      "symptom": "petecchie",
+      "df": 18
+    },
+    {
+      "symptom": "placche",
+      "df": 18
+    },
+    {
+      "symptom": "rara",
+      "df": 18
+    },
+    {
+      "symptom": "tempo",
+      "df": 18
+    },
+    {
+      "symptom": "tipo",
+      "df": 18
+    },
+    {
+      "symptom": "tutti",
+      "df": 18
+    },
+    {
+      "symptom": "alitosi",
+      "df": 17
+    },
+    {
+      "symptom": "blefarospasmo",
+      "df": 17
+    },
+    {
+      "symptom": "cambiamento",
+      "df": 17
+    },
+    {
+      "symptom": "concomitante",
+      "df": 17
+    },
+    {
+      "symptom": "disfunzione",
+      "df": 17
+    },
+    {
+      "symptom": "lato",
+      "df": 17
+    },
+    {
+      "symptom": "mentale",
+      "df": 17
+    },
+    {
+      "symptom": "nervi",
+      "df": 17
+    },
+    {
+      "symptom": "orecchie",
+      "df": 17
+    },
+    {
+      "symptom": "particolare",
+      "df": 17
+    },
+    {
+      "symptom": "qualsiasi",
+      "df": 17
+    },
+    {
+      "symptom": "rapida",
+      "df": 17
+    },
+    {
+      "symptom": "rigidita",
+      "df": 17
+    },
+    {
+      "symptom": "rispetto",
+      "df": 17
+    },
+    {
+      "symptom": "sanguinamento",
+      "df": 17
+    },
+    {
+      "symptom": "sia",
+      "df": 17
+    }
+  ]
+}

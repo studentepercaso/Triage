@@ -1,0 +1,6 @@
+{
+  "appId": "it.libro.consultoveterinario",
+  "appName": "Consulto Veterinario",
+  "webDir": "mobile-shell/www",
+  "bundledWebRuntime": false
+}

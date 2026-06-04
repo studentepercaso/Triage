@@ -1,0 +1,23 @@
+{
+  "name": "consulto-veterinario-mobile",
+  "private": true,
+  "version": "0.1.0",
+  "description": "Scaffold mobile Capacitor per Consulto Veterinario.",
+  "scripts": {
+    "mobile:bundle": "node ./scripts/build_mobile_bundle.mjs",
+    "mobile:sync": "npm run mobile:bundle && npx cap sync",
+    "test:mobile:smoke": "node ./scripts/test_mobile_smoke.mjs",
+    "mobile:add:android": "npx cap add android",
+    "mobile:add:ios": "npx cap add ios",
+    "mobile:open:android": "npx cap open android",
+    "mobile:open:ios": "npx cap open ios"
+  },
+  "dependencies": {
+    "@capacitor/core": "^8.0.0"
+  },
+  "devDependencies": {
+    "@capacitor/android": "^8.0.0",
+    "@capacitor/cli": "^8.0.0",
+    "@capacitor/ios": "^8.0.0"
+  }
+}

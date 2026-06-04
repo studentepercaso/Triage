@@ -1,0 +1,1647 @@
+{
+  "prednisone": {
+    "rxcui": "8640",
+    "ingredients": [
+      "prednisone"
+    ],
+    "error": null
+  },
+  "enalapril": {
+    "rxcui": "3827",
+    "ingredients": [
+      "enalapril",
+      "enalapril maleate"
+    ],
+    "error": null
+  },
+  "ametasone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "fenotiazine": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "same": {
+    "rxcui": "9504",
+    "ingredients": [
+      "S-adenosylmethionine"
+    ],
+    "error": null
+  },
+  "fenobarbital": {
+    "rxcui": "8134",
+    "ingredients": [
+      "phenobarbital",
+      "phenobarbital sodium"
+    ],
+    "error": null
+  },
+  "gabapentin": {
+    "rxcui": "25480",
+    "ingredients": [
+      "gabapentin",
+      "gabapentin enacarbil"
+    ],
+    "error": null
+  },
+  "ipovolemia": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "paura": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "penicillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ticarcillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "accutane": {
+    "rxcui": "202795",
+    "ingredients": [
+      "isotretinoin"
+    ],
+    "error": null
+  },
+  "atopica": {
+    "rxcui": "539497",
+    "ingredients": [
+      "cyclosporine",
+      "cyclosporine, modified"
+    ],
+    "error": null
+  },
+  "doxorubicina": {
+    "rxcui": "3639",
+    "ingredients": [
+      "doxorubicin",
+      "doxorubicin hydrochloride",
+      "doxorubicin hydrochloride liposome",
+      "doxorubicin liposome"
+    ],
+    "error": null
+  },
+  "fluconazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gram-negativi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "inizialmente": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la digossina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "mitoxantrone": {
+    "rxcui": "7005",
+    "ingredients": [
+      "mitoxantrone",
+      "mitoxantrone hydrochloride"
+    ],
+    "error": null
+  },
+  "vedi encefalopatia epatica": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad es dcm": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "aggressione": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "benzodiazepine": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "broncodilatatori": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "carbone attivo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cataratta": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ceva": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "claritromicina": {
+    "rxcui": "21212",
+    "ingredients": [
+      "clarithromycin"
+    ],
+    "error": null
+  },
+  "clavamox": {
+    "rxcui": "897045",
+    "ingredients": [
+      "amoxicillin",
+      "amoxicillin anhydrous",
+      "clavulanate",
+      "clavulanate potassium"
+    ],
+    "error": null
+  },
+  "clopidogrel": {
+    "rxcui": "32968",
+    "ingredients": [
+      "clopidogrel",
+      "clopidogrel bisulfate"
+    ],
+    "error": null
+  },
+  "cyclosporine": {
+    "rxcui": "3008",
+    "ingredients": [
+      "cyclosporine",
+      "cyclosporine microemulsion",
+      "cyclosporine, modified"
+    ],
+    "error": null
+  },
+  "e omeprazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ehrlichia": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "etacillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "fluocinolone": {
+    "rxcui": "25126",
+    "ingredients": [
+      "fluocinolone",
+      "fluocinolone acetonide"
+    ],
+    "error": null
+  },
+  "hcg": {
+    "rxcui": "340705",
+    "ingredients": [
+      "chorionic gonadotropin",
+      "human chorionic gonadotropin"
+    ],
+    "error": null
+  },
+  "la ciclofosfamide metronomica": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la vincristina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "leishmania": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "minociclina": {
+    "rxcui": "6980",
+    "ingredients": [
+      "minocycline",
+      "minocycline hydrochloride"
+    ],
+    "error": null
+  },
+  "miralax": {
+    "rxcui": "261575",
+    "ingredients": [
+      "polyethylene glycol 3350"
+    ],
+    "error": null
+  },
+  "nick ringraziamenti l": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "pantoprazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "portal": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ppis": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "pradofloxacina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "royal": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "solliquin": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "sotalolo": {
+    "rxcui": "9947",
+    "ingredients": [
+      "sotalol",
+      "sotalol hydrochloride"
+    ],
+    "error": null
+  },
+  "successivamente": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "suno farmaci alternativi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "suprelorin": {
+    "rxcui": "1311749",
+    "ingredients": [
+      "deslorelin",
+      "deslorelin acetate"
+    ],
+    "error": null
+  },
+  "trimetoprim-sulfametossazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "vedi risorse internet": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "visbiome": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "a ph neutro": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "abelcet": {
+    "rxcui": "81507",
+    "ingredients": [
+      "amphotericin B",
+      "amphotericin B lipid complex"
+    ],
+    "error": null
+  },
+  "abramo f": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "aceis": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "acquired": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "acvim stage b": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad es aminosyn": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad es atopica": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad es tumil-k": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad esempio fip": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad esempio fleet": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ad esempio visbiome": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "adaptil": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "adenitis": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "aggressione intercat": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "allevamento": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "allis": {
+    "rxcui": "708361",
+    "ingredients": [
+      "orlistat"
+    ],
+    "error": null
+  },
+  "alternately": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "alternatively": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "america": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "amfotericina b": {
+    "rxcui": "732",
+    "ingredients": [
+      "amphotericin B",
+      "amphotericin B colloidal dispersion",
+      "amphotericin B lipid complex",
+      "amphotericin B liposomal"
+    ],
+    "error": null
+  },
+  "aminosyn": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "amoxicillina con clavulanato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "and clindamycin": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "and enrofloxacin": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "anesthetics": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "anti-itch": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "anti-malassezia": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "antiemetici prn": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "antivert": {
+    "rxcui": "91818",
+    "ingredients": [
+      "meclizine",
+      "meclizine hydrochloride"
+    ],
+    "error": null
+  },
+  "antrizine": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "anxitane": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "anzemet": {
+    "rxcui": "215357",
+    "ingredients": [
+      "dolasetron",
+      "dolasetron mesylate"
+    ],
+    "error": null
+  },
+  "aranesp": {
+    "rxcui": "337045",
+    "ingredients": [
+      "darbepoetin alfa"
+    ],
+    "error": null
+  },
+  "assenza di chf": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "azitromicina": {
+    "rxcui": "18631",
+    "ingredients": [
+      "azithromycin",
+      "azithromycin anhydrous",
+      "azithromycin dihydrate",
+      "azithromycin monohydrate",
+      "azithromycin sodium dihydrogen phosphate"
+    ],
+    "error": null
+  },
+  "bell": {
+    "rxcui": "89781",
+    "ingredients": [
+      "belladonna extract, USP"
+    ],
+    "error": null
+  },
+  "benzamicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "bioclon": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "biologia": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "bonine": {
+    "rxcui": "1694",
+    "ingredients": [
+      "meclizine",
+      "meclizine hydrochloride"
+    ],
+    "error": null
+  },
+  "c and d": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "c-kit-positivo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cantile c": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "caporali c": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cardizem cd": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "carmalt": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cat-a-comb": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cefoxitina": {
+    "rxcui": "2189",
+    "ingredients": [
+      "cefoxitin",
+      "cefoxitin sodium"
+    ],
+    "error": null
+  },
+  "chr": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cocker spaniel americani": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "colace": {
+    "rxcui": "82000",
+    "ingredients": [
+      "docusate",
+      "docusate sodium"
+    ],
+    "error": null
+  },
+  "colestiramina": {
+    "rxcui": "2447",
+    "ingredients": [
+      "cholestyramine resin"
+    ],
+    "error": null
+  },
+  "combination of enrofloxacin": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "come itraconazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "commonwealth serum laboratories": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "contagocce": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cornell": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "corticosteroidi dosi fisiologiche": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cription diet": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "cription diet r": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "crive un ppi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "debolezza": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "delmadinone acetato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "diet": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "diffusore": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "digoxin immune fab": {
+    "rxcui": "203223",
+    "ingredients": [
+      "digoxin antibodies Fab fragments",
+      "ovine digoxin immune fab"
+    ],
+    "error": null
+  },
+  "dilacor xr": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "dilinolilfosfatidilcolina dlpc": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "dinoprost tromethamine lutalyse": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "dmso lozione synotic": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "dolasetron": {
+    "rxcui": "68091",
+    "ingredients": [
+      "dolasetron",
+      "dolasetron mesylate"
+    ],
+    "error": null
+  },
+  "dopamina cri": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "dopamine agonists cabergoline": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "dramamine": {
+    "rxcui": "151666",
+    "ingredients": [
+      "dimenhydrinate"
+    ],
+    "error": null
+  },
+  "dremel": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e azitromicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e clindamicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e f": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e fenbendazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e g aminosyn": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e g nsaids": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "e streptomicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ecg ecocardiografia": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ed enrofloxacina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "effetti git": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "eliquis": {
+    "rxcui": "1364436",
+    "ingredients": [
+      "apixaban"
+    ],
+    "error": null
+  },
+  "emangiosarcoma": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "empio enalapril": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "empio fenobarbital": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "empio fleet": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "empio ketoconazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "empio neomicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "empirical": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "entati in se": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "enza di chf": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "eparina": {
+    "rxcui": "5224",
+    "ingredients": [
+      "heparin",
+      "heparin calcium",
+      "heparin sodium",
+      "heparin sodium, bovine",
+      "heparin sodium, porcine",
+      "heparin, bovine",
+      "heparin, porcine"
+    ],
+    "error": null
+  },
+  "epatomembranoprotettore": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "epogen e procrit": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "famciclovir": {
+    "rxcui": "68099",
+    "ingredients": [
+      "famciclovir"
+    ],
+    "error": null
+  },
+  "feliway": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "fenossibenzamina": {
+    "rxcui": "8149",
+    "ingredients": [
+      "phenoxybenzamine",
+      "phenoxybenzamine hydrochloride"
+    ],
+    "error": null
+  },
+  "ferreira ca": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "filadelfia": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "filipowicz de": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "finasteride": {
+    "rxcui": "25025",
+    "ingredients": [
+      "finasteride"
+    ],
+    "error": null
+  },
+  "flovent": {
+    "rxcui": "217152",
+    "ingredients": [
+      "fluticasone",
+      "fluticasone furoate",
+      "fluticasone propionate"
+    ],
+    "error": null
+  },
+  "folato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "friends": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "fungo amanita": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gastroenterite": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gdle fdle grave": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gli antielmintici": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gli oppioidi mu-agonisti": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "golytely colyte": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gram": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gram-negativo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "gram-positivi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "granulomatous": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "hill": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "hivig": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "hypertension": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "i calcio-antagonisti diltiazem": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "i f": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "idralazina": {
+    "rxcui": "5470",
+    "ingredients": [
+      "hydralazine",
+      "hydralazine hydrochloride"
+    ],
+    "error": null
+  },
+  "idrossido di alluminio": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il betanecolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il carbone attivo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il difenossilato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il fenobarbital": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il ferro destrano": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il metimazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il metocarbamolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il nitroprussiato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il sale": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il sildenafil": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il testosterone cipionato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "il trazodone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "immunomodulazione": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "impianto di deslorelina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "in meq": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "iniettabile": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "insetticidi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "istente alla meticillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "istenti a penicillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "istenza alla penicillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "kelly": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "kg di desametasone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "kienle rd": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "kinostat": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "l hanno dimost": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la clonidina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la combinazione di enrofloxacina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la dobutamina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la fenilpropanolamina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la furosemide": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la gentamicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la nebulizzazione con gentamicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la silibinina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "la torsemide": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "legalon sil": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "linfoma-cane": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "linfoma-gatto": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "lo spironolattone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "lopes am": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "lyrica": {
+    "rxcui": "593441",
+    "ingredients": [
+      "pregabalin"
+    ],
+    "error": null
+  },
+  "ma non r-albuterolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "marking": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "merck": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "messico": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "metil prednisolone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "metimazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "milbemicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "misoprostolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "monitorare l ecg": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "n-acetilcisteina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "neonati": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "network": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "nexterone": {
+    "rxcui": "832067",
+    "ingredients": [
+      "amiodarone",
+      "amiodarone hydrochloride"
+    ],
+    "error": null
+  },
+  "nocardiosi sulfonamidi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "noradrenalina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "normosol": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "norris jm": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "nsaids": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "nutraceutici contenenti l-teanina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o amoxicillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o ampicillina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o azitromicina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o b": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o doxiciclina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o enrofloxacina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o fluorochinolone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o hcg": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o il benazepril": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o marbofloxacina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "o metilprednisolone": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "on md": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "or benazepril": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "osaterone acetato": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ossicolico epatomembranoprotettore": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "oxford": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "parlodel": {
+    "rxcui": "38",
+    "ingredients": [
+      "bromocriptine"
+    ],
+    "error": null
+  },
+  "paure": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "pennsylvania": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "pettoranti guafenesina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "phellodendron": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "piu metronidazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "plasmaferesi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ppc dilinolilfosfatidilcolina dlpc": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "procainamide per gatti": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "prolactin antagonists": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "prostaglandin inhibitors": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "protopam": {
+    "rxcui": "1486892",
+    "ingredients": [
+      "pralidoxime",
+      "pralidoxime cation",
+      "pralidoxime chloride",
+      "pralidoxime iodide",
+      "pralidoxime mesylate"
+    ],
+    "error": null
+  },
+  "purina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "quindi iniziare con itraconazolo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "r-huepo": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "regno": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "regu-mate": {
+    "rxcui": "1667649",
+    "ingredients": [
+      "altrenogest"
+    ],
+    "error": null
+  },
+  "resnick": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "retin-a": {
+    "rxcui": "153101",
+    "ingredients": [
+      "tretinoin"
+    ],
+    "error": null
+  },
+  "rhg csf": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ricorrenza": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ricoverati": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "ridotti dall apss": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "roaming": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "royal canin": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "s -adenosilmetionina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "s drowsy formula": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "s-adenosilmetionina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "sam-e": {
+    "rxcui": "9504",
+    "ingredients": [
+      "S-adenosylmethionine"
+    ],
+    "error": null
+  },
+  "sata con ppc": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "sedativi": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "see hypertension portal": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "see medications": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "seguito da cri": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "shunting": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "si raccomanda la doxiciclina": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "sindrome di key-gaskell": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "small": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "so b": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "somministrare fenobarbital cri": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "souroubea": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "stuporoso": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "sturgess cp": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  },
+  "suna gravidanza": {
+    "rxcui": null,
+    "ingredients": [],
+    "error": null
+  }
+}

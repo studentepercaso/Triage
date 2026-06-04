@@ -1,0 +1,209 @@
+{
+  "generated_at": "2026-02-06T16:42:11",
+  "input_db": "veterinary_database_tradotto_pulito_rimappato_aggiornato_v5_inline.json",
+  "backup_db": "veterinary_database_tradotto_pulito_rimappato_aggiornato_v5_inline.backup_farmaci_it_20260206_164210.json",
+  "output_db": "veterinary_database_tradotto_pulito_rimappato_aggiornato_v5_inline_farmaci_it.json",
+  "mapping_file": "mappatura_farmaci_italia.json",
+  "summary": {
+    "sections": [
+      "FARMACI",
+      "FARMACI_ALTERNATIVI",
+      "FARMACI_SCELTA",
+      "POSSIBILI_INTERAZIONI",
+      "TRATTAMENTO"
+    ],
+    "rules_count": 6,
+    "total_replacements": 17,
+    "sections_modified": 17,
+    "entries_modified": 16
+  },
+  "details": [
+    {
+      "entry": "Acne: gatti",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Atopica",
+          "replacement": "ciclosporina (ex Atopica)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Dermatite atopica",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Atopica",
+          "replacement": "ciclosporina (ex Atopica)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Colecistite e coledochite (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Clavamox",
+          "replacement": "acido clavulanico + amoxicillina (ex Clavamox)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Colelitiasi (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Clavamox",
+          "replacement": "acido clavulanico + amoxicillina (ex Clavamox)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Dermatosi papulonodulari",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Cyclosporine",
+          "replacement": "ciclosporina (ex Cyclosporine)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Inclinazione della testa in linea (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Clavamox",
+          "replacement": "acido clavulanico + amoxicillina (ex Clavamox)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Epatite cronica (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Atopica",
+          "replacement": "ciclosporina (ex Atopica)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Istiocitosi cutanea",
+      "section": "TRATTAMENTO",
+      "replacements": [
+        {
+          "term": "Cyclosporine",
+          "replacement": "ciclosporina (ex Cyclosporine)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Lupus Eritematoso Sistemico (LES) (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Atopica",
+          "replacement": "ciclosporina (ex Atopica)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Rianimazione neonatale e assistenza neonatale precoce",
+      "section": "TRATTAMENTO",
+      "replacements": [
+        {
+          "term": "Clavamox",
+          "replacement": "acido clavulanico + amoxicillina (ex Clavamox)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Rianimazione neonatale e assistenza neonatale precoce",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Clavamox",
+          "replacement": "acido clavulanico + amoxicillina (ex Clavamox)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Sindrome del residuo ovarico (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Suprelorin",
+          "replacement": "deslorelina (ex Suprelorin)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Fallimento ovulatorio",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Suprelorin",
+          "replacement": "deslorelina (ex Suprelorin)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Travaglio prematuro",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Regu-Mate",
+          "replacement": "altrenogest (ex Regu-Mate)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Malattia della prostata nel cane maschio riproduttore (continua)",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Suprelorin",
+          "replacement": "deslorelina (ex Suprelorin)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Disrafismo spinale",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Lyrica",
+          "replacement": "pregabalin (ex Lyrica)",
+          "count": 1
+        }
+      ]
+    },
+    {
+      "entry": "Malattia vestibolare idiopatica: gatti",
+      "section": "FARMACI_SCELTA",
+      "replacements": [
+        {
+          "term": "Clavamox",
+          "replacement": "acido clavulanico + amoxicillina (ex Clavamox)",
+          "count": 1
+        }
+      ]
+    }
+  ]
+}

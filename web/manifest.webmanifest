@@ -1,0 +1,19 @@
+{
+  "name": "Consulto Veterinario",
+  "short_name": "Consulto Vet",
+  "description": "Ricerca clinica veterinaria e triage guidato su dataset locale.",
+  "lang": "it-IT",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "background_color": "#f5f3ee",
+  "theme_color": "#0d8a78",
+  "icons": [
+    {
+      "src": "./icons/app-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}

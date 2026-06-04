@@ -1,0 +1,82 @@
+# Dipendenze e cache
+node_modules/
+__pycache__/
+*.pyc
+*.log
+
+# Archivi storici (spostati dalla bonifica/cleanup; non versionare)
+archive_*/
+
+# Documenti sorgente pesanti (tenere fuori dal repo; usare storage documentale)
+*.pdf
+
+# Dataset storici / intermedi / backup (rigenerabili o archiviati)
+veterinary_database_unificato*.json
+veterinary_database_*_check*.json
+veterinary_database_test*.json
+*.before_*.json
+*_chunk_*.json
+*_tradotto_auto*.json
+*_tradotto_it.json
+*.cache.json
+*.bak
+*.backup*.json
+dati_ottimizzati_v*.json
+dati_ottimizzati_aggressivo.json
+dati_ottimizzati_pubmed.json
+dati_unico*.json
+*_tutti_dati.json
+patologie_raggruppate_v2.json
+veterinary_search_index.json
+
+# Artefatti di build mobile (generati da scripts/build_mobile_bundle.mjs)
+mobile-shell/www/data/current-dataset.json
+android/app/src/main/assets/public/data/current-dataset.json
+ios/App/App/public/data/current-dataset.json
+
+# Progressi/temporanei della pipeline
+bonifica_traduzione_progress.json
+traduzione_em_progress.json
+tmp_*.json
+
+# Statistiche generate dai casi chiusi (rigenerabili con genera_statistiche_casi.py)
+triage_diagnosis_performance.json
+triage_statistical_priors.json
+triage_symptom_likelihoods.json
+
+# ════════════════════════════════════════════════════════════════
+#  NON PUBBLICARE — copyright editori e dati personali
+# ════════════════════════════════════════════════════════════════
+
+# Dataset clinici (derivati da testi sotto copyright): NON pubblicare
+veterinary_database*.json
+dati_ottimizzati.json
+
+# Testo estratto da libri/linee guida (diritti degli editori)
+Blackwells-*.json
+Small Animal Critical Care Medicine, 3rd Edition.json
+Textbook of Small Animal Emergency Medicine.json
+Small Animal Medical Differential Diagnosis, 4th Edition.json
+Veterinary Clinical Pathology and Laboratory Diagnosis.json
+J of Small Animal Practice - 2020 - Niemiec*.json
+Veterinary Internal Medicine - 2010*.json
+ACVIM-GI-Endoscopic-Biopsy-Guidelines-2010.json
+WSAVA-*.json
+JSAP-*.json
+
+# Banca dati farmaci veterinari (file grande / dati di terzi)
+medicinali_veterinari_it.json
+medicinali_veterinari_it.csv
+
+# Dati personali / clinici di pazienti e casi (PII): NON pubblicare
+triage_patients_server*.json
+triage_cases_server.json
+triage_feedback_server.json
+triage_case_closures_server.json
+
+# Dataset incorporato nei progetti nativi (rigenerabile)
+android/app/src/main/assets/public/
+ios/App/App/public/
+
+# Backup UX locali (non pubblicare)
+*.bak_ux

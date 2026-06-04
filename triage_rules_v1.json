@@ -1,0 +1,107 @@
+{
+  "version": "v1-seed",
+  "generated_at": "2026-02-23",
+  "validated_by_vet": false,
+  "note": "Bozza tecnica da validare clinicamente prima di uso in produzione.",
+  "levels": [
+    {
+      "code": "emergenza",
+      "max_wait_minutes": 30
+    },
+    {
+      "code": "urgente",
+      "max_wait_hours": 6
+    },
+    {
+      "code": "differibile",
+      "max_wait_hours": 24
+    },
+    {
+      "code": "monitoraggio",
+      "max_wait_hours": 72
+    }
+  ],
+  "red_flags_by_species": {
+    "cane": [
+      "cianosi",
+      "collasso",
+      "coma",
+      "convulsioni",
+      "dispnea",
+      "distensione_addominale",
+      "emorragia",
+      "shock",
+      "sincope",
+      "tachipnea"
+    ],
+    "gatto": [
+      "cianosi",
+      "collasso",
+      "coma",
+      "convulsioni",
+      "dispnea",
+      "distensione_addominale",
+      "emorragia",
+      "shock",
+      "sincope",
+      "tachipnea"
+    ]
+  },
+  "moderate_flags_by_species": {
+    "cane": [
+      "anoressia",
+      "diarrea",
+      "disuria",
+      "ematuria",
+      "febbre",
+      "letargia",
+      "vomito",
+      "zoppia"
+    ],
+    "gatto": [
+      "anoressia",
+      "diarrea",
+      "disuria",
+      "ematuria",
+      "febbre",
+      "letargia",
+      "vomito",
+      "zoppia"
+    ]
+  },
+  "rules": [
+    {
+      "id": "rf_any_high",
+      "if_any_symptom": [
+        "cianosi",
+        "collasso",
+        "coma",
+        "convulsioni",
+        "dispnea",
+        "distensione_addominale",
+        "emorragia",
+        "shock",
+        "sincope",
+        "tachipnea"
+      ],
+      "then_level": "emergenza",
+      "rationale": "Red flag sintomatica maggiore"
+    },
+    {
+      "id": "rf_multi_moderate",
+      "if_count_symptoms_from_set_at_least": 3,
+      "symptom_set": [
+        "anoressia",
+        "diarrea",
+        "disuria",
+        "ematuria",
+        "febbre",
+        "letargia",
+        "vomito",
+        "zoppia"
+      ],
+      "then_level": "urgente",
+      "rationale": "Combinazione di sintomi moderati"
+    }
+  ]
+}

@@ -1,0 +1,222 @@
+[
+  {
+    "id": "N01",
+    "patologia_attesa": "Dilatazione gastrica e sindrome del volvolo",
+    "source_url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-stomach-and-intestines-in-small-animals/gastric-dilation-and-volvulus-in-small-animals",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "distensione addominale",
+    "additional_symptoms": ["conati di vomito", "ipersalivazione", "irrequietezza", "tachicardia", "pallore mucose"],
+    "target_keywords": ["dilatazione gastrica", "volvolo", "gdv"]
+  },
+  {
+    "id": "N02",
+    "patologia_attesa": "Intussuscezione",
+    "source_url": "https://www.merckvetmanual.com/digestive-system/diseases-of-the-stomach-and-intestines-in-small-animals/gastrointestinal-obstruction-in-small-animals",
+    "species": "all",
+    "age": "young",
+    "sex": "all",
+    "first_symptom": "vomito",
+    "additional_symptoms": ["diarrea", "dolore addominale", "letargia", "anoressia"],
+    "target_keywords": ["intussuscezione"]
+  },
+  {
+    "id": "N03",
+    "patologia_attesa": "Giardiasi",
+    "source_url": "https://www.merckvetmanual.com/digestive-system/giardiasis-giardia/giardiasis-in-animals",
+    "species": "all",
+    "age": "young",
+    "sex": "all",
+    "first_symptom": "diarrea",
+    "additional_symptoms": ["feci molli", "perdita di peso", "flatulenza", "vomito"],
+    "target_keywords": ["giardiasi", "giardia"]
+  },
+  {
+    "id": "N04",
+    "patologia_attesa": "Peritonite Infettiva Felina (FIP)",
+    "source_url": "https://www.merckvetmanual.com/generalized-conditions/feline-infectious-peritonitis/overview-of-feline-infectious-peritonitis",
+    "species": "cat",
+    "age": "young",
+    "sex": "all",
+    "first_symptom": "febbre",
+    "additional_symptoms": ["letargia", "perdita di peso", "ascite", "anoressia"],
+    "target_keywords": ["peritonite infettiva felina", "fip"]
+  },
+  {
+    "id": "N05",
+    "patologia_attesa": "Infezione da virus della leucemia felina (FeLV).",
+    "source_url": "https://www.merckvetmanual.com/infectious-diseases/feline-leukemia-virus/feline-leukemia-virus-disease",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "letargia",
+    "additional_symptoms": ["perdita di peso", "febbre", "infezioni ricorrenti", "pallore mucose"],
+    "target_keywords": ["leucemia felina", "felv"]
+  },
+  {
+    "id": "N06",
+    "patologia_attesa": "Infezione da virus dell'immunodeficienza felina (FIV).",
+    "source_url": "https://www.merckvetmanual.com/cat-owners/disorders-affecting-multiple-body-systems-of-cats/feline-immunodeficiency-virus-fiv",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "letargia",
+    "additional_symptoms": ["febbre", "linfoadenomegalia", "stomatite", "perdita di peso"],
+    "target_keywords": ["immunodeficienza felina", "fiv"]
+  },
+  {
+    "id": "N07",
+    "patologia_attesa": "Infezione da Calicivirus felino (continua)",
+    "source_url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/feline-respiratory-disease-complex",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "starnuti",
+    "additional_symptoms": ["scolo nasale", "febbre", "ulcere orali", "anoressia"],
+    "target_keywords": ["calicivirus"]
+  },
+  {
+    "id": "N08",
+    "patologia_attesa": "Infezione da herpesvirus felino (continua)",
+    "source_url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/feline-respiratory-disease-complex",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "starnuti",
+    "additional_symptoms": ["scolo nasale", "congiuntivite", "febbre", "letargia"],
+    "target_keywords": ["herpesvirus", "rinotracheite"]
+  },
+  {
+    "id": "N09",
+    "patologia_attesa": "Epatite canina infettiva (virale).",
+    "source_url": "https://www.merckvetmanual.com/generalized-conditions/infectious-canine-hepatitis/infectious-canine-hepatitis",
+    "species": "dog",
+    "age": "young",
+    "sex": "all",
+    "first_symptom": "febbre",
+    "additional_symptoms": ["vomito", "diarrea", "dolore addominale", "ittero"],
+    "target_keywords": ["epatite canina infettiva", "adenovirus"]
+  },
+  {
+    "id": "N10",
+    "patologia_attesa": "Leishmaniosi",
+    "source_url": "https://www.merckvetmanual.com/infectious-diseases/leishmaniosis/leishmaniosis-in-dogs",
+    "species": "dog",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "perdita di peso",
+    "additional_symptoms": ["letargia", "lesioni cutanee", "epistassi", "linfoadenomegalia"],
+    "target_keywords": ["leishmaniosi", "leishmania"]
+  },
+  {
+    "id": "N11",
+    "patologia_attesa": "Demodicosi",
+    "source_url": "https://www.merckvetmanual.com/integumentary-system/mange/mange-in-dogs-and-cats",
+    "species": "dog",
+    "age": "young",
+    "sex": "all",
+    "first_symptom": "alopecia",
+    "additional_symptoms": ["eritema", "pustole", "prurito", "otite"],
+    "target_keywords": ["demodicosi", "demodex"]
+  },
+  {
+    "id": "N12",
+    "patologia_attesa": "Dermatofitosi",
+    "source_url": "https://www.merckvetmanual.com/integumentary-system/dermatophytosis/dermatophytosis-in-dogs-and-cats",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "alopecia",
+    "additional_symptoms": ["prurito", "croste", "squame", "lesioni circolari"],
+    "target_keywords": ["dermatofitosi", "tigna", "ringworm"]
+  },
+  {
+    "id": "N13",
+    "patologia_attesa": "Paralisi da morso di zecca",
+    "source_url": "https://www.merckvetmanual.com/nervous-system/tick-paralysis/tick-paralysis-in-animals",
+    "species": "dog",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "debolezza",
+    "additional_symptoms": ["atassia", "paralisi", "dispnea", "vomito"],
+    "target_keywords": ["paralisi da morso di zecca", "tick paralysis"]
+  },
+  {
+    "id": "N14",
+    "patologia_attesa": "Urolitiasi, ossalato di calcio",
+    "source_url": "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urolithiasis-in-dogs",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "ematuria",
+    "additional_symptoms": ["disuria", "stranguria", "pollachiuria", "dolore"],
+    "target_keywords": ["ossalato di calcio", "urolitiasi"]
+  },
+  {
+    "id": "N15",
+    "patologia_attesa": "Urolitiasi, Struvite – Gatti (continua)",
+    "source_url": "https://www.merckvetmanual.com/urinary-system/urolithiasis-in-small-animals/urolithiasis-in-cats",
+    "species": "cat",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "difficolta a urinare",
+    "additional_symptoms": ["disuria", "ematuria", "pollachiuria", "stranguria"],
+    "target_keywords": ["struvite", "urolitiasi"]
+  },
+  {
+    "id": "N16",
+    "patologia_attesa": "Torsione splenica",
+    "source_url": "https://www.acvs.org/small-animal/twisted-spleen/",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "dolore addominale",
+    "additional_symptoms": ["collasso", "pallore mucose", "tachicardia", "vomito"],
+    "target_keywords": ["torsione splenica"]
+  },
+  {
+    "id": "N17",
+    "patologia_attesa": "Bronchite cronica",
+    "source_url": "https://www.merckvetmanual.com/dog-owners/lung-and-airway-disorders-of-dogs/tracheobronchitis-bronchitis-in-dogs",
+    "species": "dog",
+    "age": "senior",
+    "sex": "all",
+    "first_symptom": "tosse",
+    "additional_symptoms": ["intolleranza all esercizio", "dispnea", "respiro rumoroso", "letargia"],
+    "target_keywords": ["bronchite cronica"]
+  },
+  {
+    "id": "N18",
+    "patologia_attesa": "Polmonite batterica",
+    "source_url": "https://www.merckvetmanual.com/respiratory-system/respiratory-diseases-of-small-animals/pneumonia-in-dogs-and-cats",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "tachipnea",
+    "additional_symptoms": ["tosse", "febbre", "dispnea", "letargia"],
+    "target_keywords": ["polmonite batterica", "polmonite"]
+  },
+  {
+    "id": "N19",
+    "patologia_attesa": "Miastenia grave",
+    "source_url": "https://www.merckvetmanual.com/nervous-system/diseases-of-the-peripheral-nerves-and-neuromuscular-junction/inflammatory-disorders-of-the-peripheral-nerves-and-neuromuscular-junction-in-animals",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "debolezza",
+    "additional_symptoms": ["intolleranza all esercizio", "collasso", "rigurgito", "tosse"],
+    "target_keywords": ["miastenia grave"]
+  },
+  {
+    "id": "N20",
+    "patologia_attesa": "Epilessia genetica (idiopatica): cani",
+    "source_url": "https://www.merckvetmanual.com/nervous-system/epilepsy-in-small-animals/epilepsy-in-small-animals",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "convulsioni",
+    "additional_symptoms": ["atassia", "disorientamento", "salivazione", "letargia"],
+    "target_keywords": ["epilessia genetica", "idiopatica"]
+  }
+]

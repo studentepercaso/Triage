@@ -1,0 +1,7 @@
+<?xml version='1.0' encoding='utf-8'?>
+<resources>
+    <string name="app_name">Consulto Veterinario</string>
+    <string name="title_activity_main">Consulto Veterinario</string>
+    <string name="package_name">it.libro.consultoveterinario</string>
+    <string name="custom_url_scheme">it.libro.consultoveterinario</string>
+</resources>

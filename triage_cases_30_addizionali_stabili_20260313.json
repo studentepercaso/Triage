@@ -1,0 +1,436 @@
+[
+  {
+    "id": "A01",
+    "patologia_attesa": "Aborto spontaneo (interruzione precoce della gravidanza) - Cani",
+    "source_url": "",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "disidratato",
+    "additional_symptoms": [
+      "scariche liquide",
+      "febbre",
+      "vomito"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A02",
+    "patologia_attesa": "Acari dell'orecchio",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "squame",
+    "additional_symptoms": [
+      "prurito"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A03",
+    "patologia_attesa": "Acidosi Metabolica",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "convulsioni",
+    "additional_symptoms": [
+      "scariche liquide",
+      "vomitto",
+      "letargia"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A04",
+    "patologia_attesa": "Acne: gatti",
+    "source_url": "",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "foruncolosi",
+    "additional_symptoms": [
+      "alopecia",
+      "squame"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A05",
+    "patologia_attesa": "Addome acuto",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "male",
+    "first_symptom": "melena",
+    "additional_symptoms": [
+      "feci molli",
+      "vomitazioni",
+      "scarso appetito"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A06",
+    "patologia_attesa": "Adenite sebacea, granulomatosa",
+    "source_url": "",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "circolare",
+    "additional_symptoms": [
+      "alopecia",
+      "prurito"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A07",
+    "patologia_attesa": "Adenocarcinoma della tiroide: cani",
+    "source_url": "",
+    "species": "dog",
+    "age": "senior",
+    "sex": "all",
+    "first_symptom": "polifagia",
+    "additional_symptoms": [
+      "polidipsia",
+      "urina molto",
+      "edema"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A08",
+    "patologia_attesa": "Adenocarcinoma nasale",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "linfoadenomegalia",
+    "additional_symptoms": [
+      "starnuti",
+      "convulsioni",
+      "inappetenza"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A09",
+    "patologia_attesa": "Adenocarcinoma renale",
+    "source_url": "",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "urine con sangue",
+    "additional_symptoms": [
+      "mucose",
+      "letarggia",
+      "scarso appetito"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A10",
+    "patologia_attesa": "Adenocarcinoma, Pancreas",
+    "source_url": "",
+    "species": "all",
+    "age": "adult",
+    "sex": "female",
+    "first_symptom": "itterizia",
+    "additional_symptoms": [
+      "versamento",
+      "febbre",
+      "vomitto"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A11",
+    "patologia_attesa": "Adenoma epatocellulare",
+    "source_url": "",
+    "species": "all",
+    "age": "senior",
+    "sex": "all",
+    "first_symptom": "vomito",
+    "additional_symptoms": [
+      "appetito ridotto"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A12",
+    "patologia_attesa": "Alopecia paraneoplastica felina",
+    "source_url": "",
+    "species": "cat",
+    "age": "senior",
+    "sex": "all",
+    "first_symptom": "alopecia",
+    "additional_symptoms": [
+      "prurito"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A13",
+    "patologia_attesa": "Amiloidosi",
+    "source_url": "",
+    "species": "all",
+    "age": "senior",
+    "sex": "all",
+    "first_symptom": "ittero",
+    "additional_symptoms": [
+      "beve molto",
+      "minzione frequente",
+      "versamento"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A14",
+    "patologia_attesa": "Anafilassi",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "female",
+    "first_symptom": "epatomegalia",
+    "additional_symptoms": [
+      "saliva",
+      "prurito",
+      "edema"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A15",
+    "patologia_attesa": "Anemia da malattia renale cronica",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "letarggia",
+    "additional_symptoms": [
+      "mucose",
+      "inappetenza"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A16",
+    "patologia_attesa": "Anemia, aplastica",
+    "source_url": "",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "sangue nelle urine",
+    "additional_symptoms": [
+      "melena",
+      "mucose",
+      "piressia"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A17",
+    "patologia_attesa": "Anemia, carenza di ferro",
+    "source_url": "",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "ematochezia",
+    "additional_symptoms": [
+      "melena",
+      "mucose",
+      "feci molli"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A18",
+    "patologia_attesa": "Anemia, rigenerativa",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "female",
+    "first_symptom": "melena",
+    "additional_symptoms": [
+      "ittero",
+      "mucose",
+      "inappetenza"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A19",
+    "patologia_attesa": "Anfetamine e tossicosi da farmaci ADD/ADHD",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "saliva",
+    "additional_symptoms": [
+      "atassia",
+      "convulsioni",
+      "scariche liquide"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A20",
+    "patologia_attesa": "Anomalia vascolare portosistemica, congenita",
+    "source_url": "",
+    "species": "all",
+    "age": "senior",
+    "sex": "all",
+    "first_symptom": "pollachiuria",
+    "additional_symptoms": [
+      "disuria",
+      "sangue nelle urine",
+      "sete aumentata"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A21",
+    "patologia_attesa": "Anomalie oculari congenite",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "congiuntiva",
+    "additional_symptoms": [
+      "zoppia",
+      "apatia"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A22",
+    "patologia_attesa": "Ansia da viaggio in macchina: cani e gatti",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "vomitto",
+    "additional_symptoms": [
+      "anoressia",
+      "respiro affannoso"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A23",
+    "patologia_attesa": "Ansimare e Tachipnea",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "polifagia",
+    "additional_symptoms": [
+      "epatomegalia",
+      "beve molto",
+      "minzione frequente"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A24",
+    "patologia_attesa": "Appestare",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "mucose secche",
+    "additional_symptoms": [
+      "atassia",
+      "diarreaa",
+      "ipertermia"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A25",
+    "patologia_attesa": "Arresto atriale",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "female",
+    "first_symptom": "sincope",
+    "additional_symptoms": [
+      "apatia"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A26",
+    "patologia_attesa": "Arresto sinusale e blocco senoatriale",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "female",
+    "first_symptom": "sincope",
+    "additional_symptoms": [
+      "mucose"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A27",
+    "patologia_attesa": "Artrite, settico",
+    "source_url": "",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "zoppia",
+    "additional_symptoms": [
+      "versamento",
+      "letarggia",
+      "febbre"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A28",
+    "patologia_attesa": "Ascesso",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "febbre",
+    "additional_symptoms": [
+      "letargia",
+      "inappetenza"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A29",
+    "patologia_attesa": "Ascite",
+    "source_url": "",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "first_symptom": "distensione",
+    "additional_symptoms": [
+      "versamento",
+      "edema",
+      "respiro affannoso"
+    ],
+    "target_keywords": []
+  },
+  {
+    "id": "A30",
+    "patologia_attesa": "Aspergillosi, invasiva disseminata",
+    "source_url": "",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "first_symptom": "scarso appetito",
+    "additional_symptoms": [
+      "distensione",
+      "zoppa",
+      "sete aumentata"
+    ],
+    "target_keywords": []
+  }
+]

@@ -1,0 +1,1263 @@
+{
+ "metadata": {
+  "title": "Manifest fonti web curate per linee guida veterinarie",
+  "verified_on": "2026-03-13",
+  "purpose": "Riferimenti strutturati da collegare alle voci del database e alla sezione FONTI_ESTERNE senza richiedere PDF locali."
+ },
+ "sources": [
+  {
+   "id": "recover_veterinary_cpr_guidelines_2024",
+   "title": "RECOVER Initiative: 2024 Veterinary CPR Guidelines",
+   "category": "triage/emergenza",
+   "year": 2024,
+   "url": "https://recoverinitiative.org/2024-guidelines/",
+   "priority": "P1",
+   "target_sections": [
+    "TRIAGE",
+    "ASSISTENZA_SANITARIA",
+    "MONITORAGGIO_PAZIENTE",
+    "VALORI_CRITICI"
+   ],
+   "title_prefixes": [
+    "arrest",
+    "rianim",
+    "resusc",
+    "cpr",
+    "shock",
+    "collass"
+   ],
+   "keywords": [
+    "arresto cardiaco",
+    "rianimazione cardiopolmonare",
+    "compressioni toraciche",
+    "return of spontaneous circulation",
+    "ros c",
+    "ventilazione",
+    "shock",
+    "emergenza"
+   ],
+   "weighted_terms": {
+    "arresto": 10.0,
+    "rianimazione": 10.0,
+    "compressioni": 8.5,
+    "ventilazione": 8.5,
+    "shock": 7.5
+   },
+   "per_source_top": 18,
+   "min_score": 12.0,
+   "notes": "Riferimento primario per arresto, peri-arresto e stabilizzazione immediata."
+  },
+  {
+   "id": "aaha_fluid_therapy_guidelines_2024",
+   "title": "2024 AAHA Fluid Therapy Guidelines for Dogs and Cats",
+   "category": "fluidoterapia",
+   "year": 2024,
+   "url": "https://www.aaha.org/resources/2024-aaha-fluid-therapy-guidelines-for-dogs-and-cats/",
+   "priority": "P1",
+   "target_sections": [
+    "TRIAGE",
+    "TRATTAMENTO",
+    "MONITORAGGIO_PAZIENTE",
+    "ASSISTENZA_SANITARIA"
+   ],
+   "title_prefixes": [
+    "shock",
+    "disidrat",
+    "ipovolem",
+    "perfus",
+    "ipotens",
+    "fluid"
+   ],
+   "keywords": [
+    "fluidoterapia",
+    "disidratazione",
+    "ipovolemia",
+    "shock",
+    "perfusione",
+    "cristalloidi",
+    "bilancio idrico",
+    "potassio",
+    "monitoraggio fluidi"
+   ],
+   "weighted_terms": {
+    "fluidoterapia": 10.0,
+    "disidratazione": 9.0,
+    "ipovolemia": 9.0,
+    "perfusione": 8.0,
+    "cristalloidi": 8.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Utile per pazienti in shock, con perdite GI o con deficit di perfusione."
+  },
+  {
+   "id": "basic_triage_dogs_cats_part_1_2024",
+   "title": "Basic triage in dogs and cats. Part I: respiratory distress and seizure activity",
+   "category": "triage/emergenza",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38304479/",
+   "priority": "P1",
+   "target_sections": [
+    "TRIAGE",
+    "SEGNI_CLINICI",
+    "ESAME_OBIETTIVO"
+   ],
+   "title_prefixes": [
+    "dispn",
+    "respir",
+    "tachipn",
+    "cian",
+    "convuls",
+    "epile",
+    "seiz"
+   ],
+   "require_name_patterns_any": [
+    "distress",
+    "dispne",
+    "tachipn",
+    "cianos",
+    "convuls",
+    "epilett",
+    "seiz"
+   ],
+   "keywords": [
+    "distress respiratorio",
+    "dispnea",
+    "tachipnea",
+    "cianosi",
+    "convulsioni",
+    "crisi epilettiche",
+    "stato epilettico"
+   ],
+   "weighted_terms": {
+    "dispnea": 10.0,
+    "tachipnea": 9.0,
+    "cianosi": 9.0,
+    "convulsioni": 10.0,
+    "epilettico": 8.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Da usare per domande iniziali e red flags in dispnea o crisi."
+  },
+  {
+   "id": "basic_triage_dogs_cats_part_2_2024",
+   "title": "Basic triage in dogs and cats. Part II: collapse and bleeding patients",
+   "category": "triage/emergenza",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38434167/",
+   "priority": "P1",
+   "target_sections": [
+    "TRIAGE",
+    "SEGNI_CLINICI",
+    "VALORI_CRITICI"
+   ],
+   "title_prefixes": [
+    "collass",
+    "sinco",
+    "emorrag",
+    "sanguin",
+    "shock",
+    "anem"
+   ],
+   "exclude_name_patterns": [
+    "tracheal",
+    "retinic",
+    "retina"
+   ],
+   "require_name_patterns_any": [
+    "collass",
+    "sinco",
+    "emorrag",
+    "sanguin",
+    "shock"
+   ],
+   "keywords": [
+    "collasso",
+    "sincope",
+    "emorragia",
+    "sanguinamento",
+    "shock emorragico",
+    "anemia acuta",
+    "ipotensione"
+   ],
+   "weighted_terms": {
+    "collasso": 10.0,
+    "sincope": 9.0,
+    "emorragia": 9.0,
+    "sanguinamento": 9.0,
+    "ipotensione": 8.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Riferimento utile per collasso, sanguinamento e priorita di stabilizzazione."
+  },
+  {
+   "id": "basic_triage_dogs_cats_part_3_2024",
+   "title": "Basic triage in dogs and cats. Part III: arrhythmias and the non-ambulatory patient",
+   "category": "triage/emergenza",
+   "year": 2024,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/38562973/",
+   "priority": "P1",
+   "target_sections": [
+    "TRIAGE",
+    "SEGNI_CLINICI",
+    "ESAME_OBIETTIVO"
+   ],
+   "title_prefixes": [
+    "aritm",
+    "bradic",
+    "tachic",
+    "pare",
+    "paral",
+    "deambul",
+    "sinco"
+   ],
+   "keywords": [
+    "aritmie",
+    "bradicardia",
+    "tachicardia",
+    "non deambulante",
+    "paresi",
+    "paralisi",
+    "debolezza acuta"
+   ],
+   "weighted_terms": {
+    "aritmie": 10.0,
+    "bradicardia": 9.0,
+    "tachicardia": 9.0,
+    "paresi": 9.0,
+    "paralisi": 9.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Utile per flow cardiaco e neurologico iniziale."
+  },
+  {
+   "id": "iris_guidelines_living",
+   "title": "IRIS Guidelines",
+   "category": "rene/urologia",
+   "year": 2026,
+   "url": "https://www.iris-kidney.com/iris-guidelines-1",
+   "priority": "P1",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "ALTRI_TEST_LABORATORIO",
+    "MONITORAGGIO_PAZIENTE",
+    "TRATTAMENTO"
+   ],
+   "title_prefixes": [
+    "ren",
+    "nef",
+    "azot",
+    "proteinur",
+    "urem",
+    "creatinin",
+    "sdma",
+    "glomer",
+    "pielone"
+   ],
+   "exclude_name_patterns": [
+    "adenocarcinom"
+   ],
+   "keywords": [
+    "malattia renale cronica",
+    "insufficienza renale",
+    "proteinuria",
+    "azotemia",
+    "uremia",
+    "sdma",
+    "creatinina",
+    "glomerulonefrite",
+    "pielonefrite",
+    "ak i",
+    "ck d"
+   ],
+   "weighted_terms": {
+    "proteinuria": 10.0,
+    "azotemia": 10.0,
+    "sdma": 10.0,
+    "creatinina": 9.0,
+    "uremia": 9.0,
+    "glomerulonefrite": 9.0
+   },
+   "per_source_top": 42,
+   "min_score": 14.0,
+   "notes": "Fonte living da mantenere separata dai PDF statici."
+  },
+  {
+   "id": "icatcare_lutd_cats_2025",
+   "title": "iCatCare consensus guidelines on lower urinary tract diseases in cats (2025)",
+   "category": "rene/urologia",
+   "year": 2025,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/39935081/",
+   "priority": "P1",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "DIAGNOSTICA_IMMAGINI",
+    "PROCEDURE_DIAGNOSTICHE",
+    "TRIAGE"
+   ],
+   "title_prefixes": [
+    "cist",
+    "uret",
+    "vesc",
+    "urol",
+    "strang",
+    "pollach",
+    "disur",
+    "ematur",
+    "pseudo"
+   ],
+   "exclude_name_patterns": [
+    "cani",
+    "cistina",
+    "pseudo"
+   ],
+   "require_name_patterns_any": [
+    "gatt",
+    "felin",
+    "disur",
+    "pollach",
+    "strang",
+    "ematur",
+    "flutd",
+    "fic"
+   ],
+   "keywords": [
+    "malattie delle basse vie urinarie feline",
+    "flutd",
+    "fic",
+    "ostruzione uretrale",
+    "disuria",
+    "stranguria",
+    "pollachiuria",
+    "ematuria",
+    "tappi uretrali",
+    "urolitiasi"
+   ],
+   "weighted_terms": {
+    "flutd": 10.0,
+    "stranguria": 10.0,
+    "pollachiuria": 9.0,
+    "disuria": 9.0,
+    "ematuria": 9.0,
+    "ostruzione": 9.0
+   },
+   "per_source_top": 36,
+   "min_score": 14.0,
+   "notes": "Molto utile per cistite idiopatica, ostruzione e imaging urinario nel gatto."
+  },
+  {
+   "id": "iscaid_bacterial_uti_guidelines_2019",
+   "title": "ISCAID guidelines for the diagnosis and management of bacterial urinary tract infections in dogs and cats (2019)",
+   "category": "rene/urologia",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30971357/",
+   "priority": "P1",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "ALTRI_TEST_LABORATORIO",
+    "TRATTAMENTO"
+   ],
+   "title_prefixes": [
+    "cist",
+    "urin",
+    "piel",
+    "prostat",
+    "vesc",
+    "ematur"
+   ],
+   "exclude_title_prefixes": [
+    "fung",
+    "iperplasia"
+   ],
+   "exclude_name_patterns": [
+    "idiopatic",
+    "incontinen",
+    "ritenzione",
+    "parassit",
+    "polipoid",
+    "megalia",
+    "riproduttore",
+    "ostruzion"
+   ],
+   "require_name_patterns_any": [
+    "batter",
+    "pielonefr",
+    "prostatit",
+    "urinocoltur",
+    "batteriur",
+    "piur",
+    "uti"
+   ],
+   "keywords": [
+    "infezioni urinarie batteriche",
+    "urinocoltura",
+    "batteriuria",
+    "piuria",
+    "cistite batterica",
+    "pielonefrite",
+    "prostatite batterica"
+   ],
+   "weighted_terms": {
+    "urinocoltura": 10.0,
+    "batteriuria": 9.0,
+    "piuria": 9.0,
+    "pielonefrite": 9.0,
+    "prostatite": 8.0
+   },
+   "per_source_top": 34,
+   "min_score": 14.0,
+   "notes": "Rende piu rigoroso il confine tra LUTD non batterica e vera UTI."
+  },
+  {
+   "id": "acvim_pancreatitis_cats_2021",
+   "title": "ACVIM consensus statement on pancreatitis in cats (2021)",
+   "category": "gastroenterologia",
+   "year": 2021,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/33587762/",
+   "priority": "P1",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "ALTRI_TEST_LABORATORIO",
+    "DIAGNOSTICA_IMMAGINI",
+    "PROCEDURE_DIAGNOSTICHE"
+   ],
+   "title_prefixes": [
+    "pancre",
+    "triad",
+    "fpl"
+   ],
+   "exclude_title_prefixes": [
+    "adeno",
+    "insuff"
+   ],
+   "exclude_name_patterns": [
+    "cani"
+   ],
+   "require_name_patterns_any": [
+    "gatt",
+    "felin",
+    "triad",
+    "fpl"
+   ],
+   "keywords": [
+    "pancreatite felina",
+    "fpl",
+    "fpli",
+    "triadite felina",
+    "ecografia pancreatica felina"
+   ],
+   "weighted_terms": {
+    "pancreatite": 8.0,
+    "felina": 10.0,
+    "fpl": 10.0,
+    "fpli": 10.0,
+    "triadite": 9.0
+   },
+   "per_source_top": 22,
+   "min_score": 16.0,
+   "notes": "Serve per dare piu dettaglio a fPLI e ai reperti ecografici attesi."
+  },
+  {
+   "id": "acvim_imha_dogs_cats_2019",
+   "title": "ACVIM consensus statement on IMHA in dogs and cats (2019)",
+   "category": "ematologia",
+   "year": 2019,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30806491/",
+   "priority": "P1",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "ALTRI_TEST_LABORATORIO",
+    "PROCEDURE_DIAGNOSTICHE",
+    "TRIAGE"
+   ],
+   "title_prefixes": [
+    "anem",
+    "emolit",
+    "imha",
+    "sferoc",
+    "agglut",
+    "coombs",
+    "bilir"
+   ],
+   "require_name_patterns_any": [
+    "immunom",
+    "emolit",
+    "imha",
+    "sferoc",
+    "agglut",
+    "coombs",
+    "bilirubin"
+   ],
+   "keywords": [
+    "anemia emolitica immunomediata",
+    "imha",
+    "sferociti",
+    "autoagglutinazione",
+    "coombs",
+    "bilirubinuria",
+    "emolisi",
+    "reticolocitosi"
+   ],
+   "weighted_terms": {
+    "imha": 10.0,
+    "sferociti": 10.0,
+    "autoagglutinazione": 10.0,
+    "coombs": 9.0,
+    "bilirubinuria": 8.0,
+    "emolisi": 8.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Molto utile per emocromo, striscio e test immunoematologici."
+  },
+  {
+   "id": "acvim_systemic_hypertension_2018",
+   "title": "ACVIM consensus statement on systemic hypertension in dogs and cats (2018)",
+   "category": "ipertensione",
+   "year": 2018,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/30353952/",
+   "priority": "P1",
+   "target_sections": [
+    "ALTRI_TEST_LABORATORIO",
+    "MONITORAGGIO_PAZIENTE",
+    "TRATTAMENTO"
+   ],
+   "title_prefixes": [
+    "ipertens",
+    "retin",
+    "fund",
+    "ocul",
+    "distac",
+    "rene"
+   ],
+   "exclude_title_prefixes": [
+    "port",
+    "polmon"
+   ],
+   "keywords": [
+    "ipertensione sistemica",
+    "pressione arteriosa",
+    "retinopatia ipertensiva",
+    "distacco di retina",
+    "fundus",
+    "target organ damage"
+   ],
+   "weighted_terms": {
+    "ipertensione": 10.0,
+    "retinopatia": 9.0,
+    "fundus": 8.0,
+    "distacco": 7.5
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Utile per PA sistolica, fundus e danno d'organo target."
+  },
+  {
+   "id": "acvim_chronic_inflammatory_enteropathy_2026",
+   "title": "ACVIM-endorsed consensus statement on chronic inflammatory enteropathy in dogs (2026)",
+   "category": "gastroenterologia",
+   "year": 2026,
+   "url": "https://pubmed.ncbi.nlm.nih.gov/41742497/",
+   "priority": "P1",
+   "target_sections": [
+    "ALTRI_TEST_LABORATORIO",
+    "DIAGNOSTICA_IMMAGINI",
+    "PROCEDURE_DIAGNOSTICHE",
+    "DIAGNOSI_DIFFERENZIALE"
+   ],
+   "title_prefixes": [
+    "diarr",
+    "enter",
+    "colit",
+    "gast",
+    "vomit",
+    "ibd",
+    "malass",
+    "cobal"
+   ],
+   "exclude_title_prefixes": [
+    "infett"
+   ],
+   "exclude_name_patterns": [
+    "gatti",
+    "gastrit",
+    "gastropat",
+    "emorragica acuta"
+   ],
+   "require_name_patterns_any": [
+    "cani",
+    "cane",
+    "canin",
+    "enteropat",
+    "cobalamin",
+    "malassorb",
+    "ibd"
+   ],
+   "keywords": [
+    "enteropatia cronica infiammatoria",
+    "diarrea cronica",
+    "enterite cronica",
+    "malassorbimento",
+    "cobalamina",
+    "biopsia intestinale",
+    "endoscopia",
+    "eco addome"
+   ],
+   "weighted_terms": {
+    "enteropatia": 10.0,
+    "diarrea": 8.0,
+    "cobalamina": 8.5,
+    "biopsia": 8.0,
+    "endoscopia": 8.0,
+    "malassorbimento": 8.0
+   },
+   "per_source_top": 32,
+   "min_score": 12.0,
+   "notes": "Completa e aggiorna la vecchia guideline GI/biopsia gia presente nel repo."
+  },
+  {
+   "id": "aaha_pain_management_guidelines_2022",
+   "title": "2022 AAHA Pain Management Guidelines for Dogs and Cats",
+   "category": "dolore/analgesia",
+   "year": 2022,
+   "url": "https://www.aaha.org/resources/2022-aaha-pain-management-guidelines-for-dogs-and-cats/",
+   "priority": "P2",
+   "target_sections": [
+    "TRIAGE",
+    "TRATTAMENTO",
+    "ASSISTENZA_SANITARIA",
+    "MONITORAGGIO_PAZIENTE"
+   ],
+   "title_prefixes": [
+    "dolor",
+    "alg",
+    "artr",
+    "osteo",
+    "zopp",
+    "lamen",
+    "analg",
+    "postop"
+   ],
+   "keywords": [
+    "dolore acuto",
+    "dolore cronico",
+    "analgesia",
+    "nocicezione",
+    "osteoartrite",
+    "zoppia dolorosa",
+    "scala del dolore",
+    "pain score"
+   ],
+   "weighted_terms": {
+    "dolore": 10.0,
+    "analgesia": 10.0,
+    "nocicezione": 8.5,
+    "osteoartrite": 8.5,
+    "dolorosa": 8.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Utile per pazienti dolorosi, valutazione severita e gestione analgesica."
+  },
+  {
+   "id": "aafp_aaha_antimicrobial_stewardship_2022",
+   "title": "2022 AAFP/AAHA Antimicrobial Stewardship Guidelines",
+   "category": "stewardship/antimicrobici",
+   "year": 2022,
+   "url": "https://www.aaha.org/resources/2022-aafpaaha-antimicrobial-stewardship-guidelines/",
+   "priority": "P2",
+   "target_sections": [
+    "TRATTAMENTO",
+    "FARMACI_SCELTA",
+    "PRECAUZIONI"
+   ],
+   "title_prefixes": [
+    "antibiot",
+    "antimicro",
+    "pioderm",
+    "cist",
+    "piel",
+    "prostat",
+    "polmon",
+    "settic",
+    "ferit"
+   ],
+   "exclude_title_prefixes": [
+    "fung",
+    "vir"
+   ],
+   "keywords": [
+    "stewardship antibiotica",
+    "antimicrobial stewardship",
+    "antibiotici empirici",
+    "coltura e sensibilita",
+    "de-escalation",
+    "uso prudente antibiotici",
+    "resistenza antimicrobica"
+   ],
+   "weighted_terms": {
+    "antibiotici": 10.0,
+    "antimicrobica": 9.0,
+    "sensibilita": 8.5,
+    "resistenza": 8.5,
+    "stewardship": 10.0
+   },
+   "per_source_top": 22,
+   "min_score": 12.0,
+   "notes": "Riferimento per evitare raccomandazioni antibiotiche troppo generiche o non motivate."
+  },
+  {
+   "id": "aafp_isfm_cat_friendly_guidelines_2022",
+   "title": "2022 AAFP/ISFM Cat Friendly Veterinary Interaction Guidelines: Approach and Handling Techniques",
+   "category": "cat-friendly/handling",
+   "year": 2022,
+   "url": "https://catvets.com/publication/2022-aafp-isfm-cat-friendly-veterinary-interaction-guidelines-approach-and-handling-techniques/",
+   "priority": "P2",
+   "target_sections": [
+    "TRIAGE",
+    "PROCEDURE_DIAGNOSTICHE",
+    "ASSISTENZA_INFERMIERISTICA"
+   ],
+   "title_prefixes": [
+    "paur",
+    "aggress",
+    "stress",
+    "ans",
+    "comport",
+    "visit",
+    "conten",
+    "manipol"
+   ],
+   "exclude_name_patterns": [
+    "cani"
+   ],
+   "require_name_patterns_any": [
+    "gatt",
+    "felin",
+    "intergatto"
+   ],
+   "keywords": [
+    "cat friendly",
+    "handling del gatto",
+    "contenzione a basso stress",
+    "paura in visita",
+    "aggressivita in visita",
+    "manipolazione del gatto",
+    "trasporto del gatto"
+   ],
+   "weighted_terms": {
+    "stress": 9.0,
+    "aggressivita": 9.0,
+    "contenzione": 9.0,
+    "manipolazione": 9.0,
+    "visita": 8.0
+   },
+   "per_source_top": 12,
+   "min_score": 12.0,
+   "notes": "Migliora la fattibilita reale di esame e triage nel gatto stressato o difensivo."
+  },
+  {
+   "id": "wsava_renal_standardization_guidelines",
+   "title": "WSAVA Renal Standardization Guidelines",
+   "category": "rene/urologia",
+   "year": 2026,
+   "url": "https://wsava.org/Global-Guidelines/Renal-Standardization-Guidelines/",
+   "priority": "P2",
+   "target_sections": [
+    "PROCEDURE_DIAGNOSTICHE",
+    "RISULTATI_PATOLOGICI",
+    "ALTRI_TEST_LABORATORIO"
+   ],
+   "title_prefixes": [
+    "ren",
+    "nef",
+    "glomer",
+    "tubul",
+    "proteinur",
+    "azot",
+    "pielone"
+   ],
+   "exclude_name_patterns": [
+    "adenocarcinom"
+   ],
+   "keywords": [
+    "standardizzazione renale",
+    "biopsia renale",
+    "istopatologia renale",
+    "glomerulonefrite",
+    "tubulointerstiziale",
+    "proteinuria renale"
+   ],
+   "weighted_terms": {
+    "biopsia": 8.0,
+    "renale": 10.0,
+    "glomerulonefrite": 9.0,
+    "proteinuria": 9.0,
+    "istopatologia": 8.0
+   },
+   "per_source_top": 18,
+   "min_score": 12.0,
+   "notes": "Utile per allineare procedure e reperti patologici renali oltre alla sola stadiazione IRIS."
+  },
+  {
+   "id": "wsava_liver_disease_guidelines",
+   "title": "WSAVA Liver Disease Guidelines",
+   "category": "epatologia",
+   "year": 2026,
+   "url": "https://wsava.org/Global-Guidelines/Liver-Disease-Guidelines/",
+   "priority": "P2",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "RISULTATI_PATOLOGICI",
+    "PROCEDURE_DIAGNOSTICHE"
+   ],
+   "title_prefixes": [
+    "epat",
+    "fegat",
+    "cole",
+    "colang",
+    "itter",
+    "bilir",
+    "epato",
+    "shunt"
+   ],
+   "keywords": [
+    "malattia epatica",
+    "epatopatia",
+    "colangite",
+    "epatite",
+    "ittero",
+    "enzimi epatici",
+    "biopsia epatica",
+    "acidi biliari"
+   ],
+   "weighted_terms": {
+    "epatica": 10.0,
+    "epatite": 9.0,
+    "colangite": 9.0,
+    "ittero": 9.0,
+    "bilirubina": 8.0,
+    "biliari": 8.0
+   },
+   "per_source_top": 24,
+   "min_score": 12.0,
+   "notes": "Aggiunge riferimenti trasversali per laboratorio, imaging e patologia epatica."
+  },
+  {
+   "id": "wsava_vaccination_guidelines_2024",
+   "title": "WSAVA Vaccination Guidelines 2024",
+   "category": "vaccinazioni",
+   "year": 2024,
+   "url": "https://doi.org/10.1111/jsap.13718",
+   "canonical_url": "https://onlinelibrary.wiley.com/doi/10.1111/jsap.13718",
+   "priority": "P1",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "replaces": "guidelines_for_the_vaccination_of_dogs_and_cats",
+   "target_sections": [
+    "PREVENZIONE",
+    "EDUCAZIONE_PROPRIETARIO",
+    "FOLLOW_UP"
+   ],
+   "title_prefixes": [
+    "vaccin",
+    "immuniz",
+    "richiam",
+    "core"
+   ],
+   "keywords": [
+    "vaccinazione",
+    "vaccino core",
+    "vaccino non core",
+    "richiamo vaccinale",
+    "protocollo vaccinale",
+    "immunita"
+   ],
+   "weighted_terms": {
+    "vaccinazione": 10.0,
+    "vaccino": 9.0,
+    "richiamo": 7.0,
+    "immunizzazione": 7.0
+   },
+   "per_source_top": 20,
+   "min_score": 10.0,
+   "notes": "WSAVA VGG 2024, JSAP 65(5):277-316, PMID 38568777. Aggiorna la 2016."
+  },
+  {
+   "id": "aaha_anesthesia_monitoring_2020",
+   "title": "2020 AAHA Anesthesia and Monitoring Guidelines for Dogs and Cats",
+   "category": "anestesia/monitoraggio",
+   "year": 2020,
+   "url": "https://www.aaha.org/resources/2020-aaha-anesthesia-and-monitoring-guidelines-for-dogs-and-cats/",
+   "canonical_url": "https://www.aaha.org/resources/2020-aaha-anesthesia-and-monitoring-guidelines-for-dogs-and-cats/",
+   "priority": "P1",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "CONSIDERAZIONI_CHIRURGICHE",
+    "MONITORAGGIO_PAZIENTE",
+    "PROCEDURE_DIAGNOSTICHE",
+    "TRATTAMENTO"
+   ],
+   "title_prefixes": [
+    "anestes",
+    "sedaz",
+    "chirurg",
+    "perioper"
+   ],
+   "keywords": [
+    "anestesia",
+    "monitoraggio anestesiologico",
+    "capnografia",
+    "pulsossimetria",
+    "sedazione",
+    "premedicazione"
+   ],
+   "weighted_terms": {
+    "anestesia": 10.0,
+    "monitoraggio": 8.0,
+    "sedazione": 8.0,
+    "capnografia": 7.0
+   },
+   "per_source_top": 15,
+   "min_score": 10.0,
+   "notes": "Standard di anestesia e monitoraggio perioperatorio."
+  },
+  {
+   "id": "aafp_isfm_cat_friendly_environment_2022",
+   "title": "2022 AAFP/ISFM Cat Friendly Veterinary Environment Guidelines",
+   "category": "cat-friendly/ambiente",
+   "year": 2022,
+   "url": "https://journals.sagepub.com/doi/10.1177/1098612X221128763",
+   "canonical_url": "https://catvets.com/guidelines/practice-guidelines/cat-friendly-veterinary-environment-guidelines",
+   "priority": "P2",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "EDUCAZIONE_PROPRIETARIO",
+    "ASSISTENZA_INFERMIERISTICA",
+    "PREVENZIONE"
+   ],
+   "title_prefixes": [
+    "stress",
+    "comportament",
+    "ambient",
+    "felin"
+   ],
+   "keywords": [
+    "ambiente felino",
+    "stress felino",
+    "arricchimento ambientale",
+    "lettiera",
+    "gatto indoor",
+    "risorse ambientali"
+   ],
+   "weighted_terms": {
+    "arricchimento": 8.0,
+    "stress": 7.0,
+    "ambiente": 7.0,
+    "lettiera": 7.0
+   },
+   "per_source_top": 8,
+   "min_score": 12.0,
+   "notes": "Distinta dalla Cat Friendly Interaction 2022 (handling)."
+  },
+  {
+   "id": "aaha_senior_care_2023",
+   "title": "2023 AAHA Senior Care Guidelines for Dogs and Cats",
+   "category": "geriatria",
+   "year": 2023,
+   "url": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/",
+   "canonical_url": "https://www.aaha.org/resources/2023-aaha-senior-care-guidelines-for-dogs-and-cats/",
+   "priority": "P2",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "FOLLOW_UP",
+    "MONITORAGGIO_PAZIENTE",
+    "PREVENZIONE",
+    "EDUCAZIONE_PROPRIETARIO"
+   ],
+   "title_prefixes": [
+    "senior",
+    "anzian",
+    "geriatr",
+    "cognit"
+   ],
+   "keywords": [
+    "paziente anziano",
+    "geriatria",
+    "screening senior",
+    "qualita di vita",
+    "declino cognitivo"
+   ],
+   "weighted_terms": {
+    "anziano": 8.0,
+    "geriatria": 9.0,
+    "senior": 8.0,
+    "cognitivo": 7.0
+   },
+   "per_source_top": 10,
+   "min_score": 11.0,
+   "notes": "Cura del paziente geriatrico cane/gatto."
+  },
+  {
+   "id": "aaha_canine_life_stage_2019",
+   "title": "2019 AAHA Canine Life Stage Guidelines",
+   "category": "prevenzione",
+   "year": 2019,
+   "url": "https://www.aaha.org/resources/2019-aaha-canine-life-stage-guidelines/",
+   "canonical_url": "https://www.aaha.org/resources/2019-aaha-canine-life-stage-guidelines/",
+   "priority": "P2",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "PREVENZIONE",
+    "FOLLOW_UP",
+    "EDUCAZIONE_PROPRIETARIO"
+   ],
+   "title_prefixes": [
+    "prevenz",
+    "screening",
+    "benessere",
+    "cucciol"
+   ],
+   "keywords": [
+    "fasi della vita",
+    "prevenzione",
+    "visita di benessere",
+    "screening",
+    "cure del cucciolo"
+   ],
+   "weighted_terms": {
+    "prevenzione": 7.0,
+    "screening": 7.0,
+    "benessere": 7.0
+   },
+   "per_source_top": 6,
+   "min_score": 12.0,
+   "notes": "Piano di cure per fasi di vita del cane."
+  },
+  {
+   "id": "aaha_aafp_feline_life_stage_2021",
+   "title": "2021 AAHA/AAFP Feline Life Stage Guidelines",
+   "category": "prevenzione",
+   "year": 2021,
+   "url": "https://journals.sagepub.com/doi/10.1177/1098612X21993657",
+   "canonical_url": "https://catvets.com/guidelines/practice-guidelines/life-stage-guidelines",
+   "priority": "P2",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "PREVENZIONE",
+    "FOLLOW_UP",
+    "EDUCAZIONE_PROPRIETARIO"
+   ],
+   "title_prefixes": [
+    "prevenz",
+    "screening",
+    "benessere",
+    "gattin",
+    "felin"
+   ],
+   "keywords": [
+    "fasi della vita felina",
+    "prevenzione",
+    "visita di benessere",
+    "screening",
+    "cure del gattino"
+   ],
+   "weighted_terms": {
+    "prevenzione": 7.0,
+    "screening": 7.0,
+    "felino": 6.0
+   },
+   "per_source_top": 6,
+   "min_score": 12.0,
+   "notes": "Piano di cure per fasi di vita del gatto."
+  },
+  {
+   "id": "aaha_diabetes_management_2018_2022",
+   "title": "AAHA Diabetes Management Guidelines for Dogs and Cats (2018, agg. 2022)",
+   "category": "endocrinologia",
+   "year": 2018,
+   "url": "https://www.aaha.org/resources/2018-aaha-diabetes-management-guideline-for-dogs-and-cats/",
+   "canonical_url": "https://www.aaha.org/resources/2018-aaha-diabetes-management-guideline-for-dogs-and-cats/",
+   "priority": "P1",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "TRATTAMENTO",
+    "FARMACI_SCELTA",
+    "MONITORAGGIO_PAZIENTE",
+    "DIETA"
+   ],
+   "title_prefixes": [
+    "diabet",
+    "glicem",
+    "insulin",
+    "chetoacid"
+   ],
+   "keywords": [
+    "diabete mellito",
+    "insulina",
+    "glicemia",
+    "fruttosamina",
+    "chetoacidosi diabetica",
+    "curva glicemica"
+   ],
+   "weighted_terms": {
+    "diabete": 10.0,
+    "insulina": 9.0,
+    "glicemia": 8.0,
+    "chetoacidosi": 8.0,
+    "fruttosamina": 7.0
+   },
+   "per_source_top": 10,
+   "min_score": 10.0,
+   "notes": "Gestione del diabete mellito; update 2022."
+  },
+  {
+   "id": "aaha_selected_endocrinopathies_2023",
+   "title": "2023 AAHA Selected Endocrinopathies of Dogs and Cats Guidelines",
+   "category": "endocrinologia",
+   "year": 2023,
+   "url": "https://www.aaha.org/resources/2023-aaha-selected-endocrinopathies-of-dogs-and-cats-guidelines/",
+   "canonical_url": "https://www.aaha.org/resources/2023-aaha-selected-endocrinopathies-of-dogs-and-cats-guidelines/",
+   "priority": "P1",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "ESAMI_EMATOCHIMICI_URINE",
+    "ALTRI_TEST_LABORATORIO",
+    "TRATTAMENTO",
+    "DIAGNOSI"
+   ],
+   "title_prefixes": [
+    "tiroid",
+    "ipotiroid",
+    "ipertiroid",
+    "cushing",
+    "addison",
+    "adrenocortic",
+    "endocrin"
+   ],
+   "keywords": [
+    "ipotiroidismo",
+    "ipertiroidismo",
+    "iperadrenocorticismo",
+    "ipoadrenocorticismo",
+    "cortisolo",
+    "ACTH",
+    "tiroxina"
+   ],
+   "weighted_terms": {
+    "tiroide": 8.0,
+    "cushing": 8.0,
+    "addison": 8.0,
+    "cortisolo": 7.0,
+    "adrenocorticismo": 8.0
+   },
+   "per_source_top": 12,
+   "min_score": 10.0,
+   "notes": "Tiroide e surrene cane/gatto."
+  },
+  {
+   "id": "acvim_mmvd_2019",
+   "title": "ACVIM Consensus Guidelines: Myxomatous Mitral Valve Disease in Dogs (2019)",
+   "category": "cardiologia",
+   "year": 2019,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC6524084/",
+   "canonical_url": "https://onlinelibrary.wiley.com/doi/10.1111/jvim.15488",
+   "priority": "P1",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "DIAGNOSTICA_IMMAGINI",
+    "TRATTAMENTO",
+    "FARMACI_SCELTA",
+    "MONITORAGGIO_PAZIENTE"
+   ],
+   "title_prefixes": [
+    "mitral",
+    "valvol",
+    "endocardios",
+    "soffio",
+    "scompenso",
+    "cardiac",
+    "insufficienza card"
+   ],
+   "keywords": [
+    "malattia valvolare mitralica",
+    "endocardiosi mitralica",
+    "soffio cardiaco",
+    "scompenso cardiaco congestizio",
+    "pimobendan",
+    "rimodellamento cardiaco"
+   ],
+   "weighted_terms": {
+    "mitralica": 10.0,
+    "valvolare": 9.0,
+    "scompenso": 8.0,
+    "pimobendan": 8.0,
+    "soffio": 7.0
+   },
+   "per_source_top": 10,
+   "min_score": 10.0,
+   "notes": "Stadiazione ACVIM (B1/B2/C/D) e terapia MMVD."
+  },
+  {
+   "id": "acvim_pulmonary_hypertension_2020",
+   "title": "ACVIM Consensus Statement: Pulmonary Hypertension in Dogs (2020)",
+   "category": "cardiologia",
+   "year": 2020,
+   "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC7517858/",
+   "canonical_url": "https://onlinelibrary.wiley.com/doi/10.1111/jvim.15725",
+   "priority": "P1",
+   "verified_on": "2026-06-01",
+   "integration_status": "to-integrate",
+   "source_status": "web-curated",
+   "target_sections": [
+    "DIAGNOSTICA_IMMAGINI",
+    "PROCEDURE_DIAGNOSTICHE",
+    "TRATTAMENTO",
+    "PROGNOSI"
+   ],
+   "title_prefixes": [
+    "ipertension",
+    "polmonar",
+    "dirofilar",
+    "cuore polmonar",
+    "respir"
+   ],
+   "keywords": [
+    "ipertensione polmonare",
+    "pressione arteriosa polmonare",
+    "ecocardiografia doppler",
+    "dirofilariosi",
+    "sildenafil"
+   ],
+   "weighted_terms": {
+    "polmonare": 9.0,
+    "ipertensione": 8.0,
+    "doppler": 7.0,
+    "sildenafil": 7.0
+   },
+   "per_source_top": 8,
+   "min_score": 11.0,
+   "notes": "Diagnosi (Doppler) e gestione ipertensione polmonare."
+  }
+ ]
+}

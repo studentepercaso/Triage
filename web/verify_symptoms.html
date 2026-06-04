@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Verifica mappatura sintomi</title>
+</head>
+
+<body>
+    <h2>Verifica mappatura sintomi</h2>
+    <pre id="output">Caricamento database... attendi circa 3 secondi.</pre>
+    <script>
+        // Carichiamo app.js normalmente (configura lo stato globale), poi eseguiamo i controlli dopo il caricamento.
+    </script>
+    <script src="./app.js" type="module"></script>
+    <script>
+        function runCheck() {
+            if (typeof state === 'undefined' || !state.normalized || state.normalized.length === 0) {
+                setTimeout(runCheck, 500);
+                return;
+            }
+
+            const out = document.getElementById('output');
+            const L = [];
+
+            L.push('=== VERIFICA MAPPATURA DEI SINTOMI ===');
+            L.push(`Voci totali: ${state.normalized.length}`);
+            L.push('');
+
+            const inSympSearch = state.normalized.filter(e => (e.symptomsSearch || '').includes('vomito'));
+            L.push(`Voci con "vomito" in symptomsSearch: ${inSympSearch.length}`);
+
+            const inTokenSet = state.normalized.filter(e => e.symptomTokenSet && e.symptomTokenSet.has('vomito'));
+            L.push(`Voci con "vomito" in symptomTokenSet: ${inTokenSet.length}`);
+
+            // matchesInitialSymptom è definita in app.js
+            try {
+                const matched = state.normalized.filter(e => matchesInitialSymptom(e, 'vomito', ['vomito']));
+                L.push(`matchesInitialSymptom("vomito"): ${matched.length}`);
+            } catch (err) {
+                L.push(`Errore matchesInitialSymptom: ${err.message}`);
+                // fallback: uso symptomsSearch
+                const matched = state.normalized.filter(e =>
+                    (e.symptomsSearch || '').includes('vomito') || (e.symptomTokenSet && e.symptomTokenSet.has('vomito'))
+                );
+                L.push(`Unione (symptomsSearch OR symptomTokenSet): ${matched.length}`);
+            }
+
+            L.push('');
+            L.push('--- Test filtro sesso ---');
+            try {
+                const sexAll = state.normalized.filter(e => matchesInitialSymptom(e, 'vomito', ['vomito']));
+                L.push(`Sesso=all: ${sexAll.length}`);
+                const sexMI = sexAll.filter(e => sexMatch(e, 'male_intact'));
+                L.push(`Sesso=maschio_intatto: ${sexMI.length}`);
+                const sexM = sexAll.filter(e => sexMatch(e, 'male'));
+                L.push(`Sesso=maschio: ${sexM.length}`);
+                const sexFI = sexAll.filter(e => sexMatch(e, 'female_intact'));
+                L.push(`Sesso=femmina_intatta: ${sexFI.length}`);
+                const sexF = sexAll.filter(e => sexMatch(e, 'female'));
+                L.push(`Sesso=femmina: ${sexF.length}`);
+
+                const femOnly = sexAll.filter(e => !sexMatch(e, 'male'));
+                L.push(`\nSolo femmine (escluse dal filtro maschio): ${femOnly.length}`);
+                femOnly.forEach(e => L.push(`  - ${e.name}`));
+
+                const maleOnly = sexAll.filter(e => !sexMatch(e, 'female'));
+                L.push(`\nSolo maschi (escluse dal filtro femmina): ${maleOnly.length}`);
+                maleOnly.forEach(e => L.push(`  - ${e.name}`));
+            } catch (err) {
+                L.push(`Errore filtro sesso: ${err.message}`);
+            }
+
+            out.textContent = L.join('\n');
+        }
+
+        setTimeout(runCheck, 3000);
+    </script>
+</body>
+
+</html>

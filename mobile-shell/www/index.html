@@ -1,0 +1,766 @@
+<!doctype html>
+<html lang="it">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Consulto Veterinario</title>
+  <meta name="description"
+    content="Consulto veterinario locale: ricerca clinica rapida e triage guidato." />
+  <meta name="theme-color" content="#0d8a78" />
+  <meta name="mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-capable" content="yes" />
+  <meta name="apple-mobile-web-app-status-bar-style" content="default" />
+  <meta name="apple-mobile-web-app-title" content="Consulto Vet" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" href="./icons/app-icon.svg" type="image/svg+xml" />
+  <link rel="apple-touch-icon" href="./icons/app-icon.svg" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=Outfit:wght@600;700;800&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+
+<body>
+  <!-- TOP BAR -->
+  <header class="topbar">
+    <div class="container topbar__inner">
+      <div class="brand">
+        <div class="brand__logo" aria-hidden="true">
+          <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path
+              d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+        </div>
+        <div class="brand__text">
+          <div class="brand__title">Consulto Veterinario</div>
+        </div>
+      </div>
+
+      <!-- TAB NAVIGATION -->
+      <nav class="tab-nav" id="tabNav" role="tablist" aria-label="Navigazione principale">
+        <button class="tab-nav__btn tab-nav__btn--active" id="tabBtnSearch" role="tab" aria-selected="true"
+          aria-controls="panelSearch" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <span>Ricerca</span>
+        </button>
+        <button class="tab-nav__btn" id="tabBtnTriage" role="tab" aria-selected="false" aria-controls="panelTriage"
+          type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4"
+            stroke-linecap="round" stroke-linejoin="round">
+            <path d="M22 12h-4l-3 9L9 3l-3 9H2" />
+          </svg>
+          <span>Triage</span>
+        </button>
+      </nav>
+
+      <div class="topbar__actions">
+        <span class="kbdhint" title="Metti il focus nella ricerca">/ o Ctrl+K</span>
+        <button class="btn btn--ghost btn--icon" id="aboutBtn" type="button" title="Informazioni" aria-label="Informazioni">
+          <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="12" cy="12" r="10" />
+            <line x1="12" y1="16" x2="12" y2="12" />
+            <line x1="12" y1="8" x2="12.01" y2="8" />
+          </svg>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════ PANEL: RICERCA ═══════════════ -->
+  <main class="container" id="panelSearch" role="tabpanel" aria-labelledby="tabBtnSearch">
+
+    <!-- Search bar — unico elemento prominente -->
+    <section class="search-hero">
+      <div class="search-hero__inner">
+        <div class="searchbox">
+          <svg class="searchbox__icon" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+            stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round">
+            <circle cx="11" cy="11" r="8" />
+            <line x1="21" y1="21" x2="16.65" y2="16.65" />
+          </svg>
+          <input id="queryInput" class="searchbox__input" type="search"
+            placeholder="Cerca patologia, farmaco, procedura..." autocomplete="off" spellcheck="false" />
+          <button id="clearBtn" class="searchbox__clear" type="button" title="Svuota">&times;</button>
+          <button class="btn btn--primary btn--search" id="searchBtn" type="button">Cerca</button>
+        </div>
+        <div class="suggestions" id="suggestions" hidden></div>
+      </div>
+    </section>
+
+    <!-- Type chips — visibili, compatti -->
+    <div class="type-chips" id="typeChips">
+      <button class="type-chip type-chip--active" data-type="all">Tutti</button>
+      <button class="type-chip" data-type="disease">Malattie</button>
+      <button class="type-chip" data-type="procedure">Procedure</button>
+      <button class="type-chip" data-type="lab_test">Test di laboratorio</button>
+    </div>
+
+    <!-- Filtri avanzati — nascosti di default -->
+    <details class="filters-panel card" id="filtersDetails">
+      <summary class="filters-panel__summary">
+        <div class="filters-panel__left">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+            stroke-linecap="round" stroke-linejoin="round">
+            <polygon points="22 3 2 3 10 12.46 10 19 14 21 14 12.46 22 3" />
+          </svg>
+          <span>Filtri avanzati</span>
+        </div>
+        <span class="filters-panel__meta" id="filtersSummaryMeta"></span>
+      </summary>
+      <div class="filters-panel__body">
+        <div class="controls__row">
+          <label class="field">
+            <span class="field__label">Database</span>
+            <div id="datasetDisplay" class="field__control field__control--static">
+              V7 inline + farmaci IT (repair full)
+            </div>
+          </label>
+          <label class="field">
+            <span class="field__label">Ricerca in</span>
+            <select id="modeSelect" class="field__control">
+              <option value="all" selected>Tutto (titolo + testo)</option>
+              <option value="full">Solo testo completo</option>
+              <option value="name">Solo titolo</option>
+              <option value="updates">Solo aggiornamenti (UE + in linea)</option>
+              <option value="section">Sezione specifica</option>
+            </select>
+          </label>
+          <label class="field field--grow" id="sectionField" hidden>
+            <span class="field__label">Sezione</span>
+            <select id="sectionSelect" class="field__control"></select>
+          </label>
+        </div>
+        <div class="controls__row">
+          <!-- Tipo ora gestito dai chip, select nascosto per compatibilita JS -->
+          <select id="typeSelect" class="field__control" hidden>
+            <option value="all" selected>Tutti</option>
+            <option value="disease">Malattie</option>
+            <option value="procedure">Procedure</option>
+            <option value="lab_test">Test lab</option>
+          </select>
+
+          <label class="field field--small">
+            <span class="field__label">Limite</span>
+            <select id="limitSelect" class="field__control">
+              <option value="20">20</option>
+              <option value="50" selected>50</option>
+              <option value="100">100</option>
+              <option value="250">250</option>
+              <option value="0">Tutti</option>
+            </select>
+          </label>
+
+          <div class="field field--small field--toggle">
+            <span class="field__label">Ricerca</span>
+            <label class="toggle">
+              <input id="autoSearchToggle" type="checkbox" checked />
+              <span>Live</span>
+            </label>
+          </div>
+
+          <div class="field field--small">
+            <span class="field__label">Azioni</span>
+            <div class="btnrow">
+              <button class="btn" id="reloadBtn" type="button">Ricarica</button>
+              <button class="btn btn--ghost" id="resetFiltersBtn" type="button">Reset</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </details>
+
+    <!-- Meta (semplificato) -->
+    <div class="meta-bar" id="metaLine">
+      <div class="meta-bar__left" id="metaLeft">Caricamento...</div>
+      <div class="meta-bar__right"></div>
+    </div>
+
+    <!-- Results grid -->
+    <section class="grid">
+      <aside class="card panel-results" aria-label="Risultati">
+        <div class="panel-results__header">
+          <div class="panel-results__titleWrap">
+            <div class="panel-results__title">Risultati</div>
+            <div class="panel-results__summary" id="resultsSummary">-</div>
+          </div>
+          <div class="panel-results__count" id="resultsCount">-</div>
+        </div>
+        <div class="panel-results__list" id="resultsList"></div>
+      </aside>
+
+      <section class="card panel-detail" aria-label="Dettaglio">
+        <div class="panel-detail__header">
+          <div>
+            <div class="panel-detail__title" id="detailTitle">Seleziona un risultato</div>
+            <div class="panel-detail__subtitle" id="detailSubtitle"></div>
+          </div>
+          <div class="panel-detail__actions">
+            <button class="btn btn--ghost" id="copyMdBtn" type="button" disabled>Copia</button>
+          </div>
+        </div>
+        <div class="panel-detail__body" id="detailBody">
+          <div class="empty">
+            <div class="empty__icon">
+              <svg width="32" height="32" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5"
+                stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="11" cy="11" r="8" />
+                <line x1="21" y1="21" x2="16.65" y2="16.65" />
+              </svg>
+            </div>
+            <div class="empty__title">Inizia a digitare per cercare</div>
+          </div>
+        </div>
+      </section>
+    </section>
+  </main>
+
+  <!-- ═══════════════ PANEL: TRIAGE ═══════════════ -->
+  <main class="container" id="panelTriage" role="tabpanel" aria-labelledby="tabBtnTriage" hidden>
+
+    <!-- Input triage — UNA SOLA RIGA -->
+    <section class="triage-hero">
+      <div class="triage-hero__inner">
+        <div class="triage-start-row">
+          <label class="field field--small">
+            <select id="triageSpecies" class="field__control field__control--lg">
+              <option value="dog" selected>Cane</option>
+              <option value="cat">Gatto</option>
+              <option value="all">Tutte</option>
+            </select>
+          </label>
+          <label class="field field--grow">
+            <input id="triageSymptom" class="field__control field__control--lg" type="search"
+              placeholder="Sintomo principale (es. vomito, tosse, zoppia...)" autocomplete="off" spellcheck="false" />
+          </label>
+          <button class="btn btn--primary btn--lg" id="triageStartBtn" type="button">Avvia triage</button>
+          <button class="btn btn--ghost" id="triageResetBtn" type="button">Reset</button>
+        </div>
+
+        <!-- Emergenze rapide -->
+        <div class="emergency-chips" id="emergencyChips">
+          <button class="emergency-chip" data-query="collasso shock">Shock / Collasso</button>
+          <button class="emergency-chip" data-query="convulsioni stato epilettico">Convulsioni</button>
+          <button class="emergency-chip" data-query="dispnea grave cianosi">Dispnea grave</button>
+          <button class="emergency-chip" data-query="vomito distensione gastrica">GDV</button>
+          <button class="emergency-chip" data-query="ostruzione uretrale anuria">Blocco urinario</button>
+          <button class="emergency-chip" data-query="intossicazione avvelenamento">Intossicazione</button>
+          <button class="emergency-chip" data-query="emorragia pallore shock">Emorragia</button>
+          <button class="emergency-chip" data-query="paralisi arti posteriori">Paralisi acuta</button>
+        </div>
+
+        <!-- Dettagli paziente — collassati -->
+        <details class="triage-advanced" id="triageAdvanced">
+          <summary class="triage-advanced__summary">Dettagli paziente (opzionale)</summary>
+          <div class="triage-advanced__body">
+            <div class="controls__row">
+              <label class="field field--small">
+                <span class="field__label">Età</span>
+                <select id="triageAge" class="field__control">
+                  <option value="all" selected>Tutte</option>
+                  <option value="young">Giovane</option>
+                  <option value="adult">Adulto</option>
+                  <option value="senior">Senior</option>
+                </select>
+              </label>
+              <label class="field field--small">
+                <span class="field__label">Sesso</span>
+                <select id="triageSex" class="field__control">
+                  <option value="all" selected>Tutti</option>
+                  <option value="male_intact">Maschio intero</option>
+                  <option value="male_neutered">Maschio castrato</option>
+                  <option value="female_intact">Femmina intera</option>
+                  <option value="female_spayed">Femmina sterilizzata</option>
+                  <option value="male">Maschio</option>
+                  <option value="female">Femmina</option>
+                </select>
+              </label>
+              <label class="field field--small">
+                <span class="field__label">Taglia</span>
+                <select id="triageSize" class="field__control">
+                  <option value="all" selected>Tutte</option>
+                  <option value="toy">Toy (&lt;5 kg)</option>
+                  <option value="small">Piccola (5-10 kg)</option>
+                  <option value="medium">Media (10-25 kg)</option>
+                  <option value="large">Grande (25-45 kg)</option>
+                  <option value="giant">Gigante (&gt;45 kg)</option>
+                </select>
+              </label>
+              <label class="field field--grow">
+                <span class="field__label">Razza</span>
+                <input id="triageBreed" class="field__control" type="text"
+                  placeholder="Es. Labrador, Persiano..." autocomplete="off" list="breedSuggestions" />
+                <datalist id="breedSuggestions">
+                  <option value="Meticcio"><option value="Labrador Retriever"><option value="Golden Retriever">
+                  <option value="Pastore Tedesco"><option value="Bulldog Francese"><option value="Beagle">
+                  <option value="Barboncino"><option value="Rottweiler"><option value="Yorkshire Terrier">
+                  <option value="Boxer"><option value="Dobermann"><option value="Cavalier King Charles">
+                  <option value="Cocker Spaniel"><option value="Chihuahua"><option value="Shih Tzu">
+                  <option value="Jack Russell Terrier"><option value="Alano"><option value="Cane Corso">
+                  <option value="Maltese"><option value="Europeo (gatto)"><option value="Persiano">
+                  <option value="Siamese"><option value="Maine Coon"><option value="Ragdoll">
+                  <option value="British Shorthair"><option value="Bengala"><option value="Sphynx">
+                </datalist>
+              </label>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+    <!-- Flusso triage -->
+    <div class="triage-flow-layout">
+      <div class="triage-flow-main">
+        <section class="triage-workbench" aria-label="Flusso triage">
+
+          <div class="triage-live">
+            <div class="triage-status" id="triageStatus">
+              Scegli la specie, scrivi un sintomo e premi <strong>Avvia triage</strong>.
+            </div>
+
+            <!-- Domanda — grande e chiara -->
+            <div class="triage-question card" id="triageQuestion" hidden>
+              <div class="triage-question__inner">
+                <div class="triage-question__left">
+                  <div class="triage-question__text" id="triageQuestionText">-</div>
+                  <div class="triage-question__hint" id="triageSplitHint" hidden>-</div>
+                </div>
+                <div class="triage-question__actions">
+                  <button class="btn btn--primary btn--lg" id="triageYesBtn" type="button">Sì</button>
+                  <button class="btn btn--lg" id="triageNoBtn" type="button">No</button>
+                  <button class="btn btn--ghost btn--lg" id="triageSkipBtn" type="button">Non so</button>
+                </div>
+              </div>
+            </div>
+          </div>
+
+          <!-- Dashboard compatta -->
+          <div class="triage-dashboard" id="triageDash" hidden>
+            <div class="triage-dash-grid">
+              <div class="triage-metrics">
+                <div class="triage-metric">
+                  <div class="triage-metric__val" id="triageCandidateCount">-</div>
+                  <div class="triage-metric__label">Candidati</div>
+                </div>
+                <div class="triage-metric">
+                  <div class="triage-metric__val" id="triageAskedCount">-</div>
+                  <div class="triage-metric__label">Domande</div>
+                </div>
+                <div class="triage-metric">
+                  <div class="triage-metric__val" id="triageTopScore">-</div>
+                  <div class="triage-metric__label">Confidenza</div>
+                </div>
+              </div>
+              <div class="triage-chips-side">
+                <div class="triage-chips-block">
+                  <div class="triage-chips-block__title">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                      stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12" /></svg>
+                    Presenti
+                  </div>
+                  <div class="triage__chips" id="triagePresentChips"></div>
+                </div>
+                <div class="triage-chips-block">
+                  <div class="triage-chips-block__title triage-chips-block__title--absent">
+                    <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3"
+                      stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18" /><line x1="6" y1="6" x2="18" y2="18" /></svg>
+                    Assenti
+                  </div>
+                  <div class="triage__chips" id="triageAbsentChips"></div>
+                </div>
+              </div>
+            </div>
+            <div class="triage-tools">
+              <button class="btn btn--ghost" id="triageUndoBtn" type="button" disabled>Indietro</button>
+              <label class="field field--grow">
+                <input id="triageAddSymptom" class="field__control" type="search"
+                  placeholder="Aggiungi sintomo..." autocomplete="off" spellcheck="false" />
+              </label>
+              <div class="btnrow">
+                <button class="btn btn--primary" id="triageAddYesBtn" type="button">Presente</button>
+                <button class="btn" id="triageAddNoBtn" type="button">Assente</button>
+              </div>
+            </div>
+            <div class="triage-top" id="triageTopCandidates" hidden>
+              <div class="triage-top__title">Top 3 diagnosi</div>
+              <div class="triage-top__list" id="triageTopCandidatesList"></div>
+            </div>
+          </div>
+
+          <div class="triage-exams card" id="triageExams" hidden>
+            <div class="triage-exams__title">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                stroke-linecap="round" stroke-linejoin="round">
+                <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
+                <polyline points="14 2 14 8 20 8" /><line x1="16" y1="13" x2="8" y2="13" />
+                <line x1="16" y1="17" x2="8" y2="17" />
+              </svg>
+              Esami suggeriti
+            </div>
+            <ul class="triage-exams__list" id="triageExamsList"></ul>
+          </div>
+        </section>
+      </div>
+
+      <!-- Sidebar paziente — collassata -->
+      <aside class="triage-flow-side" aria-label="Paziente">
+        <section class="card triage-save-patient-card" id="triageSavePatientCard" hidden>
+          <div class="triage-save-patient-card__inner">
+            <div class="triage-save-patient-card__title">Salvare il paziente?</div>
+            <button class="btn btn--primary" id="triageOpenPatientSheetBtn" type="button">Apri scheda</button>
+          </div>
+        </section>
+        <details class="triage-patient-shell" id="triagePatientShell">
+          <summary class="triage-patient-shell__summary">
+            <div class="triage-patient-shell__summaryLeft">
+              <span class="triage-patient-shell__title">Scheda paziente</span>
+              <span class="triage-patient-shell__meta" id="triagePatientActiveSummary">Nessun paziente</span>
+            </div>
+            <div class="triage-patient-shell__summaryRight">
+              <span class="badge" id="triageDashboardDueCount" hidden>0</span>
+              <span class="triage-patient-shell__toggleHint"></span>
+            </div>
+          </summary>
+          <div class="triage-patient-shell__body">
+            <section class="triage-patient-layout">
+              <section class="card triage-patient-card" aria-label="Gestione pazienti">
+                <div class="triage-patient-card__header"><span>Paziente</span></div>
+                <div class="triage-patient-card__body">
+                  <div class="controls__row">
+                    <label class="field field--grow">
+                      <span class="field__label">Paziente</span>
+                      <select id="triagePatientSelect" class="field__control">
+                        <option value="">Nessun paziente</option>
+                      </select>
+                    </label>
+                    <button class="btn" id="triagePatientRefreshBtn" type="button">Aggiorna</button>
+                  </div>
+                  <div class="controls__row">
+                    <label class="field field--grow">
+                      <span class="field__label">Nome</span>
+                      <input id="triagePatientName" class="field__control" type="text" placeholder="Es. Luna" />
+                    </label>
+                    <label class="field field--grow">
+                      <span class="field__label">Proprietario</span>
+                      <input id="triagePatientOwner" class="field__control" type="text" placeholder="Es. Rossi" />
+                    </label>
+                    <label class="field field--small">
+                      <span class="field__label">Specie</span>
+                      <select id="triagePatientSpecies" class="field__control">
+                        <option value="dog" selected>Cane</option>
+                        <option value="cat">Gatto</option>
+                        <option value="other">Altro</option>
+                      </select>
+                    </label>
+                  </div>
+                  <div class="controls__row">
+                    <label class="field field--grow">
+                      <span class="field__label">Razza</span>
+                      <input id="triagePatientBreed" class="field__control" type="text" placeholder="Meticcio" />
+                    </label>
+                    <label class="field field--small">
+                      <span class="field__label">Sesso</span>
+                      <select id="triagePatientSex" class="field__control">
+                        <option value="">-</option>
+                        <option value="male_intact">M intero</option><option value="male_neutered">M castrato</option>
+                        <option value="female_intact">F intera</option><option value="female_spayed">F sterilizzata</option>
+                        <option value="male">Maschio</option><option value="female">Femmina</option>
+                      </select>
+                    </label>
+                    <label class="field field--small">
+                      <span class="field__label">Età</span>
+                      <select id="triagePatientAge" class="field__control">
+                        <option value="">-</option><option value="young">Giovane</option>
+                        <option value="adult">Adulto</option><option value="senior">Senior</option>
+                      </select>
+                    </label>
+                    <label class="field field--small">
+                      <span class="field__label">Peso</span>
+                      <input id="triagePatientWeight" class="field__control" type="text" placeholder="kg" />
+                    </label>
+                  </div>
+                  <div class="controls__row">
+                    <label class="field field--grow">
+                      <span class="field__label">Note</span>
+                      <textarea id="triagePatientNotes" class="field__control triage-patient-card__textarea" rows="2"
+                        placeholder="Anamnesi, terapia in corso..."></textarea>
+                    </label>
+                  </div>
+                  <input id="triagePatientReminderDays" type="hidden" value="7" />
+                  <div class="triage-patient-card__actions">
+                    <button class="btn btn--primary" id="triagePatientSaveBtn" type="button">Salva</button>
+                    <button class="btn btn--ghost" id="triagePatientNewBtn" type="button">Nuovo</button>
+                  </div>
+                  <div class="triage-patient-card__status" id="triagePatientStatus"></div>
+                </div>
+              </section>
+              <section class="card triage-dashboard-card" aria-label="Dashboard">
+                <div class="triage-dashboard-card__header">
+                  <div class="triage-dashboard-card__title">Casi precedenti</div>
+                  <button class="btn btn--ghost" id="triageDashboardRefreshBtn" type="button">Aggiorna</button>
+                </div>
+                <div class="triage-dashboard-card__list" id="triageDashboardList">
+                  <div class="empty"><div class="empty__text">Nessun caso salvato.</div></div>
+                </div>
+              </section>
+
+              <section class="card triage-dashboard-card" aria-label="Statistiche casi">
+                <div class="triage-dashboard-card__header">
+                  <div class="triage-dashboard-card__title">Statistiche casi</div>
+                  <button class="btn btn--ghost" id="triageStatsRefreshBtn" type="button">Aggiorna</button>
+                </div>
+                <div id="triageStatsBody">
+                  <div class="empty"><div class="empty__text">Nessuna statistica: chiudi qualche caso.</div></div>
+                </div>
+              </section>
+            </section>
+          </div>
+        </details>
+      </aside>
+    </div>
+
+    <span id="triageSummaryMeta" class="sr-only"></span>
+    <span id="triageActivePatientHint" hidden></span>
+
+    <!-- Risultati triage -->
+    <section class="triage-results-block" aria-label="Candidati triage">
+      <div class="triage-results-block__head">
+        <h2 class="triage-results-block__title">Diagnosi differenziali</h2>
+      </div>
+      <p class="note" id="triageRankingNote">Output clinico: <strong>differenziali</strong> ordinati per <em>punteggio relativo del triage</em> (non probabilità clinica). Considera sempre la top-5/top-10, non la singola diagnosi. Calibrazione statistica non ancora disponibile (pochi casi confermati).</p>
+      <div id="triageRedFlags" hidden></div>
+      <section class="grid" id="triageResultsGrid"></section>
+    </section>
+
+    <!-- Feedback — semplificato -->
+    <section class="triage-secondary-layout">
+      <details class="triage-feedback-shell" id="triageFeedbackShell">
+        <summary class="triage-feedback-shell__summary">
+          <span>Chiudi caso / Conferma diagnosi</span>
+          <span class="triage-feedback-shell__hint">30 secondi: diagnosi finale + metodo di conferma</span>
+        </summary>
+        <div class="triage-feedback card" id="triageFeedbackCard">
+          <div class="triage-feedback__body">
+            <!-- Campi legacy nascosti per compatibilita JS (la chiusura caso strutturata sotto sostituisce il feedback libero) -->
+            <input id="triageFbVet" type="hidden" />
+            <select id="triageFbOutcome" hidden><option value="non_valutato" selected>Non valutato</option><option value="corretto">Corretto</option><option value="parziale">Parziale</option><option value="errato">Errato</option></select>
+            <textarea id="triageFbNotes" hidden></textarea>
+            <input id="triageFbCaseId" type="hidden" /><input id="triageFbEntryName" type="hidden" />
+            <input id="triageFbSectionName" type="hidden" /><input id="triageFbFinalDx" type="hidden" />
+            <input id="triageFbExpectedDx" type="hidden" /><textarea id="triageFbQuestionText" hidden></textarea>
+            <select id="triageFbIssueType" hidden><option value="altro" selected>Altro</option><option value="errore_medico">Errore medico</option><option value="errore_informazione">Errore informazione</option><option value="bug">Bug</option><option value="domanda_sbagliata">Domanda triage sbagliata</option><option value="ordine_domande">Ordine domande</option><option value="candidati_mancanti">Candidati mancanti</option><option value="candidati_irrilevanti">Candidati irrilevanti</option><option value="esami_non_utili">Esami non utili</option></select>
+            <select id="triageFbQuestionReason" hidden><option value="non_pertinente" selected>Non pertinente</option></select>
+            <select id="triageFbUrgency" hidden><option value="non_specificata" selected>Non specificata</option></select>
+            <!-- Chiusura caso strutturata (raccolta statistica de-identificata) -->
+            <div class="triage-feedback__row triage-feedback__row--1">
+              <div class="field field--grow">
+                <span class="field__label">Diagnosi finale confermata (collega a una voce DB)</span>
+                <select id="triageCloseDxSelect" class="field__control">
+                  <option value="">— seleziona la diagnosi confermata —</option>
+                </select>
+              </div>
+            </div>
+            <div class="triage-feedback__row triage-feedback__row--1">
+              <label class="field field--grow">
+                <span class="field__label">Diagnosi non in lista (opzionale)</span>
+                <input id="triageCloseDxOther" class="field__control" type="text" placeholder="Diagnosi finale se non tra i candidati" />
+              </label>
+            </div>
+            <fieldset class="triage-feedback__row triage-feedback__methods">
+              <span class="field__label">Metodo di conferma</span>
+              <label><input type="checkbox" id="triageCloseMClinica" /> Clinica</label>
+              <label><input type="checkbox" id="triageCloseMLab" /> Laboratorio</label>
+              <label><input type="checkbox" id="triageCloseMImaging" /> Imaging</label>
+              <label><input type="checkbox" id="triageCloseMChirurgia" /> Chirurgia</label>
+              <label><input type="checkbox" id="triageCloseMIstologia" /> Istologia</label>
+              <label><input type="checkbox" id="triageCloseMFollow" /> Follow-up</label>
+            </fieldset>
+            <details class="triage-feedback__group">
+              <summary class="field__label">Dettagli aggiuntivi (opzionale)</summary>
+              <div class="triage-feedback__row triage-feedback__row--2">
+                <label class="field field--med">
+                  <span class="field__label">Esito triage</span>
+                  <select id="triageCloseOutcome" class="field__control">
+                    <option value="non_valutato" selected>Non valutato</option>
+                    <option value="corretto">Corretto</option>
+                    <option value="parziale">Parziale</option>
+                    <option value="errato">Errato</option>
+                  </select>
+                </label>
+                <label class="field field--med">
+                  <span class="field__label">Urgenza reale</span>
+                  <select id="triageCloseUrgency" class="field__control">
+                    <option value="non_specificata" selected>Non specificata</option>
+                    <option value="bassa">Bassa</option>
+                    <option value="media">Media</option>
+                    <option value="alta">Alta</option>
+                    <option value="emergenza">Emergenza</option>
+                  </select>
+                </label>
+              </div>
+              <div class="triage-feedback__row triage-feedback__row--1">
+                <label class="field field--grow">
+                  <span class="field__label">Nota (opzionale, niente dati personali)</span>
+                  <input id="triageCloseNote" class="field__control" type="text" maxlength="280" placeholder="Es. esami principali, decorso" />
+                </label>
+              </div>
+            </details>
+            <label class="triage-feedback__consent">
+              <input type="checkbox" id="triageCloseConsent" />
+              Acconsento all'invio di dati clinici <strong>anonimi</strong> aggregati (nessun dato del proprietario).
+            </label>
+            <div class="triage-feedback__actions">
+              <button class="btn btn--primary" id="triageCloseCaseBtn" type="button">Chiudi caso</button>
+            </div>
+            <div class="triage-feedback__status" id="triageCloseStatus"></div>
+
+            <details class="triage-feedback__legacy">
+              <summary>Segnalazione libera (opzionale)</summary>
+              <div class="triage-feedback__actions">
+                <button class="btn btn--ghost" id="triageFbSaveBtn" type="button">Invia segnalazione</button>
+                <button class="btn btn--ghost" id="triageFbClearBtn" type="button">Reset</button>
+              </div>
+            </details>
+            <div class="triage-feedback__flow" id="triageFeedbackFlow" hidden>
+              <ul class="triage-feedback__checklist" id="triageFeedbackChecklist"></ul>
+            </div>
+            <div class="triage-feedback__status" id="triageFeedbackStatus"></div>
+            <span class="badge" id="triageFeedbackCount" hidden>0</span>
+            <button id="triageFbExportBtn" type="button" hidden>Esporta</button>
+            <button id="triageFbNewCaseBtn" type="button" hidden>Nuovo caso</button>
+            <button id="triageFbUseCurrentQBtn" type="button" hidden></button>
+            <button id="triageFbOpenBtn" type="button" hidden></button>
+          </div>
+        </div>
+      </details>
+    </section>
+  </main>
+
+  <!-- Hidden elements per compatibilita JS -->
+  <button id="triageBadQuestionBtn" type="button" hidden></button>
+  <span id="triageFbQuestionReasonField" hidden></span>
+  <span id="triageFbFinalDxField" hidden></span>
+  <span id="triageFbExpectedDxField" hidden></span>
+  <span id="triageFbQuestionRow" hidden></span>
+  <span id="triageFbQuestionTextField" hidden></span>
+
+  <!-- ABOUT MODAL -->
+  <div class="modal" id="aboutModal" hidden>
+    <div class="modal__backdrop" data-close="1"></div>
+    <div class="modal__dialog" role="dialog" aria-modal="true" aria-labelledby="aboutTitle">
+      <div class="modal__header">
+        <div class="modal__title" id="aboutTitle">Informazioni</div>
+        <button class="btn btn--ghost" type="button" data-close="1" aria-label="Chiudi">Chiudi</button>
+      </div>
+      <div class="modal__body">
+        <p>Database clinico veterinario locale con ricerca rapida e triage guidato.</p>
+        <p class="note">Uso supportivo: non sostituisce il giudizio clinico del veterinario.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- LOADING -->
+  <div class="loading" id="loading" hidden role="status" aria-live="polite" aria-busy="true">
+    <div class="loading__card">
+      <div class="spinner" aria-hidden="true"></div>
+      <div>
+        <div class="loading__title" id="loadingTitle">Caricamento...</div>
+        <div class="loading__text" id="loadingText">Preparazione database.</div>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app-config.js"></script>
+  <script src="./app.js" type="module"></script>
+  <script>
+    // Tab switching + type chips
+    (function () {
+      const tabBtnSearch = document.getElementById('tabBtnSearch');
+      const tabBtnTriage = document.getElementById('tabBtnTriage');
+      const panelSearch = document.getElementById('panelSearch');
+      const panelTriage = document.getElementById('panelTriage');
+      const tabs = [tabBtnSearch, tabBtnTriage];
+
+      function switchTab(tab, moveFocus) {
+        if (tab === 'search') {
+          tabBtnSearch.classList.add('tab-nav__btn--active');
+          tabBtnSearch.setAttribute('aria-selected', 'true');
+          tabBtnTriage.classList.remove('tab-nav__btn--active');
+          tabBtnTriage.setAttribute('aria-selected', 'false');
+          panelSearch.hidden = false;
+          panelTriage.hidden = true;
+          if (moveFocus !== false) {
+            const q = document.getElementById('queryInput');
+            if (q) setTimeout(() => q.focus(), 0);
+          }
+        } else {
+          tabBtnTriage.classList.add('tab-nav__btn--active');
+          tabBtnTriage.setAttribute('aria-selected', 'true');
+          tabBtnSearch.classList.remove('tab-nav__btn--active');
+          tabBtnSearch.setAttribute('aria-selected', 'false');
+          panelTriage.hidden = false;
+          panelSearch.hidden = true;
+          if (moveFocus !== false) {
+            const s = document.getElementById('triageSymptom');
+            if (s) setTimeout(() => s.focus(), 0);
+          }
+        }
+      }
+
+      tabBtnSearch.addEventListener('click', () => switchTab('search'));
+      tabBtnTriage.addEventListener('click', () => switchTab('triage'));
+
+      // Type chips → sync con select nascosto
+      document.getElementById('typeChips')?.addEventListener('click', function(e) {
+        const chip = e.target.closest('.type-chip');
+        if (!chip) return;
+        document.querySelectorAll('.type-chip').forEach(c => c.classList.remove('type-chip--active'));
+        chip.classList.add('type-chip--active');
+        const sel = document.getElementById('typeSelect');
+        if (sel) {
+          sel.value = chip.dataset.type;
+          sel.dispatchEvent(new Event('change', { bubbles: true }));
+        }
+      });
+
+      // Emergency chips → pre-fill triage symptom and auto-start
+      document.getElementById('emergencyChips')?.addEventListener('click', function(e) {
+        const chip = e.target.closest('.emergency-chip');
+        if (!chip) return;
+        const symptomInput = document.getElementById('triageSymptom');
+        const startBtn = document.getElementById('triageStartBtn');
+        if (symptomInput && startBtn) {
+          symptomInput.value = chip.dataset.query;
+          symptomInput.dispatchEvent(new Event('input', { bubbles: true }));
+          setTimeout(() => startBtn.click(), 100);
+        }
+      });
+
+      // Keyboard nav tabs
+      const tabNav = document.getElementById('tabNav');
+      if (tabNav) {
+        tabNav.addEventListener('keydown', function (e) {
+          const idx = tabs.indexOf(document.activeElement);
+          if (idx === -1) return;
+          let next = -1;
+          if (e.key === 'ArrowRight' || e.key === 'ArrowDown') { e.preventDefault(); next = Math.min(idx + 1, 1); }
+          else if (e.key === 'ArrowLeft' || e.key === 'ArrowUp') { e.preventDefault(); next = Math.max(idx - 1, 0); }
+          if (next !== -1 && next !== idx) {
+            tabs[next].focus();
+            switchTab(next === 0 ? 'search' : 'triage', false);
+          }
+        });
+      }
+    })();
+  </script>
+</body>
+
+</html>

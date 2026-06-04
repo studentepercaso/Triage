@@ -1,0 +1,2833 @@
+/* ═══════════════════════════════════════════════
+   Consulto Veterinario – New UI  (Feb 2026)
+   Two-tab layout: Ricerca | Triage
+   ═══════════════════════════════════════════════ */
+
+/* ── Design tokens ──────────────────────────── */
+:root {
+  --bg: #f5f3ee;
+  --bg-2: #ebe7dc;
+  --panel: rgba(255, 255, 255, 0.88);
+  --panel-2: rgba(255, 255, 255, 0.56);
+  --panel-solid: #ffffff;
+  --border: rgba(31, 52, 53, 0.14);
+  --text: #1a2e30;
+  --muted: #51706e;
+  --muted-2: #7a9694;
+  --accent: #0d8a78;
+  --accent-light: #10b89c;
+  --accent-2: #d47336;
+  --danger: #c44040;
+  --success: #1b9e5e;
+  --shadow-sm: 0 2px 8px rgba(31, 52, 53, 0.06);
+  --shadow: 0 12px 40px rgba(31, 52, 53, 0.10);
+  --shadow-lg: 0 24px 60px rgba(31, 52, 53, 0.14);
+  --radius: 16px;
+  --radius-sm: 12px;
+  --radius-xs: 8px;
+  --font-ui: 'Inter', 'Segoe UI Variable', system-ui, sans-serif;
+  --font-display: 'Outfit', 'Inter', sans-serif;
+  --mono: 'Cascadia Code', Consolas, 'Courier New', monospace;
+  --transition: 0.22s cubic-bezier(0.4, 0, 0.2, 1);
+  --safe-top: env(safe-area-inset-top, 0px);
+  --safe-right: env(safe-area-inset-right, 0px);
+  --safe-bottom: env(safe-area-inset-bottom, 0px);
+  --safe-left: env(safe-area-inset-left, 0px);
+  /* Scala tipografica (token) */
+  --fs-2xs: 11px; --fs-xs: 12px; --fs-sm: 13px; --fs-base: 14px; --fs-md: 15px;
+  --fs-lg: 16px; --fs-xl: 18px; --fs-2xl: 20px; --fs-3xl: 24px;
+  /* Scala spaziatura (token) */
+  --sp-0: 2px; --sp-1: 4px; --sp-2: 8px; --sp-3: 12px; --sp-4: 16px; --sp-5: 24px;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #0d1517;
+    --bg-2: #131f22;
+    --panel: rgba(22, 36, 40, 0.82);
+    --panel-2: rgba(28, 46, 50, 0.68);
+    --panel-solid: #16252a;
+    --border: rgba(180, 210, 212, 0.16);
+    --text: #e4f0ee;
+    --muted: #a3c0bd;
+    --muted-2: #7a9f9b;
+    --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
+    --shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
+    --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.42);
+  }
+}
+
+/* ── Reset ────────────────────────────────── */
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  min-height: 100dvh;
+}
+
+body {
+  margin: 0;
+  /* safe-area top gestita dalla topbar (evita striscia vuota sopra) */
+  padding-top: 0;
+  padding-right: var(--safe-right);
+  padding-bottom: var(--safe-bottom);
+  padding-left: var(--safe-left);
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-base);
+  line-height: 1.45;
+  background:
+    radial-gradient(ellipse 1100px 650px at -4% -10%, color-mix(in oklab, var(--accent) 16%, transparent), transparent 58%),
+    radial-gradient(ellipse 900px 550px at 105% -8%, color-mix(in oklab, var(--accent-2) 18%, transparent), transparent 56%),
+    linear-gradient(175deg, var(--bg-2) 0%, var(--bg) 100%);
+  overflow-x: hidden;
+  -webkit-font-smoothing: antialiased;
+}
+
+/* subtle grid texture */
+body::before {
+  content: "";
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: -1;
+  background-image:
+    linear-gradient(color-mix(in oklab, var(--text) 5%, transparent) 1px, transparent 1px),
+    linear-gradient(90deg, color-mix(in oklab, var(--text) 5%, transparent) 1px, transparent 1px);
+  background-size: 32px 32px;
+  opacity: 0.18;
+  mask-image: radial-gradient(circle at 50% 35%, black, transparent 80%);
+}
+
+code {
+  font-family: var(--mono);
+  font-size: 0.9em;
+}
+
+a {
+  color: var(--accent);
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}
+
+.container {
+  width: min(1340px, calc(100% - 28px));
+  margin: 0 auto;
+}
+
+/* ── Top bar ──────────────────────────────── */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 30;
+  border-bottom: 1px solid var(--border);
+  backdrop-filter: blur(16px) saturate(1.4);
+  background: color-mix(in oklab, var(--bg) 72%, transparent);
+  /* notch iOS: lo spazio sicuro superiore sta dentro la topbar */
+  padding-top: var(--safe-top);
+}
+
+.topbar__inner {
+  min-height: 64px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+}
+
+.brand {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.brand__logo {
+  width: 38px;
+  height: 38px;
+  border-radius: 11px;
+  display: grid;
+  place-items: center;
+  color: #fff;
+  background:
+    radial-gradient(16px 16px at 22% 28%, rgba(255, 255, 255, 0.30), transparent 55%),
+    linear-gradient(140deg, var(--accent), color-mix(in oklab, var(--accent) 50%, var(--accent-2)));
+  box-shadow: 0 6px 18px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+.brand__text {
+  display: grid;
+  gap: var(--sp-0);
+}
+
+.brand__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: 0.2px;
+}
+
+.brand__subtitle {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  letter-spacing: 0.1px;
+}
+
+/* ── Tab Navigation ────────────────────────── */
+.tab-nav {
+  display: flex;
+  gap: var(--sp-1);
+  margin-left: auto;
+  background: color-mix(in oklab, var(--panel-2) 60%, transparent);
+  border: 1px solid var(--border);
+  border-radius: 10px;
+  padding: 3px;
+}
+
+.tab-nav__btn {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 7px 16px;
+  border: none;
+  border-radius: 8px;
+  background: transparent;
+  color: var(--muted);
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  white-space: nowrap;
+}
+
+.tab-nav__btn:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--panel) 50%, transparent);
+}
+
+.tab-nav__btn--active {
+  color: var(--text);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow-sm);
+}
+
+.tab-nav__btn:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 50%, transparent);
+  outline-offset: 2px;
+}
+
+.tab-nav__badge {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 22%, transparent);
+  border-radius: 4px;
+  padding: 2px 5px;
+  line-height: 1;
+}
+
+.topbar__actions {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.kbdhint {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  border: 1px dashed var(--border);
+  border-radius: 6px;
+  padding: 4px 8px;
+  background: color-mix(in oklab, var(--panel) 50%, transparent);
+}
+
+/* ── Generic: Buttons ────────────────────── */
+.btn {
+  height: 38px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 0 14px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  cursor: pointer;
+  transition: all var(--transition);
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  white-space: nowrap;
+}
+
+.btn:hover {
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--border));
+  background: color-mix(in oklab, var(--panel) 80%, transparent);
+}
+
+.btn:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.btn--primary {
+  border-color: transparent;
+  color: #fff;
+  background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 55%, var(--accent-2)));
+  box-shadow: 0 2px 10px color-mix(in oklab, var(--accent) 25%, transparent);
+}
+
+.btn--primary:hover {
+  filter: brightness(1.08);
+}
+
+.btn--ghost {
+  background: transparent;
+  border-color: transparent;
+  color: var(--muted);
+}
+
+.btn--ghost:hover {
+  color: var(--text);
+  background: color-mix(in oklab, var(--panel-2) 50%, transparent);
+}
+
+.btn--icon {
+  padding: 0;
+  width: 38px;
+  justify-content: center;
+}
+
+.btn--lg {
+  height: 44px;
+  padding: 0 20px;
+  font-size: var(--fs-base);
+  border-radius: var(--radius-sm);
+}
+
+.btn--search {
+  border-radius: 0 var(--radius-sm) var(--radius-sm) 0;
+  height: 48px;
+  padding: 0 24px;
+  font-size: var(--fs-md);
+}
+
+.btnrow {
+  display: flex;
+  gap: var(--sp-2);
+}
+
+/* ── Generic: Fields ─────────────────────── */
+.field {
+  display: grid;
+  gap: var(--sp-1);
+  min-width: 140px;
+}
+
+.field--small {
+  min-width: 110px;
+}
+
+.field--grow {
+  flex: 1;
+  min-width: 200px;
+}
+
+.field__label {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  font-weight: 500;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.field__control {
+  height: 38px;
+  border-radius: var(--radius-xs);
+  border: 1px solid var(--border);
+  background: var(--panel-2);
+  color: var(--text);
+  padding: 0 10px;
+  font-family: var(--font-ui);
+  font-size: var(--fs-sm);
+  transition: border-color var(--transition);
+}
+
+.field__control:focus-visible {
+  outline: none;
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 15%, transparent);
+}
+
+.field__control--lg {
+  height: 42px;
+  font-size: var(--fs-base);
+}
+
+.field__control--static {
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+  cursor: default;
+  user-select: none;
+}
+
+.controls__row {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.controls__row+.controls__row {
+  margin-top: 10px;
+}
+
+
+.toggle {
+  height: 38px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--panel-2);
+  color: var(--muted);
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  padding: 0 10px;
+  cursor: pointer;
+}
+
+.toggle input {
+  width: 16px;
+  height: 16px;
+  accent-color: var(--accent);
+}
+
+.toggle span {
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+}
+
+/* ── Card ────────────────────────────────── */
+.card {
+  border-radius: var(--radius);
+  border: 1px solid var(--border);
+  background: linear-gradient(180deg, color-mix(in oklab, var(--panel) 96%, transparent), var(--panel));
+  box-shadow: var(--shadow);
+  animation: cardIn 0.4s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+@keyframes cardIn {
+  from {
+    opacity: 0;
+    transform: translateY(8px) scale(0.995);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+/* ═══════════ SEARCH PANEL ═══════════════ */
+
+.search-hero {
+  padding: 20px 0 4px;
+  animation: cardIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.search-hero__inner {
+  max-width: 780px;
+}
+
+/* ── Type chips ── */
+.type-chips {
+  display: flex;
+  gap: var(--sp-2);
+  padding: 4px 0 12px;
+  max-width: 780px;
+}
+
+.type-chip {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: var(--panel);
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  font-weight: 500;
+  padding: 5px 14px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.type-chip:hover {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  color: var(--text);
+}
+
+.type-chip--active {
+  background: var(--accent);
+  color: #fff;
+  border-color: var(--accent);
+}
+
+/* ── Triage start row ── */
+.triage-start-row {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: stretch;
+}
+
+.triage-start-row .field--grow {
+  flex: 1;
+}
+
+.triage-start-row .field--small {
+  width: auto;
+  min-width: 100px;
+}
+
+/* ── Emergency chips ── */
+.emergency-chips {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  padding: 8px 0 4px;
+}
+
+.emergency-chip {
+  border: 1px solid color-mix(in oklab, var(--danger) 30%, var(--border));
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--danger) 6%, var(--panel));
+  color: var(--danger);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 4px 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.emergency-chip:hover {
+  background: var(--danger);
+  color: #fff;
+  border-color: var(--danger);
+}
+
+/* ── Cross-link ── */
+.crosslink {
+  color: var(--accent);
+  text-decoration: none;
+  border-bottom: 1px dashed color-mix(in oklab, var(--accent) 40%, transparent);
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.crosslink:hover {
+  color: var(--accent-light);
+  border-bottom-style: solid;
+}
+
+.triage-advanced {
+  margin-top: 8px;
+}
+
+.triage-advanced__summary {
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  cursor: pointer;
+  padding: 4px 0;
+}
+
+.triage-advanced__summary:hover {
+  color: var(--accent);
+}
+
+.triage-advanced__body {
+  padding: 8px 0 0;
+}
+
+/* Search box */
+.searchbox {
+  height: 48px;
+  border-radius: var(--radius-sm);
+  border: 1px solid var(--border);
+  background: var(--panel);
+  display: flex;
+  align-items: stretch;
+  overflow: hidden;
+  box-shadow: var(--shadow-sm);
+  transition: border-color var(--transition), box-shadow var(--transition);
+}
+
+.searchbox:focus-within {
+  border-color: var(--accent);
+  box-shadow: 0 0 0 3px color-mix(in oklab, var(--accent) 14%, transparent), var(--shadow-sm);
+}
+
+.searchbox__icon {
+  flex-shrink: 0;
+  margin: 0 -2px 0 14px;
+  align-self: center;
+  color: var(--muted-2);
+}
+
+.searchbox__input {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-size: var(--fs-md);
+  padding: 0 12px;
+}
+
+.searchbox__input::placeholder {
+  color: color-mix(in oklab, var(--muted) 55%, transparent);
+}
+
+.searchbox__input:focus {
+  outline: none;
+}
+
+.searchbox__clear {
+  width: 40px;
+  border: none;
+  background: transparent;
+  color: var(--muted-2);
+  cursor: pointer;
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  transition: color var(--transition);
+}
+
+.searchbox__clear:hover {
+  color: var(--danger);
+}
+
+/* Suggestions */
+.suggestions {
+  margin-top: 10px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.suggestions::before {
+  content: "Suggerimenti:";
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  font-weight: 500;
+}
+
+.chip {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--panel-2) 80%, transparent);
+  color: var(--text);
+  font-size: var(--fs-xs);
+  font-weight: 500;
+  padding: 5px 12px;
+  cursor: pointer;
+  transition: all var(--transition);
+}
+
+.chip:hover {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  background: color-mix(in oklab, var(--accent) 6%, var(--panel));
+}
+
+.chip--present {
+  border-color: color-mix(in oklab, var(--success) 40%, var(--border));
+  background: color-mix(in oklab, var(--success) 10%, var(--panel));
+  color: color-mix(in oklab, var(--success) 70%, var(--text));
+}
+
+.chip--absent {
+  border-color: color-mix(in oklab, var(--danger) 35%, var(--border));
+  background: color-mix(in oklab, var(--danger) 8%, var(--panel));
+  color: color-mix(in oklab, var(--danger) 60%, var(--text));
+}
+
+/* Filters panel */
+.filters-panel {
+  margin-top: 12px;
+  overflow: hidden;
+}
+
+.filters-panel__summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 12px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  transition: background var(--transition);
+}
+
+.filters-panel__summary:hover {
+  background: color-mix(in oklab, var(--panel-2) 50%, transparent);
+}
+
+.filters-panel__summary::-webkit-details-marker {
+  display: none;
+}
+
+.filters-panel__left {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--text);
+}
+
+.filters-panel__left svg {
+  color: var(--muted);
+}
+
+.filters-panel__meta {
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+  font-weight: 400;
+  text-align: right;
+}
+
+.filters-panel__body {
+  padding: 0 16px 14px;
+}
+
+/* Meta bar */
+.meta-bar {
+  margin: 10px 0 4px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+}
+
+.meta-bar__left {
+  overflow-wrap: anywhere;
+}
+
+.meta-bar__right {
+  display: flex;
+  gap: var(--sp-3);
+  flex-shrink: 0;
+}
+
+.link {
+  color: var(--muted-2);
+  text-decoration: none;
+  font-weight: 500;
+  transition: color var(--transition);
+}
+
+.link:hover {
+  color: var(--text);
+  text-decoration: underline;
+}
+
+/* ── Results grid ────────────────────────── */
+.grid {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: 1fr;
+  margin-top: 10px;
+  padding-bottom: 28px;
+}
+
+@media (min-width: 1020px) {
+  .grid {
+    grid-template-columns: 400px 1fr;
+    align-items: start;
+  }
+}
+
+/* Results panel */
+.panel-results {
+  overflow: hidden;
+}
+
+.panel-results__header {
+  padding: 12px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-3);
+}
+
+.panel-results__titleWrap {
+  display: grid;
+  gap: var(--sp-0);
+}
+
+.panel-results__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+}
+
+.panel-results__summary {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+}
+
+.panel-results__count {
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--muted);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--panel-2) 80%, transparent);
+  padding: 3px 10px;
+}
+
+.panel-results__list {
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Result item (same classes as JS expects) */
+.result {
+  padding: 10px 16px;
+  border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.result:hover {
+  background: color-mix(in oklab, var(--accent) 4%, transparent);
+}
+
+.result--active {
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+}
+
+.result--enter {
+  animation: resultIn 0.3s cubic-bezier(0.2, 0.7, 0.2, 1) var(--stagger, 0ms) both;
+}
+
+@keyframes resultIn {
+  from {
+    opacity: 0;
+    transform: translateY(6px);
+  }
+
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+.result__title {
+  font-weight: 600;
+  font-size: var(--fs-sm);
+}
+
+.result__meta {
+  margin-top: 3px;
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.result__snippet {
+  margin-top: 5px;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+.badge {
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in oklab, var(--panel-2) 70%, transparent);
+  padding: 1px 7px;
+  font-size: var(--fs-2xs);
+}
+
+.badge--confidence {
+  border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+  color: color-mix(in oklab, var(--accent) 65%, var(--text));
+  font-weight: 700;
+}
+
+/* Detail panel */
+.panel-detail {
+  overflow: hidden;
+}
+
+.panel-detail__header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.panel-detail__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  font-weight: 700;
+  line-height: 1.15;
+}
+
+.panel-detail__subtitle {
+  margin-top: 4px;
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+}
+
+.panel-detail__actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.panel-detail__body {
+  padding: 14px 16px;
+  max-height: 70vh;
+  overflow: auto;
+}
+
+/* Sections inside detail */
+.section {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  overflow: hidden;
+  background: color-mix(in oklab, var(--panel-2) 75%, transparent);
+}
+
+.section+.section {
+  margin-top: 8px;
+}
+
+.section__header {
+  width: 100%;
+  border: none;
+  background: transparent;
+  color: var(--text);
+  font-family: var(--font-ui);
+  font-weight: 600;
+  font-size: var(--fs-sm);
+  padding: 10px 14px;
+  display: flex;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  cursor: pointer;
+  transition: background var(--transition);
+}
+
+.section__header:hover {
+  background: color-mix(in oklab, var(--panel) 60%, transparent);
+}
+
+.section__caret {
+  color: var(--muted-2);
+  font-size: var(--fs-xs);
+}
+
+.section__body {
+  padding: 10px 14px 14px;
+  border-top: 1px solid var(--border);
+  white-space: normal;
+  line-height: 1.55;
+  font-size: var(--fs-sm);
+}
+
+.section__body p {
+  margin: 0;
+}
+
+.section__body p+p,
+.section__body p+ul,
+.section__body p+ol,
+.section__body ul+p,
+.section__body ol+p,
+.section__body ul+ul,
+.section__body ol+ol,
+.section__body ul+ol,
+.section__body ol+ul {
+  margin-top: 8px;
+}
+
+.section__body ul,
+.section__body ol {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.section__body ul li,
+.section__body ol li {
+  position: relative;
+  padding: 7px 10px 7px 32px;
+  border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 65%, transparent);
+  font-size: var(--fs-sm);
+}
+
+.section__body ul li::before {
+  content: "";
+  position: absolute;
+  left: 12px;
+  top: 13px;
+  width: 7px;
+  height: 7px;
+  border-radius: 999px;
+  background: var(--accent);
+}
+
+.section__body ol {
+  counter-reset: item;
+}
+
+.section__body ol li {
+  counter-increment: item;
+}
+
+.section__body ol li::before {
+  content: counter(item);
+  position: absolute;
+  left: 8px;
+  top: 7px;
+  min-width: 17px;
+  height: 17px;
+  border-radius: 999px;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 14%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 28%, var(--border));
+}
+
+.section__reportBar {
+  margin-top: 10px;
+  padding-top: 10px;
+  border-top: 1px dashed color-mix(in oklab, var(--border) 70%, transparent);
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.section__reportLabel {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  margin-right: 2px;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+.section__reportBtn {
+  height: 30px;
+  padding: 0 10px;
+  font-size: var(--fs-2xs);
+}
+
+.hl {
+  background: color-mix(in oklab, var(--accent-2) 24%, transparent);
+  border-radius: 4px;
+  padding: 0 2px;
+}
+
+.empty {
+  padding: 20px;
+  text-align: center;
+}
+
+.empty__icon {
+  margin-bottom: 10px;
+  color: var(--muted-2);
+}
+
+.empty__title {
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.empty__text {
+  margin-top: 6px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+/* ═══════════ TRIAGE PANEL ═══════════════ */
+
+.triage-hero {
+  padding: 20px 0 4px;
+  animation: cardIn 0.35s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+}
+
+.triage-hero__inner {
+  max-width: 780px;
+}
+
+.triage-hero__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  background: color-mix(in oklab, var(--accent) 10%, transparent);
+  border: 1px solid color-mix(in oklab, var(--accent) 20%, transparent);
+  border-radius: 5px;
+  padding: 3px 8px;
+  margin-bottom: 6px;
+}
+
+.triage-hero__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-3xl);
+  font-weight: 800;
+  letter-spacing: -0.2px;
+  background: linear-gradient(135deg, var(--text), var(--accent-2));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+.triage-hero__sub {
+  margin: 6px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.5;
+  max-width: 880px;
+}
+
+.triage-flow-map {
+  display: none;
+}
+
+.triage-flow-map__item {
+  border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 76%, transparent);
+  padding: 8px 9px;
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+}
+
+.triage-flow-map__step {
+  width: 18px;
+  height: 18px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  display: grid;
+  place-items: center;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  color: var(--accent);
+  border: 1px solid color-mix(in oklab, var(--accent) 38%, var(--border));
+  background: color-mix(in oklab, var(--accent) 12%, transparent);
+}
+
+.triage-flow-map__text {
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-0);
+}
+
+.triage-flow-map__text strong {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.01em;
+}
+
+.triage-flow-map__text span {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+/* Flow: main + side (segnalamento → domande → "Vuoi salvare il paziente?" laterale) */
+.triage-flow-layout {
+  display: grid;
+  gap: var(--sp-3);
+  grid-template-columns: 1fr;
+  margin-top: 10px;
+  align-items: start;
+}
+
+@media (min-width: 1020px) {
+  .triage-flow-layout {
+    grid-template-columns: 1fr 360px;
+    gap: var(--sp-4);
+  }
+}
+
+.triage-flow-main {
+  min-width: 0;
+}
+
+.triage-flow-side {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  position: sticky;
+  top: 80px;
+  min-width: 0;
+}
+
+/* Nella sidebar la scheda paziente va in una colonna sola per essere leggibile */
+.triage-flow-side .triage-patient-layout {
+  grid-template-columns: 1fr;
+}
+
+.triage-flow-side .triage-patient-card__body,
+.triage-flow-side .triage-dashboard-card__list {
+  font-size: var(--fs-sm);
+}
+
+.triage-flow-side .triage-patient-card__header,
+.triage-flow-side .triage-dashboard-card__header {
+  color: var(--text);
+}
+
+.triage-flow-side .triage-dashboard-card__title {
+  color: var(--text);
+}
+
+.triage-save-patient-card {
+  padding: 14px 16px;
+}
+
+.triage-save-patient-card__inner {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.triage-save-patient-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  line-height: 1.2;
+}
+
+.triage-save-patient-card__text {
+  margin: 0;
+  font-size: var(--fs-sm);
+  color: var(--muted);
+  line-height: 1.45;
+}
+
+.triage-save-patient-card .btn {
+  width: 100%;
+  justify-content: center;
+}
+
+/* Patient workspace */
+.triage-patient-shell {
+  margin-top: 10px;
+  border: 1px solid color-mix(in oklab, var(--border) 88%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--panel) 92%, transparent);
+  box-shadow: var(--shadow-sm);
+  overflow: hidden;
+}
+
+.triage-patient-shell[open] {
+  border-color: color-mix(in oklab, var(--accent) 24%, var(--border));
+}
+
+.triage-patient-shell__summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 11px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  transition: background var(--transition);
+}
+
+.triage-patient-shell__summary::-webkit-details-marker {
+  display: none;
+}
+
+.triage-patient-shell__summary:hover {
+  background: color-mix(in oklab, var(--panel-2) 58%, transparent);
+}
+
+.triage-patient-shell__summaryLeft {
+  min-width: 0;
+  display: grid;
+  gap: var(--sp-0);
+}
+
+.triage-patient-shell__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-md);
+  font-weight: 700;
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+  color: var(--text);
+}
+
+.triage-patient-shell__meta {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.triage-patient-shell__summaryRight {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+}
+
+.triage-patient-shell__toggleHint {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+}
+
+.triage-patient-shell__toggleHint::before {
+  content: "Apri";
+}
+
+.triage-patient-shell[open] .triage-patient-shell__toggleHint::before {
+  content: "Chiudi";
+}
+
+.triage-patient-shell__body {
+  border-top: 1px solid var(--border);
+  padding: 10px;
+  background: var(--panel);
+  color: var(--text);
+  max-height: min(75vh, 600px);
+  overflow-y: auto;
+}
+
+.triage-patient-layout {
+  margin-top: 0;
+  display: grid;
+  gap: var(--sp-2);
+  grid-template-columns: 1.2fr 1fr;
+  align-items: start;
+}
+
+.triage-patient-card,
+.triage-dashboard-card {
+  overflow: hidden;
+}
+
+.triage-patient-card__header,
+.triage-dashboard-card__header {
+  padding: 10px 14px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 700;
+  color: var(--muted);
+}
+
+.triage-patient-card__meta {
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+  font-weight: 500;
+}
+
+.triage-patient-card__body {
+  padding: 10px 14px 12px;
+}
+
+.triage-patient-card__textarea {
+  min-height: 70px;
+  height: auto;
+  resize: vertical;
+  padding: 8px 10px;
+  line-height: 1.4;
+}
+
+.triage-patient-card__actions {
+  margin-top: 8px;
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.triage-patient-card__status {
+  margin-top: 8px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 68%, transparent);
+  padding: 8px 10px;
+  font-size: var(--fs-xs);
+  color: var(--muted-2);
+}
+
+.triage-patient-card__status[data-tone="success"] {
+  color: var(--success);
+  border-color: color-mix(in oklab, var(--success) 44%, var(--border));
+}
+
+.triage-patient-card__status[data-tone="warn"] {
+  color: #d79f52;
+  border-color: color-mix(in oklab, #d79f52 44%, var(--border));
+}
+
+.triage-dashboard-card__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  line-height: 1.1;
+  color: var(--text);
+}
+
+.triage-dashboard-card__subtitle {
+  margin-top: 2px;
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  font-weight: 500;
+}
+
+.triage-dashboard-card__actions {
+  display: flex;
+  gap: var(--sp-2);
+  align-items: center;
+}
+
+.triage-dashboard-card__list {
+  padding: 10px;
+  display: grid;
+  gap: var(--sp-2);
+  max-height: 270px;
+  overflow: auto;
+}
+
+.triage-dashboard-item {
+  border: 1px solid color-mix(in oklab, var(--border) 68%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 72%, transparent);
+  padding: 9px 10px;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.triage-dashboard-item--due {
+  border-color: color-mix(in oklab, #d79f52 45%, var(--border));
+  background: color-mix(in oklab, #d79f52 8%, transparent);
+}
+
+.triage-dashboard-item__head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+}
+
+.triage-dashboard-item__case {
+  font-size: var(--fs-xs);
+  font-weight: 700;
+}
+
+.triage-dashboard-item__meta {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  line-height: 1.35;
+}
+
+.triage-dashboard-item__actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.triage-dashboard-item__actions .btn {
+  height: 30px;
+  font-size: var(--fs-2xs);
+  padding: 0 9px;
+}
+
+.triage-workbench {
+  margin-top: 10px;
+  display: grid;
+  gap: var(--sp-2);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.triage-workbench__main,
+.triage-workbench__side {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+}
+
+.triage-live {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.triage-side-note {
+  padding: 10px 12px;
+  border-color: color-mix(in oklab, var(--accent) 20%, var(--border));
+  background: linear-gradient(180deg,
+      color-mix(in oklab, var(--accent) 6%, var(--panel)),
+      color-mix(in oklab, var(--panel-2) 74%, transparent));
+}
+
+.triage-side-note__title {
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--accent);
+}
+
+.triage-side-note__list {
+  margin: 7px 0 0;
+  padding-left: 16px;
+  display: grid;
+  gap: var(--sp-1);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+/* Patient input */
+.triage-input {
+  margin-top: 0;
+  overflow: hidden;
+}
+
+.triage-input__header {
+  padding: 8px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: var(--sp-2);
+  font-weight: 600;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+}
+
+.triage-input__patientHint {
+  margin-left: auto;
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  font-weight: 500;
+}
+
+.triage-input__body {
+  padding: 10px 16px 12px;
+}
+
+.field--med {
+  min-width: 180px;
+}
+
+/* Status */
+.triage-status {
+  margin-top: 0;
+  padding: 8px 14px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 75%, transparent);
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  line-height: 1.4;
+}
+
+/* ★ Question card — prominently placed right after status ★ */
+.triage-question {
+  margin-top: 0;
+  padding: 0;
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--border));
+  background: linear-gradient(135deg,
+      color-mix(in oklab, var(--accent) 8%, var(--panel)),
+      color-mix(in oklab, var(--accent) 3%, var(--panel)));
+  overflow: hidden;
+}
+
+.triage-question[hidden] {
+  display: none;
+}
+
+.triage-question__inner {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-4);
+  padding: 16px 20px;
+}
+
+.triage-question__left {
+  flex: 1;
+  min-width: 0;
+}
+
+.triage-question__badge {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.06em;
+  color: var(--accent);
+  margin-bottom: 6px;
+}
+
+.triage-question__text {
+  font-weight: 700;
+  font-size: var(--fs-xl);
+  line-height: 1.3;
+}
+
+.triage-question__hint {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  margin-top: 4px;
+}
+
+.triage-question__hint[hidden] {
+  display: none;
+}
+
+.triage-question__actions {
+  display: flex;
+  gap: var(--sp-2);
+  flex-shrink: 0;
+  flex-wrap: wrap;
+}
+
+.triage-question__actions .btn {
+  min-width: 90px;
+}
+
+.triage-question__badBtn {
+  color: #cc7a2c;
+  border-color: color-mix(in oklab, #cc7a2c 40%, var(--border));
+  background: color-mix(in oklab, #cc7a2c 10%, transparent);
+}
+
+.triage-question__badBtn:hover {
+  color: #e39a4f;
+  border-color: color-mix(in oklab, #e39a4f 45%, var(--border));
+}
+
+/* Dashboard — compact */
+.triage-dashboard {
+  margin-top: 0;
+  display: grid;
+  gap: var(--sp-2);
+  animation: cardIn 0.35s ease both;
+}
+
+/* 2-col grid: metrics | chips */
+.triage-dash-grid {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-2);
+  align-items: start;
+}
+
+.triage-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: var(--sp-2);
+}
+
+.triage-metric {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: var(--panel);
+  padding: 10px 14px;
+  display: grid;
+  gap: var(--sp-0);
+  text-align: center;
+  min-width: 80px;
+  box-shadow: var(--shadow-sm);
+}
+
+.triage-metric__val {
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--fs-2xl);
+  letter-spacing: -0.3px;
+}
+
+.triage-metric__label {
+  font-size: var(--fs-2xs);
+  color: var(--muted-2);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+
+/* Chips side */
+.triage-chips-side {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: var(--sp-2);
+}
+
+.triage-workbench__side .triage-dash-grid {
+  grid-template-columns: 1fr;
+}
+
+.triage-workbench__side .triage-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.triage-workbench__side .triage-metric {
+  min-width: 0;
+  padding: 9px 8px;
+}
+
+.triage-workbench__side .triage-chips-side {
+  grid-template-columns: 1fr;
+}
+
+.triage-chips-block {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 70%, transparent);
+  padding: 8px 10px;
+}
+
+.triage-chips-block__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  color: var(--success);
+  margin-bottom: 5px;
+}
+
+.triage-chips-block__title--absent {
+  color: var(--danger);
+}
+
+.triage__chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-1);
+}
+
+.triage__chips .chip {
+  cursor: default;
+  font-size: var(--fs-2xs);
+  padding: 3px 9px;
+}
+
+/* Tools row */
+.triage-tools {
+  display: flex;
+  align-items: flex-end;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 70%, transparent);
+  padding: 10px 12px;
+}
+
+/* Top 3 */
+.triage-top {
+  border: 1px solid color-mix(in oklab, var(--accent) 20%, var(--border));
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--accent) 4%, var(--panel));
+  padding: 10px 12px;
+}
+
+.triage-top__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-1);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--accent);
+  margin-bottom: 8px;
+}
+
+.triage-top__list {
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.triage__topBtn {
+  width: 100%;
+  text-align: left;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel) 80%, transparent);
+  padding: 7px 12px;
+  color: var(--text);
+  transition: all var(--transition);
+}
+
+.triage__topBtn:hover {
+  border-color: color-mix(in oklab, var(--accent) 35%, var(--border));
+  background: color-mix(in oklab, var(--accent) 5%, var(--panel));
+}
+
+.triage__topBtn:focus-visible {
+  outline: 2px solid color-mix(in oklab, var(--accent) 45%, transparent);
+  outline-offset: 2px;
+}
+
+.triage__topBtnName {
+  font-weight: 600;
+  font-size: var(--fs-xs);
+}
+
+.triage__topBtnScore {
+  font-size: var(--fs-2xs);
+  color: var(--muted);
+  white-space: nowrap;
+}
+
+.triage-results-block {
+  margin-top: 14px;
+}
+
+.triage-results-block__head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  margin-bottom: 8px;
+}
+
+.triage-results-block__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  line-height: 1.1;
+  letter-spacing: -0.01em;
+}
+
+.triage-results-block__sub {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+#triageResultsGrid {
+  margin-top: 0;
+  padding-bottom: 0;
+}
+
+.triage-secondary-layout {
+  margin-top: 12px;
+  display: grid;
+  gap: var(--sp-2);
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+.triage-feedback-shell {
+  border: 1px solid color-mix(in oklab, var(--border) 85%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--panel) 90%, transparent);
+  overflow: hidden;
+}
+
+.triage-feedback-shell__summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px 14px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--sp-2);
+  font-family: var(--font-display);
+  font-size: var(--fs-lg);
+  font-weight: 700;
+  transition: background var(--transition);
+}
+
+.triage-feedback-shell__summary::-webkit-details-marker {
+  display: none;
+}
+
+.triage-feedback-shell__summary:hover {
+  background: color-mix(in oklab, var(--panel-2) 60%, transparent);
+}
+
+.triage-feedback-shell__hint {
+  font-family: var(--font-ui);
+  font-size: var(--fs-2xs);
+  font-weight: 600;
+  color: var(--muted-2);
+}
+
+.triage-feedback-shell__hint::before {
+  content: "Apri";
+}
+
+.triage-feedback-shell[open] .triage-feedback-shell__hint::before {
+  content: "Chiudi";
+}
+
+.triage-feedback-shell .triage-feedback {
+  border-radius: 0;
+  border-left: 0;
+  border-right: 0;
+  border-bottom: 0;
+}
+
+.triage-support-stack {
+  display: grid;
+  gap: var(--sp-2);
+  align-content: start;
+  position: static;
+}
+
+/* How-to (moved to bottom) */
+.triage-howto {
+  margin-top: 0;
+  overflow: hidden;
+}
+
+.triage-howto__summary {
+  list-style: none;
+  cursor: pointer;
+  user-select: none;
+  padding: 10px 16px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  color: var(--muted);
+  transition: background var(--transition);
+}
+
+.triage-howto__summary:hover {
+  background: color-mix(in oklab, var(--panel-2) 50%, transparent);
+}
+
+.triage-howto__summary::-webkit-details-marker {
+  display: none;
+}
+
+.triage-howto__body {
+  padding: 0 16px 14px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+  line-height: 1.55;
+}
+
+.triage-howto__note {
+  margin-top: 10px;
+  padding: 8px 12px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xs);
+  font-size: var(--fs-xs);
+  color: var(--muted-2);
+}
+
+/* Exam suggestions */
+.triage-exams {
+  margin-top: 0;
+  padding: 14px 16px;
+}
+
+.triage-exams[hidden] {
+  display: none;
+}
+
+.triage-exams__title {
+  display: flex;
+  align-items: center;
+  gap: var(--sp-2);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  color: var(--muted);
+  margin-bottom: 10px;
+}
+
+.triage-exams__list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.triage-exams__list li {
+    padding: 10px 12px;
+    border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+    border-radius: var(--radius-xs);
+    background: color-mix(in oklab, var(--panel-2) 65%, transparent);
+    font-size: var(--fs-sm);
+  }
+
+.triage-exams__item {
+    display: grid;
+    gap: var(--sp-2);
+  }
+
+.triage-exams__head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--sp-2);
+    flex-wrap: wrap;
+  }
+  
+.triage-exams__sectionTitle {
+    padding: 4px 0 2px !important;
+    border: 0 !important;
+    background: transparent !important;
+  color: var(--muted);
+  font-size: var(--fs-2xs) !important;
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+.triage-exams__notice {
+  border-style: dashed !important;
+  color: var(--muted-2);
+  font-size: var(--fs-xs) !important;
+}
+
+.triage-exams__branch {
+    margin-top: 0;
+    line-height: 1.45;
+    font-size: var(--fs-xs);
+    padding: 10px 11px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+    background: color-mix(in oklab, var(--panel) 76%, transparent);
+  }
+  
+.triage-exams__branch--yes {
+    color: #f0b467;
+    border-color: color-mix(in oklab, #f0b467 30%, var(--border));
+  }
+  
+.triage-exams__branch--no {
+    color: #8cb3ff;
+    border-color: color-mix(in oklab, #8cb3ff 34%, var(--border));
+  }
+
+.triage-exams__grid {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--sp-2);
+  }
+
+.triage-exams__focus {
+    padding: 10px 11px;
+    border-radius: 12px;
+    border: 1px solid color-mix(in oklab, var(--border) 72%, transparent);
+    background: color-mix(in oklab, var(--panel) 82%, transparent);
+  }
+
+.triage-exams__blockTitle,
+.triage-exams__branchTitle {
+    font-size: var(--fs-2xs);
+    font-weight: 800;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--muted);
+    margin-bottom: 6px;
+  }
+
+.triage-exams__branchLead {
+    margin-bottom: 7px;
+  }
+
+.triage-exams__branchSub {
+    font-size: var(--fs-2xs);
+    color: var(--muted);
+    margin-bottom: 5px;
+  }
+  
+.triage-exams__actions {
+    display: flex;
+    gap: var(--sp-2);
+  margin-top: 8px;
+  flex-wrap: wrap;
+}
+
+.triage-exams__why {
+    margin-top: 4px;
+    font-size: var(--fs-xs);
+    color: var(--muted-2);
+  }
+
+.triage-exams__findingList {
+    margin: 0;
+    padding-left: 16px;
+    display: grid;
+    gap: var(--sp-1);
+  }
+
+.triage-exams__findingList li {
+    padding: 0;
+    border: 0;
+    background: transparent;
+    font-size: var(--fs-xs);
+  }
+
+.triage-exams__findingList--yes li::marker {
+    color: #f0b467;
+  }
+
+.triage-exams__findingList--no li::marker {
+    color: #8cb3ff;
+  }
+
+.triage-exams__hint {
+    font-size: var(--fs-xs);
+    color: var(--muted-2);
+  }
+  
+.triage-exams__action {
+    flex: 1;
+    min-width: 120px;
+    height: 34px;
+  font-size: var(--fs-xs);
+  padding: 0 10px;
+}
+
+.triage-exams__muted {
+    color: var(--muted-2);
+  }
+
+@media (max-width: 760px) {
+  .triage-exams__grid {
+    grid-template-columns: 1fr;
+  }
+}
+
+.triage-feedback {
+  margin-top: 0;
+  overflow: hidden;
+  border-color: color-mix(in oklab, var(--accent) 28%, var(--border));
+  background:
+    radial-gradient(440px 200px at 6% -10%, color-mix(in oklab, var(--accent) 8%, transparent), transparent 70%),
+    linear-gradient(180deg, color-mix(in oklab, var(--panel) 97%, transparent), var(--panel));
+}
+
+.triage-feedback__header {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-3);
+  padding: 14px 16px;
+  border-bottom: 1px solid color-mix(in oklab, var(--accent) 20%, var(--border));
+  background: color-mix(in oklab, var(--panel) 72%, transparent);
+}
+
+.triage-feedback__titleWrap {
+  display: grid;
+  gap: var(--sp-0);
+}
+
+.triage-feedback__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  width: fit-content;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--accent);
+  border: 1px solid color-mix(in oklab, var(--accent) 28%, var(--border));
+  background: color-mix(in oklab, var(--accent) 9%, transparent);
+  border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.triage-feedback__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+  letter-spacing: -0.1px;
+  line-height: 1.2;
+}
+
+.triage-feedback__subtitle {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+  max-width: 760px;
+}
+
+.triage-feedback__meta {
+  display: grid;
+  justify-items: end;
+  gap: var(--sp-1);
+  flex-shrink: 0;
+}
+
+.triage-feedback__metaHint {
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+  text-align: right;
+}
+
+.triage-feedback__body {
+  padding: 12px 16px 16px;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.triage-feedback__group {
+  border: 1px solid color-mix(in oklab, var(--border) 68%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--panel-2) 74%, transparent);
+  padding: 10px;
+}
+
+.triage-feedback__groupTitle {
+  margin: 0 0 8px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--muted-2);
+}
+
+.triage-feedback__row {
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.triage-feedback__row + .triage-feedback__row {
+  margin-top: 8px;
+}
+
+.triage-feedback__row--1 {
+  grid-template-columns: 1fr;
+}
+
+.triage-feedback__row--2 {
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+
+.triage-feedback__row--4 {
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+}
+
+.triage-feedback .field {
+  min-width: 0;
+}
+
+.triage-feedback .field__control {
+  width: 100%;
+}
+
+.triage-feedback__textarea {
+  min-height: 86px;
+  height: auto;
+  resize: vertical;
+  padding: 10px 11px;
+  line-height: 1.45;
+}
+
+.triage-feedback__actions {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+  border: 1px solid color-mix(in oklab, var(--border) 66%, transparent);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--panel-2) 72%, transparent);
+  padding: 10px;
+}
+
+.triage-feedback__actionsMain,
+.triage-feedback__actionsAux {
+  display: flex;
+  gap: var(--sp-2);
+  flex-wrap: wrap;
+}
+
+.triage-feedback__actionsMain .btn--primary {
+  min-width: 168px;
+}
+
+.triage-feedback__flow {
+  border: 1px dashed color-mix(in oklab, var(--border) 75%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel) 72%, transparent);
+  padding: 9px 10px;
+}
+
+.triage-feedback__flowTitle {
+  margin-bottom: 6px;
+  font-size: var(--fs-2xs);
+  font-weight: 700;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+  color: var(--muted-2);
+}
+
+.triage-feedback__checklist {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-1);
+}
+
+.triage-feedback__checkItem {
+  border: 1px solid color-mix(in oklab, var(--border) 70%, transparent);
+  border-radius: var(--radius-xs);
+  background: color-mix(in oklab, var(--panel-2) 68%, transparent);
+  font-size: var(--fs-xs);
+  line-height: 1.35;
+  padding: 6px 9px;
+  color: var(--muted);
+}
+
+.triage-feedback__checkItem--ok {
+  color: var(--success);
+  border-color: color-mix(in oklab, var(--success) 42%, var(--border));
+  background: color-mix(in oklab, var(--success) 8%, transparent);
+}
+
+.triage-feedback__checkItem--warn {
+  color: #d79f52;
+  border-color: color-mix(in oklab, #d79f52 44%, var(--border));
+  background: color-mix(in oklab, #d79f52 8%, transparent);
+}
+
+.triage-feedback__field--hidden {
+  display: none !important;
+}
+
+.triage-feedback__status {
+  font-size: var(--fs-xs);
+  color: var(--muted-2);
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xs);
+  padding: 8px 10px;
+  background: color-mix(in oklab, var(--panel-2) 65%, transparent);
+}
+
+.triage-feedback__status[data-tone="success"] {
+  color: var(--success);
+  border-color: color-mix(in oklab, var(--success) 45%, var(--border));
+}
+
+.triage-feedback__status[data-tone="warn"] {
+  color: #d79f52;
+  border-color: color-mix(in oklab, #d79f52 45%, var(--border));
+}
+
+#triageFbEntryName[readonly],
+#triageFbSectionName[readonly] {
+  color: color-mix(in oklab, var(--text) 74%, var(--muted));
+  border-style: dashed;
+  background: color-mix(in oklab, var(--panel) 85%, transparent);
+}
+
+/* Disclaimer */
+.triage-disclaimer {
+  margin-top: 0;
+  padding: 10px 14px;
+  border: 1px dashed var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--muted-2);
+  font-size: var(--fs-2xs);
+  text-align: left;
+  margin-bottom: 0;
+}
+
+/* ═══════════ MODAL ════════════════════ */
+.modal[hidden],
+.loading[hidden] {
+  display: none;
+}
+
+.modal {
+  position: fixed;
+  inset: 0;
+  z-index: 50;
+}
+
+.modal__backdrop {
+  position: absolute;
+  inset: 0;
+  background: rgba(0, 0, 0, 0.45);
+  backdrop-filter: blur(4px);
+}
+
+.modal__dialog {
+  position: relative;
+  margin: 8vh auto 0;
+  width: min(680px, calc(100% - 30px));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow-lg);
+  overflow: hidden;
+  animation: cardIn 0.25s ease both;
+}
+
+.modal__header {
+  padding: 14px 16px;
+  border-bottom: 1px solid var(--border);
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+
+.modal__title {
+  font-family: var(--font-display);
+  font-size: var(--fs-xl);
+  font-weight: 700;
+}
+
+.modal__body {
+  padding: 16px;
+  color: var(--muted);
+  line-height: 1.55;
+  font-size: var(--fs-sm);
+}
+
+.modal__body ul {
+  margin: 10px 0 0;
+  padding: 0;
+  list-style: none;
+  display: grid;
+  gap: var(--sp-2);
+}
+
+.modal__body ul li {
+  padding: 8px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid color-mix(in oklab, var(--border) 65%, transparent);
+  background: color-mix(in oklab, var(--panel-2) 70%, transparent);
+}
+
+.note {
+  margin-top: 10px;
+  padding: 10px 12px;
+  border-radius: var(--radius-xs);
+  border: 1px solid color-mix(in oklab, var(--accent) 30%, var(--border));
+  background: color-mix(in oklab, var(--accent) 8%, transparent);
+  font-size: var(--fs-xs);
+}
+
+/* ═══════════ LOADING ════════════════════ */
+.loading {
+  position: fixed;
+  inset: 0;
+  z-index: 60;
+  display: grid;
+  place-items: center;
+  background: rgba(0, 0, 0, 0.35);
+  backdrop-filter: blur(4px);
+}
+
+.loading__card {
+  width: min(480px, calc(100% - 30px));
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  background: var(--panel-solid);
+  box-shadow: var(--shadow-lg);
+  padding: 20px;
+  display: flex;
+  align-items: center;
+  gap: var(--sp-3);
+  animation: cardIn 0.25s ease both;
+}
+
+.loading__title {
+  font-weight: 700;
+  font-size: var(--fs-md);
+}
+
+.loading__text {
+  margin-top: 4px;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.spinner {
+  width: 20px;
+  height: 20px;
+  border-radius: 999px;
+  flex-shrink: 0;
+  border: 2.5px solid color-mix(in oklab, var(--border) 60%, transparent);
+  border-top-color: var(--accent);
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* ═══════════ RESPONSIVE ══════════════════ */
+@media (max-width: 1180px) {
+  .triage-flow-map {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+
+  .triage-flow-side {
+    position: static;
+  }
+
+  .triage-patient-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-workbench {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-secondary-layout {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-support-stack {
+    position: static;
+  }
+
+  .triage-feedback__header {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .triage-feedback__meta {
+    justify-items: start;
+  }
+
+  .triage-feedback__metaHint {
+    text-align: left;
+  }
+
+  .triage-feedback__row--4 {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}
+
+@media (max-width: 980px) {
+  .topbar__inner {
+    min-height: 56px;
+  }
+
+  .brand__title {
+    font-size: var(--fs-md);
+  }
+
+  .brand__subtitle {
+    display: none;
+  }
+
+  .kbdhint {
+    display: none;
+  }
+
+  .search-hero__title,
+  .triage-hero__title {
+    font-size: var(--fs-3xl);
+  }
+}
+
+@media (max-width: 760px) {
+  .container {
+    width: min(1340px, calc(100% - 16px));
+  }
+
+  .tab-nav__btn span {
+    display: none;
+  }
+
+  .tab-nav__btn {
+    padding: 7px 10px;
+  }
+
+  .tab-nav__badge {
+    display: none;
+  }
+
+  .triage-dash-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-flow-map {
+    grid-template-columns: 1fr;
+    padding: 8px;
+  }
+
+  .triage-flow-map__item {
+    padding: 8px;
+  }
+
+  .triage-patient-shell__summary {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .triage-patient-shell__summaryRight {
+    width: 100%;
+    justify-content: space-between;
+  }
+
+  .triage-patient-shell__meta {
+    white-space: normal;
+  }
+
+  .triage-metrics {
+    flex-wrap: wrap;
+  }
+
+  .triage-workbench__side .triage-metrics {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-chips-side {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-question__inner {
+    flex-direction: column;
+    align-items: stretch;
+  }
+
+  .triage-question__actions {
+    justify-content: stretch;
+  }
+
+  .triage-question__actions .btn {
+    flex: 1;
+  }
+
+  .triage-patient-card__actions .btn,
+  .triage-dashboard-card__actions .btn,
+  .triage-dashboard-item__actions .btn {
+    flex: 1;
+    min-width: 130px;
+  }
+
+  .triage-input__patientHint {
+    width: 100%;
+    margin-left: 0;
+  }
+
+  .triage-feedback__row--2,
+  .triage-feedback__row--4 {
+    grid-template-columns: 1fr;
+  }
+
+  .triage-feedback__actionsMain,
+  .triage-feedback__actionsAux {
+    width: 100%;
+  }
+
+  .triage-feedback__actionsMain .btn,
+  .triage-feedback__actionsAux .btn {
+    flex: 1;
+    min-width: 140px;
+  }
+
+  .field,
+  .field--grow,
+  .field--small,
+  .field--med {
+    min-width: 100%;
+  }
+
+  .controls__row {
+    gap: var(--sp-2);
+  }
+
+  .btnrow {
+    width: 100%;
+  }
+
+  .btnrow .btn {
+    flex: 1;
+  }
+
+  .panel-results__list,
+  .panel-detail__body {
+    max-height: 55vh;
+  }
+
+  .search-hero,
+  .triage-hero {
+    padding-top: 16px;
+  }
+
+  .triage-results-block__title {
+    font-size: var(--fs-lg);
+  }
+
+  .triage-results-block__sub {
+    font-size: var(--fs-2xs);
+  }
+}
+
+/* ═══════════════════════════════════════════════
+   Design pulito — rifiniture UX (Giu 2026)
+   Append in coda: vince nella cascata, basso rischio.
+   ═══════════════════════════════════════════════ */
+
+/* Micro-label troppo piccole -> leggibili (min 11px) */
+.triage-metric__label,
+.tab-nav__badge {
+  font-size: var(--fs-2xs);
+}
+
+/* Fieldset 'Metodo di conferma' e consenso: erano senza stile (rendering UA grezzo) */
+.triage-feedback__methods {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  padding: 10px 12px;
+  margin: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--sp-2) var(--sp-4);
+}
+.triage-feedback__methods > .field__label {
+  flex-basis: 100%;
+  margin-bottom: 2px;
+}
+.triage-feedback__methods label {
+  display: inline-flex;
+  align-items: center;
+  gap: var(--sp-2);
+  min-height: 40px;
+  font-size: var(--fs-sm);
+  cursor: pointer;
+}
+.triage-feedback__consent {
+  display: flex;
+  align-items: flex-start;
+  gap: var(--sp-2);
+  margin: 10px 0 4px;
+  font-size: var(--fs-xs);
+  color: var(--muted);
+  line-height: 1.4;
+  cursor: pointer;
+}
+.triage-feedback__methods input[type="checkbox"],
+.triage-feedback__consent input[type="checkbox"] {
+  width: 18px;
+  height: 18px;
+  accent-color: var(--accent);
+  flex: none;
+}
+
+/* ── Mobile: semplice, chiaro, tappabile ───────── */
+@media (max-width: 760px) {
+  /* 1) Stop allo zoom automatico iOS: input >= 16px su mobile */
+  .field__control,
+  .field__control--lg,
+  .searchbox__input,
+  select,
+  textarea,
+  input {
+    font-size: var(--fs-lg);
+  }
+
+  /* 2) Target tappabili >= 44px */
+  .btn,
+  .field__control,
+  select.field__control,
+  .toggle {
+    min-height: 44px;
+  }
+  .btn--icon {
+    width: 44px;
+    height: 44px;
+  }
+  .type-chip,
+  .emergency-chip,
+  .chip {
+    min-height: 40px;
+    display: inline-flex;
+    align-items: center;
+  }
+
+  /* 3) Tab: mantieni le etichette (non solo icone) e area comoda */
+  .tab-nav__btn span {
+    display: inline;
+  }
+  .tab-nav__btn {
+    min-height: 44px;
+    padding: 0 12px;
+  }
+
+  /* 4) Riga avvio triage e ricerca: impila in verticale, CTA a tutta larghezza */
+  .triage-start-row {
+    flex-direction: column;
+    align-items: stretch;
+  }
+  .triage-start-row .btn {
+    width: 100%;
+  }
+  .btn--search {
+    padding: 0 14px;
+    font-size: var(--fs-base);
+  }
+
+  /* 5) Niente doppio scroll annidato: lascia scorrere la pagina */
+  .panel-results__list,
+  .panel-detail__body,
+  .triage-dashboard-card__list {
+    max-height: none;
+    overflow: visible;
+  }
+}

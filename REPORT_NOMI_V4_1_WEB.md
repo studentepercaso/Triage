@@ -1,0 +1,104 @@
+# REPORT NOMI V4.1 (WEB-ASSISTED)
+
+- Data: `2026-02-23`
+- Input: `dati_ottimizzati_v4.json`
+- Output: `dati_ottimizzati_v4_1.json`
+- Fonte TOC web: `https://wptest1.wisepress.com/blackwells-five-minute-veterinary-consult-canine-and-feline-seventh-edition/`
+- Dimensione: **14.29 MB -> 13.95 MB**
+
+## Conteggi
+
+- Voci totali analizzate: **1430**
+- Nomi sospetti: **302**
+- Nomi corretti: **177**
+- Correzioni `wrapper_local`: **23**
+- Correzioni `comma_local`: **6**
+- Correzioni `toc_online`: **125**
+- Correzioni `toc_tail`: **23**
+- Correzioni `toc_comma`: **0**
+- Non risolti: **125**
+- Non risolti in `voci`: **33**
+- Non risolti in `appendici`: **92**
+
+## Non Risolti (prime 80 righe)
+
+- `voci` | `activity-n-a-diet-vomitingnpo-vomiting-resolved-begin-with-a-bland-low-protein-diet-client-education-stress-the-2ad8a72a` | `N/A DIET • Vomiting—NPO`
+- `voci` | `autore-laurent-garosi-accidenti-cerebrovascolari` | `Autore Laurent Garosi Accidenti cerebrovascolari`
+- `voci` | `autore-luis-gaitero-mal-di-collo-e-schiena` | `Autore Luis Gaitero Mal di collo e schiena`
+- `voci` | `birkenheuer-consulting-editor-amie-koenig-babesiosi` | `Birkenheuer Consulting Editor Amie Koenig Babesiosi`
+- `voci` | `bonagura-consulting-editor-michael-aherne-stenosi-valvolare-atrioventricolare` | `Bonagura Consulting Editor Michael Aherne Stenosi valvolare atrioventricolare`
+- `voci` | `client-education-apcs-may-not-cause-hemodynamic-abnormali-ties-may-be-precursors-of-serious-arrhythmias-surgica-d883a846` | `CLIENT EDUCATION APCs may not`
+- `voci` | `concentrate-may-increase-platelet-count-fresh-whole-blood-is-unlikely-to-cause-a-change-in-platelet-numbers-alt-50b92b2e` | `concentrate may increase platelet count, fresh whole blood is unlikely to`
+- `voci` | `condizioni-dei-tendini` | `condizioni dei tendini`
+- `voci` | `del-fegato` | `del Fegato`
+- `voci` | `diet-during-treatment-with-allopurinol-a-low-purine-diet-is-recommended-to-avoid-xanthinuria-and-urolithiasis-c-09ee36d1` | `DIET During`
+- `voci` | `disease-suspected-after-elimination-of-other-causes-hepatic-biopsy-may-be-warranted-biopsy-at-least-three-liver-9ce09448` | `disease suspected after elimination of other`
+- `voci` | `disponibile` | `disponibile`
+- `voci` | `ed-ecografia-polmonare` | `ed ecografia polmonare`
+- `voci` | `flutter-atriale` | `flutter atriale`
+- `voci` | `fobie-da-rumore` | `fobie da rumore`
+- `voci` | `granick-consulting-editor-amie-koenig-infezioni-multiresistenti-ai-farmaci` | `Granick Consulting Editor Amie Koenig Infezioni multiresistenti ai farmaci`
+- `voci` | `kate-holan-redattore-di-balkman-consulting-splenomegalia` | `Kate Holan, redattore di Balkman Consulting, Splenomegalia`
+- `voci` | `lezioni-per-gattini` | `lezioni per gattini`
+- `voci` | `mal-di-schiena` | `mal di schiena`
+- `voci` | `medications-drug-s-of-choice-diureticsindicated-after-establishing-euvolemia-in-patients-with-renal-oliguria-di-90c3d36f` | `MEDICATIONS`
+- `voci` | `medications-drug-s-of-choice-hepatic-encephalopathy-see-hepatic-encephalopathy-ascites-restrict-sodium-intake-f-7d166e50` | `MEDICATIONS`
+- `voci` | `medications-drug-s-of-choice-n-a-unless-treating-preoperative-rhinitis-precautions-n-a-possible-interactions-n-77a58fac` | `MEDICATIONS`
+- `voci` | `medications-drug-s-of-choice-phosphate0-010-12-mmol-kg-h-iv-monitor-serum-phosphorus-every-68-hours-potassium-p-147cdc01` | `MEDICATIONS`
+- `voci` | `michael-aherne-redattore-di-keene-consulting-cardiomiopatia-nutrizione` | `Michael Aherne, redattore di Keene Consulting, Cardiomiopatia, Nutrizione`
+- `voci` | `miosite-extraoculare` | `miosite extraoculare`
+- `voci` | `nella-cagna` | `nella Cagna`
+- `voci` | `protezione-delle-risorse-cani` | `protezione delle risorse: cani`
+- `voci` | `reactive-lymphoid-hyperplasia-in-the-lymph-nodes-and-spleen-treatment-appropriate-health-care-hospitalizationma-144a6e7b` | `Reactive lymphoid hyperplasia in the lymph nodes and spleen.`
+- `voci` | `redattori-di-sammarco-consulting-michael-aherne-malattie-endomiocardiche-gatti` | `Redattori di Sammarco Consulting Michael Aherne Malattie endomiocardiche - Gatti`
+- `voci` | `surgical-considerations-n-a-medications-drug-s-of-choice-acepromazine-0-010-2-mg-kg-iv-im-as-needed-to-control-052137b6` | `SURGICAL CONSIDERATIONS N/A MEDICATIONS`
+- `voci` | `tossicosi-da-carbammati` | `tossicosi da carbammati`
+- `voci` | `treatment-appropriate-health-care-outpatientexcept-cardiac-pericardial-causes-or-hepatic-failure-general-suppor-7a5fce96` | `TREATMENT APPROPRIATE HEALTH CARE • Outpatient—except cardiac/pericardial`
+- `voci` | `treatment-appropriate-health-care-ventricular-pre-excitation-without-tachycardiano-treatment-needed-wpw-syndrom-afe08489` | `APPROPRIATE HEALTH CARE`
+- `appendici` | `accompagnato-da-atelettasia-congestione-vascolare-ed-emorragia-le-lesioni-possono-essere-trovate-entro-poche-or-0aa8b908` | `accompagnato da atelettasia, congestione vascolare ed emorragia; le lesioni possono essere trovate entro poche ore da un`
+- `appendici` | `accompanied-by-atelectasis-vascular-congestion-and-hemorrhage-lesions-can-be-found-within-hours-of-a-severe-ins-e6249cc2` | `accompanied by atelectasis, vascular congestion, and hemorrhage; lesions can be found within hours of a severe insult. T`
+- `appendici` | `ad-esempio-malattia-renale-cronica-ipertiroidismo-ipertensione-sistemica-che-vivono-in-aree-geografiche-con-mal-5517aa8c` | `ad esempio, malattia renale cronica, ipertiroidismo, ipertensione sistemica); che vivono in aree geografiche con malatti`
+- `appendici` | `anticholinergics-e-g-atropine-propantheline-bromide-hyoscyamine-sulfate-sympathomimetics-e-g-isoproterenol-bron-625dc9a5` | `Anticholinergics (e.g., atropine, propantheline bromide, hyoscyamine sulfate). • Sympathomimetics (e.g., isoproterenol, `
+- `appendici` | `antioxidant-medications-indicated-if-chronic-cholangitis-cuah-chronic-increased-liver-enzymes-or-chf-bleeding-t-f1784cbf` | `Antioxidant Medications Indicated if chronic cholangitis, CuAH, chronic increased liver enzymes, or CHF. Bleeding Tenden`
+- `appendici` | `autore-michael-aherne-redattore-consulente-michael-aherne-movimento-sistolico-anteriore` | `Autore Michael Aherne Redattore consulente Michael Aherne Movimento sistolico anteriore`
+- `appendici` | `blood-or-vomitus-manually-or-with-suction-use-of-a-laryngoscope-is-advised-establish-an-airway-by-either-oral-e-7f9bd192` | `blood, or vomitus) manually or with suction; use of a laryngoscope is advised. • Establish an airway by either oral endo`
+- `appendici` | `blood-type-with-platelet-function-however-some-platelet-products-may-contain-red-blood-cells-genetic-testing-of-e9437c58` | `blood type with platelet function, however, some platelet products may contain red blood cells. • Genetic testing of car`
+- `appendici` | `client-education-for-most-infectious-organisms-environ-mental-decontamination-prevents-transmis-sion-to-other-p-25a21e8b` | `CLIENT EDUCATION • For most infectious organisms, environ- mental decontamination prevents transmis- sion to other pets/`
+- `appendici` | `client-education-if-the-patient-is-converted-back-to-a-sinus-rhythm-warn-the-owner-that-the-patient-is-at-high-736425d2` | `CLIENT EDUCATION If the patient is converted back to a sinus rhythm, warn the owner that the patient is at high risk for`
+- `appendici` | `cognitive-stimulation-may-be-provided-with-reward-based-training-and-food-puzzles-provide-opportunities-for-dog-806cc0c3` | `Cognitive stimulation may be provided with reward-based training and food puzzles. • Provide opportunities for dogs to e`
+- `appendici` | `contraindications-avoid-iv-fluids-with-high-concentrations-10-meq-l-of-potassium-and-fluids-that-cause-hyponatr-9f789fc3` | `CONTRAINDICATIONS • Avoid IV fluids with high concentrations (>10 mEq/L) of potassium and fluids that cause hyponatremia`
+- `appendici` | `ct-or-mrifurther-define-suspected-or-known-orbital-mass-skull-radiographsrarely-show-signs-of-orbital-disease-u-21525007` | `CT or MRI—further define suspected or known orbital mass. • Skull radiographs—rarely show signs of orbital disease unles`
+- `appendici` | `cultures-of-blood-and-joint-fluid-ileum-mesenteric-lymph-node-liver-spleen-bone-marrow-fecal-cytologyleukocytes-697e3e7d` | `Cultures of blood and joint fluid, ileum, mesenteric lymph node, liver/spleen, bone marrow. • Fecal cytology—leukocytes `
+- `appendici` | `deficit-is-estimated-using-the-equation-volume-depletion-body-weight-kg-fluid-deficit-l-hypo-and-normonatremic-4c8c648b` | `deficit is estimated using the equation: %volume depletion * body weight(kg) = fluid deficit (L). • Hypo- and normonatre`
+- `appendici` | `depends-on-patients-size-age-and-intended-function-severity-of-joint-laxity-degree-of-oa-clinicians-preference-91bdfa57` | `Depends on patient’s size, age, and intended function; severity of joint laxity; degree of OA; clinician’s preference; f`
+- `appendici` | `diagnostic-procedures-endoscopy-allows-visualization-of-masses-and-or-ulcers-esophageal-gastric-and-or-duodenal-075b2cda` | `DIAGNOSTIC PROCEDURES • Endoscopy allows visualization of masses and/or ulcers (esophageal, gastric, and/or duodenal), r`
+- `appendici` | `discuss-referral-to-a-veterinary-behavior-specialist-where-recommended-for-assessment-and-counseling-medication-7f4ae5ce` | `Discuss referral to a veterinary behavior specialist where recommended for assessment and counseling. MEDICATIONS DRUG`
+- `appendici` | `disease-which-is-sometimes-characterized-by-glomerulotubular-imbalance-where-adequate-urine-concentrating-abili-d66c2756` | `disease, which is sometimes characterized by glomerulotubular imbalance, where adequate urine-concentrating ability may `
+- `appendici` | `dogs-with-acquired-fanconi-syndrome-require-iv-fluid-therapy-and-iv-nac-to-protect-against-acute-renal-failure-2ab43298` | `Dogs with acquired Fanconi syndrome require IV fluid therapy and IV NAC to protect against acute renal failure. ACTIVITY`
+- `appendici` | `dosing-up-to-q23h-up-to-5-times-per-noise-event-clonidinedogs-0-010-05-mg-kg-po-q624h-prn-benzodiazepines-alpra-d3627f6c` | `dosing up to q2–3h up to 5 times per noise event. • Clonidine—dogs, 0.01–0.05 mg/kg PO q6–24h PRN. Benzodiazepines • Alp`
+- `appendici` | `e-g-chronic-renal-disease-hyperthyroidism-systemic-hypertension-living-in-geographic-areas-with-endemic-tick-bo-0b17796f` | `e.g., chronic renal disease, hyperthyroidism, systemic hypertension); living in geographic areas with endemic tick-borne`
+- `appendici` | `echocardiography-reflects-the-extent-of-myocardial-damage-may-be-normal-if-lesions-are-small-or-primarily-affec-417dd7d7` | `Echocardiography • Reflects the extent of myocardial damage; may be normal if lesions are small or primarily affect the `
+- `appendici` | `experienced-sonographers-often-reveal-lv-relaxation-abnormalities-e-g-mitral-inflow-e-a-wave-reversal-thrombus-6bd746a2` | `experienced sonographers often reveal LV relaxation abnormalities (e.g., mitral inflow E : A wave reversal). • Thrombus `
+- `appendici` | `factors-that-may-erroneously-alter-laboratory-results-blood-smear-review-may-help-exclude-errors-in-automated-c-7d1938b1` | `Factors That May Erroneously Alter Laboratory Results Blood smear review may help exclude errors in automated cell count`
+- `appendici` | `fractured-tooth-rings-or-lines-of-discoloration-around-tooth-or-teeth-wear-on-crowns-of-the-dentition-or-in-sel-e9e0456c` | `Fractured tooth. • Rings or lines of discoloration around tooth or teeth. • Wear on crowns of the dentition or in select`
+- `appendici` | `free-water-deficit-calculation-patient-na-normal-na-1-0-6-body-weight-kg-1000-free-water-deficit-in-milliliters-07d0798f` | `Free water deficit calculation: [(patient Na ÷ normal Na) − 1] × (0.6 × body weight kg ) × 1000 = Free water deficit in `
+- `appendici` | `gestione-chirurgica-emorragia-infezione-deterioramento-neurologico-malattia-del-disco-intervertebrale-cervicale` | `Gestione chirurgica: emorragia, infezione, deterioramento neurologico, malattia del disco intervertebrale, cervicale`
+- `appendici` | `histamine-h2-antagonists-reduce-gastric-acid-production-famotidine-0-51-mg-kg-iv-sc-im-q12h-ranitidine-2-mg-kg-70dfb822` | `Histamine H2 Antagonists • Reduce gastric acid production. • Famotidine 0.5–1 mg/kg IV/SC/IM q12h. • Ranitidine 2 mg/kg `
+- `appendici` | `hyperkalemia-is-often-absent-mild-to-moderate-hyperkalemia-often-resolves-with-fluid-replacement-and-or-bicarbo-52889e80` | `Hyperkalemia is often absent. Mild to moderate hyperkalemia often resolves with fluid replacement and/or bicarbonate adm`
+- `appendici` | `hypoadrenocorticismhyponatremia-hyperkalemia-lymphocytosis-eosinophilia-other-laboratory-tests-reticulocyte-cou-39f27145` | `Hypoadrenocorticism—hyponatremia, hyperkalemia, lymphocytosis, eosinophilia. OTHER LABORATORY TESTS • Reticulocyte count`
+- `appendici` | `imaging-appendicular-radiographs-including-affected-joints-are-necessary-to-exclude-erosive-causes-of-polyarthr-9d12f332` | `IMAGING • Appendicular radiographs including affected joints are necessary to exclude erosive causes of polyarthropathy,`
+- `appendici` | `intervertebral-foramen-or-in-the-spinal-canal-although-many-of-these-findings-can-be-seen-without-clinical-sign-bc7f9085` | `intervertebral foramen or in the spinal canal, although many of these findings can be seen without clinical signs, espec`
+- `appendici` | `kidney-disease-or-hypothyroidism-single-hemorrhagic-lesionmost-often-associated-with-angiostrongylus-vasorum-mu-006be5fc` | `kidney disease, or hypothyroidism. • Single hemorrhagic lesion—most often associated with Angiostrongylus vasorum . • Mu`
+- `appendici` | `l331` | `l331`
+- `appendici` | `levels-antinuclear-antibody-ana-titers-for-sle-blood-cholinesterase-levels-for-organophosphate-toxicity-imaging-cd508571` | `levels. • Antinuclear antibody (ANA) titers for SLE. • Blood cholinesterase levels for organophosphate toxicity. IMAGING`
+- `appendici` | `lii-331` | `lii 331`
+- `appendici` | `luteal-structures-lacking-amh-amh-differentiates-exogenous-estrogen-exposure-negative-from-the-ovarian-remnant-49e7789b` | `luteal structures lacking AMH. AMH differentiates exogenous estrogen exposure (negative) from the ovarian remnant (posit`
+- `appendici` | `lxvii-ian-p-herring-dvm-ms-diplomate-acvo-ophthalmology-associate-professor-va-md-regional-college-of-veterinar-d27fe519` | `lxvii IAN P. HERRING, DVM, MS Diplomate ACVO (Ophthalmology) Associate Professor VA-MD Regional College of Veterinary Me`
+- `appendici` | `marked-eosinophilia-can-be-seen-with-hypereosinophilic-syndrome-or-as-a-paraneo-plastic-phenomenon-biochemistry-8842663d` | `Marked eosinophilia can be seen with hypereosinophilic syndrome or as a paraneo- plastic phenomenon. • Biochemistry resu`
+- `appendici` | `may-see-evidence-of-myocardial-ischemia-e-g-s-t-segment-elevation-depression-with-severe-lvoto-pathologic-findi-b6037365` | `May see evidence of myocardial ischemia (e.g., S-T segment elevation/depression) with severe LVOTO. PATHOLOGIC FINDINGS `
+- `appendici` | `medical-management-may-be-selected-for-animals-that-lack-evidence-of-instability-compression-nursing-care-prior-ec2ad9a5` | `Medical management may be selected for animals that lack evidence of instability/ compression. NURSING CARE • Prior to i`
+- `appendici` | `metronidazole-515-mg-kg-po-q12h-for-6-weeks-was-associated-with-clinical-remission-in-85-of-dogs-but-pcr-was-no-cefa9952` | `metronidazole (5–15 mg/kg PO q12h) for 6 weeks was associated with clinical remission in 85% of dogs, but PCR was not pe`
+- `appendici` | `michael-aherne-redattore-di-tilley-consulting-dispensa-per-la-formazione-del-cliente-disponibile` | `Michael Aherne, redattore di Tilley Consulting, Dispensa per la formazione del cliente disponibile`
+- `appendici` | `miscellaneous-zoonotic-potential-extremely-high-human-cases-related-to-direct-dog-contact-via-bite-scratch-or-f-7fb575b0` | `MISCELLANEOUS ZOONOTIC POTENTIAL • Extremely high. • Human cases related to direct dog contact via bite, scratch or face`
+- `appendici` | `mononuclear-blood-cell-magnesium-levels-or-quantifying-retention-from-a-loading-dose-urinary-magnesium-determin-d54e8d70` | `mononuclear blood cell magnesium levels or quantifying retention from a loading dose. • Urinary magnesium determination `
+- `appendici` | `myocardial-or-skeletal-muscle-carnitine-deficiency-plasma-free-carnitine-concen-trations-of-less-than-8-mol-l-a-08376cb6` | `myocardial or skeletal muscle carnitine deficiency. Plasma free carnitine concen - trations of less than 8 μ mol/L are c`

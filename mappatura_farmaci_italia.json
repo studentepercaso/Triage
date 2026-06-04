@@ -1,0 +1,4852 @@
+{
+  "metadata": {
+    "generated_at": "2026-02-06T16:14:11",
+    "source_db": "veterinary_database_tradotto_pulito_rimappato_aggiornato_v5_inline.json",
+    "source_it_data": "medicinali_veterinari_it.json",
+    "sections": [
+      "FARMACI_SCELTA",
+      "FARMACI_ALTERNATIVI",
+      "FARMACI",
+      "POSSIBILI_INTERAZIONI",
+      "TRATTAMENTO"
+    ],
+    "rxnorm_cache": ".cache_rxnorm_farmaci.json"
+  },
+  "summary": {
+    "total_terms": 468,
+    "direct_match": 125,
+    "mapped_from_foreign": 6,
+    "not_available": 42,
+    "unresolved": 295,
+    "rxnorm_lookups_done": 300,
+    "rows_written": 173
+  },
+  "rows": [
+    {
+      "term": "Atopica",
+      "term_norm": "atopica",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context",
+        "paren_brand"
+      ],
+      "entries_count": 3,
+      "example": "Atopica",
+      "status": "mappato_da_nome_estero",
+      "match_types": [],
+      "italy_principi": [
+        "CICLOSPORINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ATOPLUS CAPSULE MOLLI PER CANI",
+        "ATOPLUS SOLUZIONE ORALE",
+        "CYCLAVANCE",
+        "MODULIS 100 MG/ML SOLUZIONE ORALE",
+        "OPTIMMUNE",
+        "SPORIMUNE"
+      ],
+      "rxnorm_rxcui": "539497",
+      "rxnorm_ingredients": [
+        "cyclosporine",
+        "cyclosporine, modified"
+      ]
+    },
+    {
+      "term": "Clavamox",
+      "term_norm": "clavamox",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Clavamox",
+      "status": "mappato_da_nome_estero",
+      "match_types": [],
+      "italy_principi": [
+        "acido clavulanico",
+        "amoxicillina",
+        "amoxicillina triidrato",
+        "potassio clavulanato",
+        "sodio amoxicillina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "SYNULOX- 250 MG (A.I.P",
+        "SYNULOX- 50 MG (A.I.P",
+        "SYNULOX-500 MG (A.I.P"
+      ],
+      "rxnorm_rxcui": "897045",
+      "rxnorm_ingredients": [
+        "amoxicillin",
+        "amoxicillin anhydrous",
+        "clavulanate",
+        "clavulanate potassium"
+      ]
+    },
+    {
+      "term": "Cyclosporine",
+      "term_norm": "cyclosporine",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "Cyclosporine, modified",
+      "status": "mappato_da_nome_estero",
+      "match_types": [],
+      "italy_principi": [
+        "CICLOSPORINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ATOPLUS CAPSULE MOLLI PER CANI",
+        "ATOPLUS SOLUZIONE ORALE",
+        "CYCLAVANCE",
+        "MODULIS 100 MG/ML SOLUZIONE ORALE",
+        "OPTIMMUNE",
+        "SPORIMUNE"
+      ],
+      "rxnorm_rxcui": "3008",
+      "rxnorm_ingredients": [
+        "cyclosporine",
+        "cyclosporine microemulsion",
+        "cyclosporine, modified"
+      ]
+    },
+    {
+      "term": "Suprelorin",
+      "term_norm": "suprelorin",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 2,
+      "example": "Suprelorin",
+      "status": "mappato_da_nome_estero",
+      "match_types": [],
+      "italy_principi": [
+        "DESLORELINA ACETATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "SUPRELORIN - IMPIANTI PER CANI E FURETTI"
+      ],
+      "rxnorm_rxcui": "1311749",
+      "rxnorm_ingredients": [
+        "deslorelin",
+        "deslorelin acetate"
+      ]
+    },
+    {
+      "term": "Lyrica",
+      "term_norm": "lyrica",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Lyrica",
+      "status": "mappato_da_nome_estero",
+      "match_types": [],
+      "italy_principi": [
+        "Pregabalin"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BONQAT"
+      ],
+      "rxnorm_rxcui": "593441",
+      "rxnorm_ingredients": [
+        "pregabalin"
+      ]
+    },
+    {
+      "term": "Regu-Mate",
+      "term_norm": "regu-mate",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Regu-Mate",
+      "status": "mappato_da_nome_estero",
+      "match_types": [],
+      "italy_principi": [
+        "ALTRENOGEST"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALTRESYN 4MG/ML",
+        "REGUMATE EQUINI",
+        "REGUMATE SUINI",
+        "SUIFERTIL",
+        "VIRBAGEST 4 MG/ML"
+      ],
+      "rxnorm_rxcui": "1667649",
+      "rxnorm_ingredients": [
+        "altrenogest"
+      ]
+    },
+    {
+      "term": "Prednisone",
+      "term_norm": "prednisone",
+      "frequency": 12,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 12,
+      "example": "Prednisone",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "8640",
+      "rxnorm_ingredients": [
+        "prednisone"
+      ]
+    },
+    {
+      "term": "enalapril",
+      "term_norm": "enalapril",
+      "frequency": 10,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 9,
+      "example": "esempio, enalapril",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "3827",
+      "rxnorm_ingredients": [
+        "enalapril",
+        "enalapril maleate"
+      ]
+    },
+    {
+      "term": "SAMe",
+      "term_norm": "same",
+      "frequency": 6,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context",
+        "paren_brand"
+      ],
+      "entries_count": 5,
+      "example": "SAMe",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "9504",
+      "rxnorm_ingredients": [
+        "S-adenosylmethionine"
+      ]
+    },
+    {
+      "term": "fenobarbital",
+      "term_norm": "fenobarbital",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 4,
+      "example": "fenobarbital, bromuro",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "8134",
+      "rxnorm_ingredients": [
+        "phenobarbital",
+        "phenobarbital sodium"
+      ]
+    },
+    {
+      "term": "Gabapentin",
+      "term_norm": "gabapentin",
+      "frequency": 4,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 4,
+      "example": "Gabapentin",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "25480",
+      "rxnorm_ingredients": [
+        "gabapentin",
+        "gabapentin enacarbil"
+      ]
+    },
+    {
+      "term": "Accutane",
+      "term_norm": "accutane",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 2,
+      "example": "Accutane",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "202795",
+      "rxnorm_ingredients": [
+        "isotretinoin"
+      ]
+    },
+    {
+      "term": "Doxorubicina",
+      "term_norm": "doxorubicina",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 3,
+      "example": "Doxorubicina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "3639",
+      "rxnorm_ingredients": [
+        "doxorubicin",
+        "doxorubicin hydrochloride",
+        "doxorubicin hydrochloride liposome",
+        "doxorubicin liposome"
+      ]
+    },
+    {
+      "term": "Mitoxantrone",
+      "term_norm": "mitoxantrone",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 3,
+      "example": "Mitoxantrone, carboplatino",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "7005",
+      "rxnorm_ingredients": [
+        "mitoxantrone",
+        "mitoxantrone hydrochloride"
+      ]
+    },
+    {
+      "term": "Claritromicina",
+      "term_norm": "claritromicina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI",
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Claritromicina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "21212",
+      "rxnorm_ingredients": [
+        "clarithromycin"
+      ]
+    },
+    {
+      "term": "Clopidogrel",
+      "term_norm": "clopidogrel",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Clopidogrel",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "32968",
+      "rxnorm_ingredients": [
+        "clopidogrel",
+        "clopidogrel bisulfate"
+      ]
+    },
+    {
+      "term": "fluocinolone",
+      "term_norm": "fluocinolone",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "ametasone, fluocinolone, betametasone, triamcinolone, idrocortisone aceponato e mometasone",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "25126",
+      "rxnorm_ingredients": [
+        "fluocinolone",
+        "fluocinolone acetonide"
+      ]
+    },
+    {
+      "term": "hCG",
+      "term_norm": "hcg",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 2,
+      "example": "hCG",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "340705",
+      "rxnorm_ingredients": [
+        "chorionic gonadotropin",
+        "human chorionic gonadotropin"
+      ]
+    },
+    {
+      "term": "minociclina",
+      "term_norm": "minociclina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "minociclina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "6980",
+      "rxnorm_ingredients": [
+        "minocycline",
+        "minocycline hydrochloride"
+      ]
+    },
+    {
+      "term": "Miralax",
+      "term_norm": "miralax",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 2,
+      "example": "Miralax",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "261575",
+      "rxnorm_ingredients": [
+        "polyethylene glycol 3350"
+      ]
+    },
+    {
+      "term": "Sotalolo",
+      "term_norm": "sotalolo",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Sotalolo",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "9947",
+      "rxnorm_ingredients": [
+        "sotalol",
+        "sotalol hydrochloride"
+      ]
+    },
+    {
+      "term": "Abelcet",
+      "term_norm": "abelcet",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Abelcet",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "81507",
+      "rxnorm_ingredients": [
+        "amphotericin B",
+        "amphotericin B lipid complex"
+      ]
+    },
+    {
+      "term": "Allis",
+      "term_norm": "allis",
+      "frequency": 1,
+      "sections": [
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "pinza di Von Graefe o Allis",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "708361",
+      "rxnorm_ingredients": [
+        "orlistat"
+      ]
+    },
+    {
+      "term": "amfotericina B",
+      "term_norm": "amfotericina b",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "sione del midollo osseo se somministrata con antineoplastici, farmaci immunosoppressori, cloramfenicolo o amfotericina B",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "732",
+      "rxnorm_ingredients": [
+        "amphotericin B",
+        "amphotericin B colloidal dispersion",
+        "amphotericin B lipid complex",
+        "amphotericin B liposomal"
+      ]
+    },
+    {
+      "term": "Antivert",
+      "term_norm": "antivert",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "Antivert, Antrizine, Bonine, Dramamine",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "91818",
+      "rxnorm_ingredients": [
+        "meclizine",
+        "meclizine hydrochloride"
+      ]
+    },
+    {
+      "term": "Anzemet",
+      "term_norm": "anzemet",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Anzemet",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "215357",
+      "rxnorm_ingredients": [
+        "dolasetron",
+        "dolasetron mesylate"
+      ]
+    },
+    {
+      "term": "Aranesp",
+      "term_norm": "aranesp",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Aranesp",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "337045",
+      "rxnorm_ingredients": [
+        "darbepoetin alfa"
+      ]
+    },
+    {
+      "term": "Azitromicina",
+      "term_norm": "azitromicina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Azitromicina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "18631",
+      "rxnorm_ingredients": [
+        "azithromycin",
+        "azithromycin anhydrous",
+        "azithromycin dihydrate",
+        "azithromycin monohydrate",
+        "azithromycin sodium dihydrogen phosphate"
+      ]
+    },
+    {
+      "term": "Bell",
+      "term_norm": "bell",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "Bell, tuttavia",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "89781",
+      "rxnorm_ingredients": [
+        "belladonna extract, USP"
+      ]
+    },
+    {
+      "term": "Bonine",
+      "term_norm": "bonine",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "Antivert, Antrizine, Bonine, Dramamine",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "1694",
+      "rxnorm_ingredients": [
+        "meclizine",
+        "meclizine hydrochloride"
+      ]
+    },
+    {
+      "term": "Cefoxitina",
+      "term_norm": "cefoxitina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Cefoxitina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "2189",
+      "rxnorm_ingredients": [
+        "cefoxitin",
+        "cefoxitin sodium"
+      ]
+    },
+    {
+      "term": "Colace",
+      "term_norm": "colace",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Colace",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "82000",
+      "rxnorm_ingredients": [
+        "docusate",
+        "docusate sodium"
+      ]
+    },
+    {
+      "term": "Colestiramina",
+      "term_norm": "colestiramina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Colestiramina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "2447",
+      "rxnorm_ingredients": [
+        "cholestyramine resin"
+      ]
+    },
+    {
+      "term": "Digoxin Immune Fab",
+      "term_norm": "digoxin immune fab",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Digoxin Immune Fab",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "203223",
+      "rxnorm_ingredients": [
+        "digoxin antibodies Fab fragments",
+        "ovine digoxin immune fab"
+      ]
+    },
+    {
+      "term": "Dolasetron",
+      "term_norm": "dolasetron",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "Dolasetron, famotidina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "68091",
+      "rxnorm_ingredients": [
+        "dolasetron",
+        "dolasetron mesylate"
+      ]
+    },
+    {
+      "term": "Dramamine",
+      "term_norm": "dramamine",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "Antivert, Antrizine, Bonine, Dramamine",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "151666",
+      "rxnorm_ingredients": [
+        "dimenhydrinate"
+      ]
+    },
+    {
+      "term": "Eliquis",
+      "term_norm": "eliquis",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Eliquis",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "1364436",
+      "rxnorm_ingredients": [
+        "apixaban"
+      ]
+    },
+    {
+      "term": "Eparina",
+      "term_norm": "eparina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Eparina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "5224",
+      "rxnorm_ingredients": [
+        "heparin",
+        "heparin calcium",
+        "heparin sodium",
+        "heparin sodium, bovine",
+        "heparin sodium, porcine",
+        "heparin, bovine",
+        "heparin, porcine"
+      ]
+    },
+    {
+      "term": "Famciclovir",
+      "term_norm": "famciclovir",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Famciclovir",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "68099",
+      "rxnorm_ingredients": [
+        "famciclovir"
+      ]
+    },
+    {
+      "term": "Fenossibenzamina",
+      "term_norm": "fenossibenzamina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Fenossibenzamina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "8149",
+      "rxnorm_ingredients": [
+        "phenoxybenzamine",
+        "phenoxybenzamine hydrochloride"
+      ]
+    },
+    {
+      "term": "Finasteride",
+      "term_norm": "finasteride",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Finasteride",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "25025",
+      "rxnorm_ingredients": [
+        "finasteride"
+      ]
+    },
+    {
+      "term": "Flovent",
+      "term_norm": "flovent",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Flovent",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "217152",
+      "rxnorm_ingredients": [
+        "fluticasone",
+        "fluticasone furoate",
+        "fluticasone propionate"
+      ]
+    },
+    {
+      "term": "Idralazina",
+      "term_norm": "idralazina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Idralazina",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "5470",
+      "rxnorm_ingredients": [
+        "hydralazine",
+        "hydralazine hydrochloride"
+      ]
+    },
+    {
+      "term": "Nexterone",
+      "term_norm": "nexterone",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Nexterone",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "832067",
+      "rxnorm_ingredients": [
+        "amiodarone",
+        "amiodarone hydrochloride"
+      ]
+    },
+    {
+      "term": "Parlodel",
+      "term_norm": "parlodel",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Parlodel",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "38",
+      "rxnorm_ingredients": [
+        "bromocriptine"
+      ]
+    },
+    {
+      "term": "Protopam",
+      "term_norm": "protopam",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Protopam",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "1486892",
+      "rxnorm_ingredients": [
+        "pralidoxime",
+        "pralidoxime cation",
+        "pralidoxime chloride",
+        "pralidoxime iodide",
+        "pralidoxime mesylate"
+      ]
+    },
+    {
+      "term": "Retin-A",
+      "term_norm": "retin-a",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "Retin-A",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "153101",
+      "rxnorm_ingredients": [
+        "tretinoin"
+      ]
+    },
+    {
+      "term": "SAM-e",
+      "term_norm": "sam-e",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "SAM-e",
+      "status": "non_disponibile_vet_it",
+      "match_types": [],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [],
+      "rxnorm_rxcui": "9504",
+      "rxnorm_ingredients": [
+        "S-adenosylmethionine"
+      ]
+    },
+    {
+      "term": "Furosemide",
+      "term_norm": "furosemide",
+      "frequency": 19,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 13,
+      "example": "Furosemide",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "FUROSEMIDE"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DIMAZON",
+        "DIUREN",
+        "FUROSORAL 10MG",
+        "FUROSORAL 40MG",
+        "LIBEO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Clindamicina",
+      "term_norm": "clindamicina",
+      "frequency": 13,
+      "sections": [
+        "FARMACI",
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 12,
+      "example": "Clindamicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CLINDAMICINA CLORIDRATO",
+        "clindamicina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANTIROBE",
+        "CLINDABACTIN",
+        "CLINDACUTIN",
+        "CLINDASEPTIN",
+        "SOLUCLIN",
+        "ZODON COMPRESSE MASTICABILI PER CANI",
+        "ZODON SOLUZIONE ORALE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "amoxicillina",
+      "term_norm": "amoxicillina",
+      "frequency": 10,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 10,
+      "example": "amoxicillina, gentamicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "amoxicillina",
+        "amoxicillina triidrato",
+        "sodio amoxicillina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AMARCORD",
+        "AMOXI-ONE",
+        "AMOXIBACTIN",
+        "AMOXICILLINA GLOBAL VET HEALTH 500 MG/G",
+        "AMOXICILLINA TRIIDRATO 75% UCL",
+        "AMOXID",
+        "AMOXIFARMA",
+        "AMOXILIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Metronidazolo",
+      "term_norm": "metronidazolo",
+      "frequency": 10,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 10,
+      "example": "Metronidazolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "metronidazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ERADIA",
+        "METROBACTIN",
+        "METRONIDAVET",
+        "METROTAB VET FLAVOURED",
+        "METROVIS",
+        "SPIROXAN",
+        "SPIZOBACTIN",
+        "STOMORGYL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "pimobendan",
+      "term_norm": "pimobendan",
+      "frequency": 10,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 7,
+      "example": "empio, pimobendan",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "pimobendan"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CARDISAN",
+        "CARDISURE FLAVOURED",
+        "DECONGESTA",
+        "FORTEKOR PLUS",
+        "PIMOCARD",
+        "PIMOTAB",
+        "VETMEDIN",
+        "VETMEDIN 1.25 MG COMPRESSE APPETIBILI PER CANI (A.I.P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ciclosporina",
+      "term_norm": "ciclosporina",
+      "frequency": 9,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 7,
+      "example": "ciclosporina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CICLOSPORINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ATOPLUS CAPSULE MOLLI PER CANI",
+        "ATOPLUS SOLUZIONE ORALE",
+        "CYCLAVANCE",
+        "MODULIS 100 MG/ML SOLUZIONE ORALE",
+        "OPTIMMUNE",
+        "SPORIMUNE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "desametasone",
+      "term_norm": "desametasone",
+      "frequency": 9,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 6,
+      "example": "empio, desametasone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "DESAMETASONE ACETATO",
+        "desametasone",
+        "desametasone sodio fosfato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALFADEXX",
+        "AURIZON",
+        "CALIERCORTIN",
+        "CEFENIDEX CA/DEX",
+        "CORTEXONAVET",
+        "DEPOMIX, 2 MG/ ML SOLUZIONE INIETTABILE",
+        "DESACIN",
+        "DEXA-JECT"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "prednisolone",
+      "term_norm": "prednisolone",
+      "frequency": 8,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 7,
+      "example": "esempio, prednisolone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "AMINOSIDINA SOLFATO",
+        "CLOSTEBOL ACETATO",
+        "PREDNISOLONE ACETATO",
+        "PREDNISOLONE_",
+        "_Prednisolone",
+        "aminosidina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALPHADERM PLUS",
+        "AMMINOFARMA",
+        "AMMINOFARMA L 20%",
+        "AMMINOFARMA S 10%",
+        "CANAURAL",
+        "CORTICO VEYXIN",
+        "DERMIPRED",
+        "EQUIPRED"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ketoconazolo",
+      "term_norm": "ketoconazolo",
+      "frequency": 7,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 6,
+      "example": "terbinafina, ketoconazolo, fluconazolo, itraconazolo, salse",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ketoconazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALPHADERM PLUS",
+        "FUNGICONAZOL 200",
+        "FUNGICONAZOL 400",
+        "MARBOGEN COMPLEX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "omeprazolo",
+      "term_norm": "omeprazolo",
+      "frequency": 7,
+      "sections": [
+        "FARMACI",
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 6,
+      "example": "omeprazolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "omeprazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BIMEPRAZOL",
+        "EQUIZOL",
+        "GASTAZOLE",
+        "GASTER",
+        "GASTROGARD 370 MG/G PASTA ORALE",
+        "GASTROGARD SPORT",
+        "OMEPROSHIELD",
+        "PEPTIZOLE 370 MG/G PASTA ORALE PER CAVALLI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ampicillina",
+      "term_norm": "ampicillina",
+      "frequency": 6,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 5,
+      "example": "ampicillina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ampicillina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AMPIFARMA",
+        "CLOXALENE PLUS",
+        "MULTIBIO",
+        "VETAMPEN",
+        "VETAMPLIUS MUCOSOL",
+        "VETAMPLIUS SUINI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Cloramfenicolo",
+      "term_norm": "cloramfenicolo",
+      "frequency": 6,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 4,
+      "example": "Cloramfenicolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "cloramfenicolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CEFENICOL",
+        "CEFENIDEX CA/DEX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "itraconazolo",
+      "term_norm": "itraconazolo",
+      "frequency": 6,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 5,
+      "example": "terbinafina, ketoconazolo, fluconazolo, itraconazolo, salse",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "itraconazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CATZOL",
+        "FUGASOL",
+        "ITRAFUNGOL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "propofol",
+      "term_norm": "propofol",
+      "frequency": 6,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 5,
+      "example": "barbiturici, levetiracetam, propofol",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "propofol"
+      ],
+      "sostituzioni_medicinali_it": [
+        "PROPODINE",
+        "PROPOMITOR",
+        "PROPOSURE",
+        "PROPOVET MULTIDOSE",
+        "VETOFOL 10 MG/ML"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "spironolattone",
+      "term_norm": "spironolattone",
+      "frequency": 6,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 5,
+      "example": "spironolattone, amiloride",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "SPIRONOLATTONE"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CARDALIS",
+        "PRILACTONE NEXT"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "benazepril",
+      "term_norm": "benazepril",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 4,
+      "example": "benazepril, alla",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "BENAZEPRIL CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ARIXIL",
+        "BANACEP 20 MG",
+        "BANACEP VET 5 MG COMPRESSE",
+        "BENAKOR 2,5 MG COMPRESSE RIVESTITE CON FILM PER GATTI",
+        "BENAKOR 5 E 20 MG",
+        "CARDALIS",
+        "CARDINEFRIL 20 MG",
+        "CARDINEFRIL 5 MG"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "cimetidina",
+      "term_norm": "cimetidina",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 3,
+      "example": "empio, cimetidina, cloramfenicolo, chinidina, alcuni bloccanti dei canali del calcio",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CIMETIDINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ZITAC VET"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "enrofloxacina",
+      "term_norm": "enrofloxacina",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 5,
+      "example": "enrofloxacina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ENROFLOXACINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BAYTRIL",
+        "BAYTRIL 10% O.L",
+        "BAYTRIL FLAVOUR 15 MG COMPRESSE CANI E GATTI (A.I.P",
+        "BAYTRIL FLAVOUR 15 MG-A.I.P",
+        "BAYTRIL FLAVOUR 15 MG. 10 COMPRESSE CANI E GATTI-A.I.P",
+        "BAYTRIL FLAVOUR 25 MG/ML",
+        "BAYTRIL INJECT",
+        "BAYTRIL OTIC"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "fenbendazolo",
+      "term_norm": "fenbendazolo",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 4,
+      "example": "esempio, fenbendazolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "FENBENDAZOLO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CANIVERM",
+        "CUROFEN",
+        "GALLIFEN 200 MG/ ML",
+        "GALLIFEN 40 MG/G",
+        "PANACUR",
+        "PANACUR 250 MG - 10 COMPRESSE PER CANI E GATTI (A.I.P",
+        "PANACUR AQUASOL",
+        "PANACUR COMPRESSE CANI E GATTI (A.I.P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "meloxicam",
+      "term_norm": "meloxicam",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 5,
+      "example": "carprofen, meloxicam, deracoxib",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "meloxicam"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANIMELOXAN",
+        "ANIMELOXAN 1.5 MG/ML",
+        "CONTACERA",
+        "DEFLACAM 0,5 MG SOSPENSIONE ORALE PER GATTI E PORCELLINI DI INDIA",
+        "DEFLACAM 1,5 MG SOSPENSIONE ORALE PER CANI",
+        "DEFLACAM 5 MG SOLUZIONE INIETTABILE PER CANI E GATTI",
+        "EMDOCAM",
+        "INFLACAM"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "neomicina",
+      "term_norm": "neomicina",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 3,
+      "example": "istente a bacitracina, neomicina, gentamicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "neomicina",
+        "neomicina solfato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALBIOTIC",
+        "DUOMYXIN",
+        "MULTISHIELD DC",
+        "NEODIARISTIN",
+        "NEOIVEN",
+        "NEOMAY 500.000 U.I./G",
+        "NEOPEN",
+        "NEOPURDOX 1000 MG/G"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "triamcinolone",
+      "term_norm": "triamcinolone",
+      "frequency": 5,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "empio, prednisolone, desametasone, triamcinolone, metilprednisolone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese"
+      ],
+      "italy_principi": [
+        "ACIDO SALICILICO",
+        "TRIAMCINOLONE ACETONIDE"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DERMANOLON",
+        "OTOPET TERAPIA",
+        "RECICORT"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "amikacina",
+      "term_norm": "amikacina",
+      "frequency": 4,
+      "sections": [
+        "FARMACI",
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 4,
+      "example": "amikacina, rifampicina, eritromicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "amikacina",
+        "amikacina solfato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AMIKAVET"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "bacitracina",
+      "term_norm": "bacitracina",
+      "frequency": 4,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 3,
+      "example": "bacitracina, neomicina, gentamicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "BACITRACINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BACIVET S"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "diazepam",
+      "term_norm": "diazepam",
+      "frequency": 4,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 4,
+      "example": "diazepam",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "DIAZEPAM"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DIAZEDOR",
+        "SOLUPAM",
+        "ZIAPAM"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "doxiciclina",
+      "term_norm": "doxiciclina",
+      "frequency": 4,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 4,
+      "example": "doxiciclina, amoxicillina-clavulanato, fluorochinoloni",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "doxiciclina",
+        "doxiciclina cloridrato",
+        "doxiciclina monoidrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "APSASOL HIDOX",
+        "CENTIDOX 1000MG/G",
+        "DOXICICLINA CALIER - 500",
+        "DOXIPULVIS",
+        "DOXYPREX 100 MG/G",
+        "DOXYSOL",
+        "DOXYTAB VET FLAV COMPRESSE PER CANI E GATTI",
+        "HYDRODOXX (500 MG/G"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "eritromicina",
+      "term_norm": "eritromicina",
+      "frequency": 4,
+      "sections": [
+        "FARMACI",
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 4,
+      "example": "amikacina, rifampicina, eritromicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ERITROMICINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DAIMERITRO",
+        "ERITROMICINA 15% CHEMIFARMA",
+        "ERITROMICINA 20% CHEMIFARMA",
+        "ERITROMICINA 20% UNIONE COMMERCIALE LOMBARDA",
+        "ERITROMICINA DOXAL",
+        "ERYTROMYCINA 200"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "gentamicina",
+      "term_norm": "gentamicina",
+      "frequency": 4,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 3,
+      "example": "amoxicillina, gentamicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "GENTAMICINA",
+        "gentamicina solfato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AAGENT",
+        "EASOTIC",
+        "GANABEN PREMIX",
+        "GANABEN S.P",
+        "MARBOGEN COMPLEX",
+        "MOMETAMAX ULTRA",
+        "OTOGENT",
+        "OTOMAX (A.I.P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "tetraciclina",
+      "term_norm": "tetraciclina",
+      "frequency": 4,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 4,
+      "example": "tetraciclina, eritromicina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TETRACICLINA",
+        "TETRACICLINA CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CANDIO-ANTIBIOTICO",
+        "TETRACICLINA 20%-SPIRAMICINA 10% CHEMIFARMA",
+        "UTERTAB"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "acido clavulanico",
+      "term_norm": "acido clavulanico",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 3,
+      "example": "Amoxicillina/acido clavulanico",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "acido clavulanico"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BIOCLANIC",
+        "CLADAXXA",
+        "CLAVASEPTIN-COMPRESSE",
+        "CLAVOBAY",
+        "CLAVOBAY 500 MG COMPRESSE PALATABILI PER CANI",
+        "CLAVUBACTIN",
+        "CLAVUSAN",
+        "CYLANIC"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "betametasone",
+      "term_norm": "betametasone",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "betametasone, idrocortisone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "BETAMETASONE",
+        "BETAMETASONE ACETATO",
+        "BETAMETASONE SODIO FOSFATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BETABIOTIC",
+        "CORMICINA SOSPENSIONE INIETTABILE",
+        "DUOTIC",
+        "OSURNIA",
+        "OTOMAX GOCCE OTOLOGICHE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "cabergolina",
+      "term_norm": "cabergolina",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 3,
+      "example": "cabergolina, molti",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CABERGOLINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CALIERGOLIN",
+        "CRIPTOLAT",
+        "FINILAC",
+        "GALASTOP",
+        "KABERGOVET",
+        "VEYLACTIN 50 MICROGRAMMI/ML SOLUZIONE ORALE PER CANI E GATTI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "clomipramina",
+      "term_norm": "clomipramina",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "clomipramina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CLOMIPRAMINA CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CLOMICALM"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "desametasone sodio fosfato",
+      "term_norm": "desametasone sodio fosfato",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 3,
+      "example": "desametasone sodio fosfato",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "DESAMETASONE ACETATO",
+        "desametasone",
+        "desametasone sodio fosfato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALFADEXX",
+        "AURIZON",
+        "CALIERCORTIN",
+        "CEFENIDEX CA/DEX",
+        "CORTEXONAVET",
+        "DEPOMIX, 2 MG/ ML SOLUZIONE INIETTABILE",
+        "DESACIN",
+        "DEXA-JECT"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "fluoxetina",
+      "term_norm": "fluoxetina",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "fluoxetina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "FLUOXETINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "FLUOXEVET",
+        "RECONCILE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "lattulosio",
+      "term_norm": "lattulosio",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 3,
+      "example": "lattulosio",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "LATTULOSIO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "LAXATRACT 667 MG/ML SCIROPPO PER CANI E GATTI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "maropitant",
+      "term_norm": "maropitant",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "maropitant",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "maropitant citrato monoidrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CERENIA",
+        "ELMARO",
+        "EMEVET",
+        "PREVOMAX",
+        "VETEMEX 10 MG/ML SOLUZIONE INIETTABILE PER CANI E GATTI",
+        "VOMINIL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Palladia",
+      "term_norm": "palladia",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 3,
+      "example": "Palladia",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "PALLADIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Pentobarbital",
+      "term_norm": "pentobarbital",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 3,
+      "example": "Pentobarbital",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese"
+      ],
+      "italy_principi": [
+        "PENTOBARBITALE DI SODIO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "EUTAVET 400",
+        "EUTHANIMAL",
+        "EUTHASOL, 400MG/ML SOLUZIONE INIETTABILE",
+        "RELEASE",
+        "REPOSE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "pirantel",
+      "term_norm": "pirantel",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "febantel, pirantel",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "pirantel",
+        "pirantel embonato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BRAVECTO TRIUNO",
+        "CANITEL PLUS COMPRESSE",
+        "DRONTAL MULTI AROMA CARNE 150-144-50 MG (A.I.P",
+        "DRONTAL MULTI AROMA CARNE 150/144/50 MG (A.I.P",
+        "DRONTAL MULTI AROMA CARNE XL (A.I.P",
+        "DRONTAL PLUS FLAVOUR XL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "selegilina",
+      "term_norm": "selegilina",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "empio amitraz, selegilina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "IMEPITOINA",
+        "SELEGILINA CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "PEXION",
+        "SELGIAN 20 KG",
+        "SELGIAN 40 KG",
+        "SELGIAN 8 KG"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "tramadolo",
+      "term_norm": "tramadolo",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 3,
+      "example": "oppioidi, tramadolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TRAMADOLO CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALTADOL",
+        "CEPEDOL VET",
+        "TRALIEVE 50 MG/ML SOLUZIONE INIETTABILE",
+        "TRALIEVE COMPRESSE",
+        "TRAMADOG",
+        "TRAMADOG COMPRESSE",
+        "TRAMCOAT",
+        "TRAMSAN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "vitamina E",
+      "term_norm": "vitamina e",
+      "frequency": 3,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "dose_context",
+        "example_context",
+        "paren_brand"
+      ],
+      "entries_count": 3,
+      "example": "vitamina E",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "VITAMINA E ACETATO",
+        "vitamina E"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ADECON",
+        "DISTROBIAN",
+        "LABHIDRO AD3E 100N"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Acepromazina",
+      "term_norm": "acepromazina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Acepromazina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ACEPROMAZINA MALEATO",
+        "Acepromazina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "KAVMOS",
+        "KILLITAM",
+        "PREQUILLAN",
+        "SEDAN",
+        "SEDANINE",
+        "TEMPRACE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "amlodipina",
+      "term_norm": "amlodipina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "amlodipina, possono",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "amlodipina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AMODIP 1,25 MG",
+        "LODISURE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "antinfiammatorio",
+      "term_norm": "antinfiammatorio",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "antinfiammatorio, modula",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "ANTINFIAMMATORIO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Butorfanolo",
+      "term_norm": "butorfanolo",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Butorfanolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "butorfanolo tartrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALVEGESIC VET 10 MG/ML",
+        "BUTORGESIC ADOH",
+        "BUTORVET",
+        "DOLOREX",
+        "NARGESIC",
+        "TORBUGESIC VET 10 MG/ML",
+        "TORPHADINE",
+        "TORPHASOL 10 MG/ML"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "cefazolina",
+      "term_norm": "cefazolina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "cefazolina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CEFAZOLINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CEFOVET A 250 MG SOSPENSIONE INTRAMAMMARIA PER BOVINI, OVINI, CAPRINI IN ASCIUTTA",
+        "CEFOVET L"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Deslorelina acetato",
+      "term_norm": "deslorelina acetato",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Deslorelina acetato",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "DESLORELINA ACETATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "SUPRELORIN - IMPIANTI PER CANI E FURETTI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "diclofenac",
+      "term_norm": "diclofenac",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "flurbiprofene, diclofenac",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "diclofenac"
+      ],
+      "sostituzioni_medicinali_it": [
+        "REUFLOGIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ferro",
+      "term_norm": "ferro",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "ferro, dolore",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "FERRO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ENDOFER",
+        "FERADIT INIETTABILE",
+        "GLEPTOSIL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "hydrocortisone",
+      "term_norm": "hydrocortisone",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "hydrocortisone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese"
+      ],
+      "italy_principi": [
+        "IDROCORTISONE ACEPONATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CORTAVANCE",
+        "CORTOTIC",
+        "EASOTIC",
+        "IDROCORTISONE ACEPONATO ECUPHAR"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "insulina",
+      "term_norm": "insulina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "insulina, perdita",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "INSULINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CANINSULIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ivermectina",
+      "term_norm": "ivermectina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "fenbendazolo, ivermectina, praziquantel",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "IVERMECTINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AVALON",
+        "AVATAR 18,7 MG/G",
+        "CARDOTEK-30",
+        "CARDOTEK-30 PLUS",
+        "CHANECTIN POUR ON",
+        "CLOSAMECTIN POUR-ON",
+        "CLOVERTIN PLUS",
+        "ECOMECTIN 10 MG/ML"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "lidocaina",
+      "term_norm": "lidocaina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context",
+        "example_context"
+      ],
+      "entries_count": 2,
+      "example": "lidocaina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "LIDOCAINA",
+        "LIDOCAINA CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "INTUBEAZE",
+        "LIDOCAINA 2%",
+        "LIDOCAINA 2% (ATI",
+        "LIDOR",
+        "OTOPET"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "magnesio",
+      "term_norm": "magnesio",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "magnesio, citrato",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "magnesio acetato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BLAP HELP",
+        "ERGOGEN COMPLEX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "metilprednisolone",
+      "term_norm": "metilprednisolone",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "empio, prednisolone, desametasone, triamcinolone, metilprednisolone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "Metilprednisolone acetato",
+        "metilprednisolone"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DEPO-MEDROL VET",
+        "MEDROL VET",
+        "SOLU-MEDROL VET"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Naxcel",
+      "term_norm": "naxcel",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Naxcel",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "NAXCEL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "piroxicam",
+      "term_norm": "piroxicam",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "esempio, piroxicam",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "piroxicam"
+      ],
+      "sostituzioni_medicinali_it": [
+        "FLOGOSTIL 5 MG/ML COLLIRIO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "praziquantel",
+      "term_norm": "praziquantel",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "fenbendazolo, ivermectina, praziquantel",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "PIRANTELembonato",
+        "febantel",
+        "pirantelEmbonato_1",
+        "praziquantel"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALPRAMIL",
+        "AMCOFEN COMPRESSE MASTICABILI PER CANI",
+        "ANTHELMIN 230 MG/20 MG",
+        "ANTHELMIN PLUS",
+        "BROADLINE",
+        "CANITEL PLUS COMPRESSE",
+        "CANIVERM",
+        "CESTEM COMPRESSE AROMATIZZATE PER CANI DI GROSSA TAGLIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Ranitidina",
+      "term_norm": "ranitidina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA",
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "Ranitidina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ranitidina",
+        "ranitidina cloridrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ZANTADINE 30 MG/ML",
+        "ZANTADINE INIETTABILE",
+        "ZANTORAL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "terbinafina",
+      "term_norm": "terbinafina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "terbinafina, ketoconazolo, fluconazolo, itraconazolo, salse",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TERBINAFINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DUOTIC",
+        "NEPTRA",
+        "OSURNIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "tiabendazolo",
+      "term_norm": "tiabendazolo",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 2,
+      "example": "piretrine, tiabendazolo, ivermectina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TIABENDAZOLO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "TRESADERM"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "tilosina",
+      "term_norm": "tilosina",
+      "frequency": 2,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list",
+        "dose_context"
+      ],
+      "entries_count": 2,
+      "example": "tilosina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TILOSINA",
+        "TILOSINA FOSFATO",
+        "TILOSINA TARTRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AXENTYL 200 MG/ML SOLUZIONE INIETTABILE",
+        "BILOVET 200 MG/ ML",
+        "DOPHATYL-JECT",
+        "NEO TYLAN G 250 PREMIX",
+        "PHARMASIN 200 MG/ML SOLUZIONE INIETTABILE",
+        "PURTYL -1/1 G POLVERE SOLUBILE PER USO ORALE",
+        "SUPRATIL",
+        "TILJET 20"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "acido borico",
+      "term_norm": "acido borico",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "empio, acido acetico, acido borico",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "acido borico"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CALCIBEL FORTE",
+        "CALMAFUSION",
+        "SOLUZIONE DI CALCIO BOROGLUCONATO CON DESTROSIO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "adrenalina",
+      "term_norm": "adrenalina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "adrenalina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ADRENALINA TARTRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ATICAIN",
+        "PROCAMIDOR DUO SOLUZIONE INIETTABILE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Advantage Multi/Advocate",
+      "term_norm": "advantage multi/advocate",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Advantage Multi/Advocate",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "ADVOCATE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "albendazolo",
+      "term_norm": "albendazolo",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "albendazolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ALBENDAZOLO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALBENDIS",
+        "ALPHALBEN",
+        "CONTRUERME 100 MG/ML",
+        "SVERMINATOR 19 MG/ML",
+        "ZODALBEN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "amitraz",
+      "term_norm": "amitraz",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "amitraz, selegilina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "AMITRAZ"
+      ],
+      "sostituzioni_medicinali_it": [
+        "APITRAZ",
+        "APIVAR"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "amoxicillina e ampicillina",
+      "term_norm": "amoxicillina e ampicillina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "istenti a penicillina, etacillina, amoxicillina e ampicillina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "amoxicillina",
+        "amoxicillina triidrato",
+        "ampicillina",
+        "sodio amoxicillina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AMARCORD",
+        "AMOXI-ONE",
+        "AMOXIBACTIN",
+        "AMOXICILLINA GLOBAL VET HEALTH 500 MG/G",
+        "AMOXICILLINA TRIIDRATO 75% UCL",
+        "AMOXID",
+        "AMOXIFARMA",
+        "AMOXILIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "amoxicillina triidrato",
+      "term_norm": "amoxicillina triidrato",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "amoxicillina triidrato/clavulanato di potassio",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "amoxicillina",
+        "amoxicillina triidrato",
+        "sodio amoxicillina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AMARCORD",
+        "AMOXI-ONE",
+        "AMOXIBACTIN",
+        "AMOXICILLINA GLOBAL VET HEALTH 500 MG/G",
+        "AMOXICILLINA TRIIDRATO 75% UCL",
+        "AMOXID",
+        "AMOXIFARMA",
+        "AMOXILIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ampicillin",
+      "term_norm": "ampicillin",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "ampicillin",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese"
+      ],
+      "italy_principi": [
+        "AMPICILLINA ANIDRA",
+        "AMPICILLINA SODICA",
+        "ampicillina",
+        "ampicillina triidrata"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALBIPEN L.A",
+        "AMPIDOX",
+        "AMPIFARMA",
+        "AMPLISOL",
+        "CLOXADRY",
+        "CLOXALENE MAX 600 MG + 300 MG POMATA INTRAMAMMARIA PER BOVINE IN ASCIUTTA",
+        "CLOXALENE PLUS",
+        "MULTIBIO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "antimoniato di meglumina",
+      "term_norm": "antimoniato di meglumina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "antimoniato di meglumina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "antimoniato di meglumina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANTIMANIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "atropina",
+      "term_norm": "atropina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "atropina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ATROPINA SOLFATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ATROPINA SOLFATO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Baytril",
+      "term_norm": "baytril",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Baytril",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "BAYTRIL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "buprenorphine",
+      "term_norm": "buprenorphine",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "fentanyl, buprenorphine",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "BUPRENORPHINE"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BUPAQ MULTIDOSE 0,3 MG/MLSOLUZIONE INIETTABILE PER CANI E GATTI",
+        "BUPREFELICAN MULTIDOSE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "carprofen",
+      "term_norm": "carprofen",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "carprofen, meloxicam, deracoxib",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CARPROFEN"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CANIDRYL",
+        "CARPORAL",
+        "CARPRIEVE - 50 MG/ML SOLUZIONE INIETTABILE PER BOVINI",
+        "CARPRODOLOR",
+        "CARPRODYL QUADRI",
+        "CARPROFELICAN",
+        "CARPROLIVE 50 MG/ML SOLUZIONE INIETTABILE",
+        "CARPROX VET"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Cefovecina",
+      "term_norm": "cefovecina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "Cefovecina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "cefovecina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CONVENIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Cerenia",
+      "term_norm": "cerenia",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Cerenia",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "CERENIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "chlorhexidine",
+      "term_norm": "chlorhexidine",
+      "frequency": 1,
+      "sections": [
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "chlorhexidine, povidone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese"
+      ],
+      "italy_principi": [
+        "CLOREXIDINA",
+        "clorexidina digluconato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ADAXIO SHAMPOO",
+        "CLEARIUM",
+        "DEROXEN",
+        "KENOCIDIN",
+        "MALASEB SHAMPOO"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "claritromicina e doxiciclina",
+      "term_norm": "claritromicina e doxiciclina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "so del trattamento con antibiotici alternativi, tra cui amikacina, cefalosporine, claritromicina e doxiciclina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "doxiciclina",
+        "doxiciclina cloridrato",
+        "doxiciclina monoidrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "APSASOL HIDOX",
+        "CENTIDOX 1000MG/G",
+        "DOXICICLINA CALIER - 500",
+        "DOXIPULVIS",
+        "DOXYPREX 100 MG/G",
+        "DOXYSOL",
+        "DOXYTAB VET FLAV COMPRESSE PER CANI E GATTI",
+        "HYDRODOXX (500 MG/G"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "clavulanato",
+      "term_norm": "clavulanato",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "clavulanato, cefalosporina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "potassio clavulanato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "INTRAMAR LACTO",
+        "STRENZEN",
+        "SYNULOX -SOSPENSIONE INIETTABILE",
+        "SYNULOX- 250 MG (A.I.P",
+        "SYNULOX- 50 MG (A.I.P",
+        "SYNULOX-500 MG (A.I.P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "clavulanato e piperacillina",
+      "term_norm": "clavulanato e piperacillina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "I beta-lattamici potenziati iniettabili includono ampicillina/sulbactam, ticarcillina/clavulanato e piperacillina/tazoba",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "potassio clavulanato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "INTRAMAR LACTO",
+        "STRENZEN",
+        "SYNULOX -SOSPENSIONE INIETTABILE",
+        "SYNULOX- 250 MG (A.I.P",
+        "SYNULOX- 50 MG (A.I.P",
+        "SYNULOX-500 MG (A.I.P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "clorexidina",
+      "term_norm": "clorexidina",
+      "frequency": 1,
+      "sections": [
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "clorexidina, bagno",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CLOREXIDINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "KENOCIDIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "clorfenamina",
+      "term_norm": "clorfenamina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "clorfenamina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "CLORFENAMINA MALEATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANCESOL",
+        "HISTODINE",
+        "NEO-ANTERGAN C.M., 10 MG/ML SOLUZIONE INIETTABILE PER BOVINI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "clotrimazolo",
+      "term_norm": "clotrimazolo",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "clotrimazolo, ketoconazolo, miconazolo, tiabendazolo, nistatina, terbinafina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "clotrimazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "AURIZON",
+        "MARBOTIS",
+        "OTOMAX (A.I.P",
+        "OTOMAX GOCCE OTOLOGICHE",
+        "OTOXOLAN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Convenia",
+      "term_norm": "convenia",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Convenia",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "CONVENIA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "deslorelina",
+      "term_norm": "deslorelina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "deslorelina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "DESLORELINA ACETATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "SUPRELORIN - IMPIANTI PER CANI E FURETTI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "domperidone",
+      "term_norm": "domperidone",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "domperidone, nucleotidi",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "domperidone"
+      ],
+      "sostituzioni_medicinali_it": [
+        "LEISGUARD 5 MG/ML SOSPENSIONE ORALE PER CANI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "febantel",
+      "term_norm": "febantel",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "febantel, pirantel",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "febantel"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANTHELMIN PLUS",
+        "CANITEL PLUS COMPRESSE",
+        "CESTEM COMPRESSE AROMATIZZATE PER CANI DI GROSSA TAGLIA",
+        "CESTEM COMPRESSE AROMATIZZATE PER CANI DI PICCOLA E MEDIA TAGLIA",
+        "DRONTAL CUCCIOLO",
+        "DRONTAL MULTI AROMA CARNE",
+        "DRONTAL MULTI AROMA CARNE - 2 COMPRESSE PER CANI FINO A 10 KG (A.I.P",
+        "DRONTAL MULTI AROMA CARNE 150-144-50 MG (A.I.P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "fentanyl",
+      "term_norm": "fentanyl",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "fentanyl, buprenorphine",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "fentanyl"
+      ],
+      "sostituzioni_medicinali_it": [
+        "FENTADON"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "firocoxib",
+      "term_norm": "firocoxib",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "firocoxib",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "FIROCOXIB"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ARTHRICOX",
+        "COXATAB",
+        "EQUIOXX",
+        "FICOXIL",
+        "FIRODYL",
+        "PREVICOX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "idrocortisone aceponato e mometasone",
+      "term_norm": "idrocortisone aceponato e mometasone",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "ametasone, fluocinolone, betametasone, triamcinolone, idrocortisone aceponato e mometasone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "IDROCORTISONE ACEPONATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CORTAVANCE",
+        "CORTOTIC",
+        "EASOTIC",
+        "IDROCORTISONE ACEPONATO ECUPHAR"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Imidacloprid",
+      "term_norm": "imidacloprid",
+      "frequency": 1,
+      "sections": [
+        "FARMACI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "Network, Imidacloprid, Cornell",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "imidacloprid"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ADVANTAGE",
+        "ADVANTAGE- SOLUZIONE SPOT ON PER GATTI E CANI",
+        "ADVANTIX",
+        "ADVOCATE",
+        "ATAXXA SOLUZIONE SPOT ON PER CANI",
+        "DAMTIX SPOT ON",
+        "IMOXAT",
+        "OCTOFEND"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Immiticide",
+      "term_norm": "immiticide",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Immiticide",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "IMMITICIDE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "iodine",
+      "term_norm": "iodine",
+      "frequency": 1,
+      "sections": [
+        "TRATTAMENTO"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "iodine, lime",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese"
+      ],
+      "italy_principi": [
+        "IODIO",
+        "POTASSIO IODURO",
+        "sodio ioduro"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BLOCKADE",
+        "IODIOJET",
+        "KENOSTART",
+        "KENOSTART SPRAY E IMMERSIONE",
+        "MAMMIT-IO",
+        "PROACTIVE",
+        "TINTURA DI IODIO CANDIOLI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ketamina",
+      "term_norm": "ketamina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "ketamina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "KETAMINA",
+        "KETAMINA CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANAESTEMINE 100 MG/ML SOLUZIONE INIETTABILE",
+        "KETABEL",
+        "KETASTESIC VET 100 MG/ML",
+        "KETAVET",
+        "KETEXX",
+        "LOBOTOR",
+        "NIMATEK"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "lattico",
+      "term_norm": "lattico",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "acetico, lattico",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "acido lattico"
+      ],
+      "sostituzioni_medicinali_it": [
+        "RINGER LATTATO ACME",
+        "RINGER LATTATO CON GLUCOSIO ACME"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "levamisolo",
+      "term_norm": "levamisolo",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "clorambucile, ciclofosfamide, levamisolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "LEVAMISOLO",
+        "levamisolo cloridrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ASCARILEN",
+        "ATENAS",
+        "CHEMISOLE",
+        "CHEMISOLE 20%SOLUZIONE AD USO ORALE PER POLLI DA CARNE E TACCHINI",
+        "CHEMISOLE 30% PX, PREMISCELA PER MANGIMI MEDICATI PER SUINI",
+        "LEVAMISOLE 30% CHEMIFARMA",
+        "PAMIZOLE L",
+        "TOLOXAN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "lotilaner",
+      "term_norm": "lotilaner",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "drugs, lotilaner",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "60",
+        "Permetrina Cis",
+        "Trans 40",
+        "lotilaner",
+        "permetrina cis"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ADTAB",
+        "BOB MARTIN PERMETHRIN DOG SPOT ON",
+        "CREDELIO",
+        "CREDELIO PLUS",
+        "DEFENDOG",
+        "DUOWIN",
+        "EVERY SPRAY",
+        "FLIPPER COLLARE ANTIPARASSITARIO PER CANI E GATTI"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "megestrolo",
+      "term_norm": "megestrolo",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "glucocorticoidi, megestrolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "MEGESTROLO ACETATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ESTROPILL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "megestrolo acetato",
+      "term_norm": "megestrolo acetato",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "glucocorticoidi, megestrolo acetato",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "MEGESTROLO ACETATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ESTROPILL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "melatonina",
+      "term_norm": "melatonina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "feromoni, melatonina, valeriana, l-teanina, alfa-casozepina, acido",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "MELATONINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "MELOVINE",
+        "OVIMEL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Metacam",
+      "term_norm": "metacam",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Metacam",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "METACAM"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "metadone",
+      "term_norm": "metadone",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "buprenorfina, metadone",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "METADONE CLORIDRATO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "INSISTOR",
+        "METHADYNE",
+        "SEMFORTAN 10 MG/ML SOLUZIONE INIETTABILE",
+        "SYNTHADON 10 MG/ML",
+        "SYNTHADON 5 MG/ML"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "miconazolo",
+      "term_norm": "miconazolo",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "clotrimazolo, ketoconazolo, miconazolo, tiabendazolo, nistatina, terbinafina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "miconazolo",
+        "miconazolo nitrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ADAXIO SHAMPOO",
+        "EASOTIC",
+        "MALASEB SHAMPOO",
+        "MIPREPOL",
+        "MITEX",
+        "ORELIN",
+        "OTISUR",
+        "OTOMICOL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "nistatina",
+      "term_norm": "nistatina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "clotrimazolo, ketoconazolo, miconazolo, tiabendazolo, nistatina, terbinafina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "nistatina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CANAURAL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "orbifloxacina",
+      "term_norm": "orbifloxacina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "orbifloxacina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "orbifloxacina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "POSATEX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ossitetraciclina",
+      "term_norm": "ossitetraciclina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "ossitetraciclina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ossitetraciclina",
+        "ossitetraciclina cloridrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ALAMYCIN LA 300",
+        "ANPROCICLINA 200",
+        "BIMODULA 100 MG/ML",
+        "DUPHACICLINA 300 LA",
+        "ENDOSPRAY",
+        "ENGEMICINA D.D",
+        "ENGEMICINA SPRAY",
+        "FURAZOLIDONE 2% + OSSITETRACICLINA 2% FORMEVET"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "pirantel pamoato",
+      "term_norm": "pirantel pamoato",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "pirantel pamoato",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "pirantel pamoato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ANTIELMINTICO CANDIOLI",
+        "CARDOTEK-30 PLUS",
+        "NEMEX",
+        "STRIKE GRANULATO",
+        "STRIKE PASTA ORALE",
+        "STRONGID"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "polimixina B",
+      "term_norm": "polimixina b",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "empio neomicina/bacitracina/polimixina B",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "polimixina B solfato",
+        "polimixina b solfato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DUOMYXIN",
+        "MIPREPOL",
+        "MITEX",
+        "ORELIN",
+        "OTISUR",
+        "OTOMICOL",
+        "OTOTOP",
+        "SUROLAN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "posaconazolo",
+      "term_norm": "posaconazolo",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "itraconazolo, ketoconazolo, posaconazolo",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "Posaconazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "MOMETAMAX ULTRA",
+        "POSATEX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "posaconazolo e voriconazolo",
+      "term_norm": "posaconazolo e voriconazolo",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "example_context"
+      ],
+      "entries_count": 1,
+      "example": "crezione urinaria del farmaco attivo, come itraconazolo, ketoconazolo, posaconazolo e voriconazolo, non sono raccomandat",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "Posaconazolo"
+      ],
+      "sostituzioni_medicinali_it": [
+        "MOMETAMAX ULTRA",
+        "POSATEX"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "procaina",
+      "term_norm": "procaina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "procaina, tetracicline, fenotiazine, agenti",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "procaina cloridrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ATICAIN",
+        "PROCAMIDOR 20",
+        "PROCAMIDOR DUO SOLUZIONE INIETTABILE",
+        "PRONESTESIC"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "progesterone",
+      "term_norm": "progesterone",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "progesterone, preventing",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "PROGESTERONE"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CIDR 1,38 G DISPOSITIVO INTRAVAGINALE A RILASCIO CONTROLLATO PER BOVINI",
+        "CIDR OVIS 0.35G",
+        "DIB",
+        "PRID DELTA 1,55 G"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "propentofillina",
+      "term_norm": "propentofillina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "propentofillina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "PROPENTOFILLINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CANERGY 100 MG",
+        "KARSIVAN",
+        "VITOFYLLIN"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "ramipril",
+      "term_norm": "ramipril",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "enalapril, benazepril, ramipril",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "RAMIPRIL"
+      ],
+      "sostituzioni_medicinali_it": [
+        "PRILOCARD",
+        "VASOTOP P"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "Rimadyl",
+      "term_norm": "rimadyl",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "paren_brand"
+      ],
+      "entries_count": 1,
+      "example": "Rimadyl",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "medicinale_veterinario"
+      ],
+      "italy_principi": [],
+      "sostituzioni_medicinali_it": [
+        "RIMADYL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "robenacoxib",
+      "term_norm": "robenacoxib",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "robenacoxib",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "atc_inglese",
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "Robenacoxib"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DUECOXIN",
+        "ONSIOR",
+        "ONSIOR 10 MG (A.I.P",
+        "ONSIOR 20 MG (A.I.P",
+        "ONSIOR 6 MG - 6 COMPRESSE PER GATTI (A.I.P",
+        "ONSIOR 6-MG (A.I.P",
+        "ROBEXERA",
+        "ROGIOLA"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "salicilico",
+      "term_norm": "salicilico",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "salicilico, clorexidinafitosfingosina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "ACIDO SALICILICO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DERMANOLON",
+        "RECICORT"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "sulfadimetossina",
+      "term_norm": "sulfadimetossina",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "sulfadimetossina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "sulfadimetossina"
+      ],
+      "sostituzioni_medicinali_it": [
+        "CHEMITRIM Â SOLUZIONE PER USO ORALE PER SUINI",
+        "COCCIDIOL L",
+        "DIAVERIDINA 0,5% - SULFADIMETOSSINA 0,5% LIQUIDO FORMEVET",
+        "DIMETOSSIN 200",
+        "DOXATRIM",
+        "FILOSULFA SOL",
+        "POLISULFAN 100",
+        "PRAZIL N ORALE"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "teofillina",
+      "term_norm": "teofillina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "teofillina, fenitoina",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TEOFILLINA"
+      ],
+      "sostituzioni_medicinali_it": [
+        "MEGABRON"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "tiamina",
+      "term_norm": "tiamina",
+      "frequency": 1,
+      "sections": [
+        "POSSIBILI_INTERAZIONI"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "tiamina, proteine",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "tiamina",
+        "tiamina cloridrato"
+      ],
+      "sostituzioni_medicinali_it": [
+        "BICOMPLEX",
+        "BIURTO FORTE",
+        "BLAP HELP",
+        "DOBETIN B1",
+        "DODICILE",
+        "ERGOGEN COMPLEX",
+        "STIMOVIT",
+        "SUPERTON"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "triamcinolone acetonide",
+      "term_norm": "triamcinolone acetonide",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "dose_context"
+      ],
+      "entries_count": 1,
+      "example": "triamcinolone acetonide",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TRIAMCINOLONE ACETONIDE"
+      ],
+      "sostituzioni_medicinali_it": [
+        "DERMANOLON",
+        "OTOPET TERAPIA",
+        "RECICORT"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    },
+    {
+      "term": "trilostano",
+      "term_norm": "trilostano",
+      "frequency": 1,
+      "sections": [
+        "FARMACI_SCELTA"
+      ],
+      "sources": [
+        "comma_list"
+      ],
+      "entries_count": 1,
+      "example": "trilostano, mitotano, rimozione",
+      "status": "disponibile_vet_it",
+      "match_types": [
+        "principio_attivo"
+      ],
+      "italy_principi": [
+        "TRILOSTANO"
+      ],
+      "sostituzioni_medicinali_it": [
+        "ADRESTAN 10 MG",
+        "ADRESTAN 30 MG",
+        "ADRESTAN 60 MG",
+        "TRILOCUR",
+        "TRILORALE",
+        "TRILOTAB",
+        "VETORYL"
+      ],
+      "rxnorm_rxcui": null,
+      "rxnorm_ingredients": []
+    }
+  ]
+}
