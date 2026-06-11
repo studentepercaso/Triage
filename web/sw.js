@@ -1,5 +1,5 @@
 // Bump CACHE_NAME ad ogni rilascio per invalidare la cache della app shell.
-const CACHE_VERSION = "v2-20260601";
+const CACHE_VERSION = "v3-20260611";
 const CACHE_NAME = `consulto-vet-shell-${CACHE_VERSION}`;
 const APP_SHELL = ["./", "./index.html", "./styles.css", "./app.js", "./app-config.js", "./manifest.webmanifest", "./icons/app-icon.svg"];
 // asset critici della shell: servono SEMPRE l'ultima versione quando online (network-first)
@@ -57,6 +57,13 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(req.url);
   if (url.origin !== self.location.origin) return;
   if (url.pathname.startsWith("/api/")) return;
+
+  // richieste con cache "no-store" (es. dataset fetchato da app.js): rispetta l'intento
+  // di freschezza -> network-first, con fallback cache solo se offline
+  if (req.cache === "no-store") {
+    event.respondWith(networkFirst(req));
+    return;
+  }
 
   // app shell -> network-first (evita di servire app.js/css obsoleti); resto -> cache-first
   if (req.mode === "navigate" || SHELL_RE.test(url.pathname)) {

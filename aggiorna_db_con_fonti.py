@@ -826,7 +826,11 @@ def main():
     parser = argparse.ArgumentParser(
         description="Aggiorna il database aggiungendo riferimenti/citazioni a nuove fonti (senza sovrascrivere i testi)."
     )
-    parser.add_argument("--baseline", default="veterinary_database_tradotto.json")
+    parser.add_argument(
+        "--baseline",
+        default="veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_farmaci_it_repair_full.json",
+        help="File DB di partenza (default: %(default)s).",
+    )
     parser.add_argument("--output", default="veterinary_database_tradotto_con_fonti.json")
     parser.add_argument("--sources", nargs="*", default=None, help="File *_tradotto_it.json (default: tutti).")
     parser.add_argument(
@@ -873,11 +877,27 @@ def main():
     output_path = Path(args.output)
     report_path = Path(args.report)
 
+    if not baseline_path.is_file():
+        print(f"[FAIL] baseline non trovata: {baseline_path} (specifica il file con --baseline)", file=sys.stderr)
+        sys.exit(2)
+
     db = safe_load_json(baseline_path)
     if not isinstance(db, dict) or not isinstance(db.get("voci"), list):
         raise SystemExit("Baseline non supportato: atteso dict con campo 'voci'.")
 
     voci: List[Dict[str, Any]] = db.get("voci", [])
+
+    # Snapshot degli orfani PRE-ESISTENTI nella baseline (fonte_id usati ma non a catalogo):
+    # in modalita merge i ref della baseline vengono conservati, quindi questi orfani non
+    # sono colpa di questa run e non devono bloccarla (l'invariante bloccante vale solo
+    # per gli orfani INTRODOTTI qui; il gate finale resta validate.py).
+    _baseline_catalog_ids = {str(it.get("id") or "").strip() for it in (db.get("fonti_catalogo") or []) if isinstance(it, dict)}
+    _baseline_used_ids = set()
+    for _v in voci:
+        for _ref in (_v.get("fonti_esterne") or []):
+            if isinstance(_ref, dict) and _ref.get("fonte_id"):
+                _baseline_used_ids.add(str(_ref["fonte_id"]))
+    baseline_orphan_ids = _baseline_used_ids - _baseline_catalog_ids
 
     # prepara token set per voce.
     # NB: chiave = id voce (univoco) o, in mancanza, l'indice; NON numero_pagina
@@ -1013,11 +1033,6 @@ def main():
 
         # stringa compatta per UI
         lines = [build_ref_line(r, catalog_by_id) for r in sorted(refs, key=lambda x: x.get("score", 0), reverse=True)]
-        for r in []:
-            pag = r.get("pagine") or []
-            pag_str = ", ".join(str(p) for p in pag[:6]) if pag else "—"
-            term_str = ", ".join(r.get("termini") or [])
-            lines.append(f"- {r.get('titolo')} — pag. {pag_str} — termini: {term_str}")
         sez[section_name] = "\n".join(lines).strip()
         v["sezioni"] = sez
 
@@ -1031,9 +1046,16 @@ def main():
         for ref in (v.get("fonti_esterne") or []):
             if isinstance(ref, dict) and ref.get("fonte_id"):
                 used_ids.add(str(ref["fonte_id"]))
-    orphan_ids = sorted(used_ids - catalog_ids)
+    orphan_ids = set(used_ids - catalog_ids)
+    new_orphan_ids = sorted(orphan_ids - baseline_orphan_ids)
+    if new_orphan_ids:
+        # invariante bloccante (come validate.py): non scrivere un dataset con riferimenti
+        # rotti INTRODOTTI da questa run
+        print(f"[FAIL] fonte_id orfani introdotti da questa run: {new_orphan_ids}", file=sys.stderr)
+        sys.exit(1)
     if orphan_ids:
-        print(f"[WARN] fonte_id orfani (non a catalogo): {orphan_ids}", file=sys.stderr)
+        # orfani gia presenti nella baseline: non bloccano la run (validate.py resta il gate finale)
+        print(f"[WARN] fonte_id orfani pre-esistenti nella baseline: {sorted(orphan_ids)}", file=sys.stderr)
 
     # aggiorna lista sezioni disponibili per UI (se esiste)
     sez_disp = db.get("sezioni_disponibili")

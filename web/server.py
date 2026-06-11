@@ -2,6 +2,7 @@
 import argparse
 import json
 import os
+import re
 import threading
 import uuid
 from datetime import datetime, timedelta, timezone
@@ -22,6 +23,21 @@ def clean_text(value, max_len=4000) -> str:
     text = (value or "").__str__().strip()
     if len(text) > max_len:
         text = text[:max_len]
+    return text
+
+
+# Pattern PII rimossi dai campi a testo libero (sostituiti con "[omesso]").
+PII_EMAIL_RE = re.compile(r"\S+@\S+\.\S+")
+# 9+ cifre anche separate da spazio/trattino/punto: telefoni (9-10 cifre) e codici
+# numerici lunghi (microchip a 15 cifre). La soglia 9 lascia intatte le date
+# (max 8 cifre: 01.02.2026) e le sequenze cliniche brevi (es. "PA 120 80 60").
+PII_DIGITS_RE = re.compile(r"(?:\d[\s\-.]?){9,}")
+
+
+def scrub_free_text(value, max_len=4000) -> str:
+    text = clean_text(value, max_len)
+    text = PII_EMAIL_RE.sub("[omesso]", text)
+    text = PII_DIGITS_RE.sub("[omesso]", text)
     return text
 
 
@@ -366,8 +382,16 @@ def sanitize_case(payload):
 
 
 def sanitize_closure(payload):
-    """Record di chiusura caso DE-IDENTIFICATO (privacy by design, allowlist lato server).
-    Scarta sempre PII: nome proprietario/paziente, contatti, microchip, indirizzi, note libere lunghe.
+    """Record di chiusura caso de-identificato (allowlist lato server).
+
+    Garanzie reali:
+    - allowlist per nome-campo: i campi non elencati qui vengono scartati
+      (es. nome proprietario/paziente, contatti, indirizzi);
+    - scrub via pattern dei campi a testo libero (note, diagnosi, razza,
+      sintomi): email, sequenze telefoniche e codici numerici lunghi
+      (es. microchip) sostituiti con "[omesso]".
+    NON rileva nomi propri o altre PII puramente testuali: non inserirle
+    nei campi liberi.
     """
     if not isinstance(payload, dict):
         raise ValueError("Payload chiusura non valido: atteso oggetto JSON.")
@@ -376,15 +400,14 @@ def sanitize_closure(payload):
     if not case_id:
         raise ValueError("Campo 'case_id' obbligatorio.")
 
-    final_dx = clean_text(payload.get("final_diagnosis"), 260)
+    final_dx = scrub_free_text(payload.get("final_diagnosis"), 260)
     final_db_id = clean_text(payload.get("final_diagnosis_db_id"), 80)
     if not final_db_id and not final_dx:
         raise ValueError("Serve la diagnosi finale (preferibilmente collegata a una voce del DB).")
 
     method = clean_text(payload.get("confirmation_method"), 160)
-    quality = clean_text(payload.get("confirmation_quality"), 16).lower()
-    if quality not in {"gold", "silver", "bronze"}:
-        quality = derive_quality(method)
+    # autoritativo lato server: l'eventuale confirmation_quality del client viene ignorata
+    quality = derive_quality(method)
 
     def _strlist(key, maxn=40, maxlen=80):
         raw = payload.get(key)
@@ -392,7 +415,7 @@ def sanitize_closure(payload):
             return []
         out = []
         for x in raw:
-            t = clean_text(x, maxlen)
+            t = scrub_free_text(x, maxlen)
             if t:
                 out.append(t)
         return out[:maxn]
@@ -441,10 +464,10 @@ def sanitize_closure(payload):
         "age_bucket": clean_text(payload.get("age_bucket"), 16),
         "age_months": clamp_int(payload.get("age_months"), 0, 600, 0) or None,
         "sex": clean_text(payload.get("sex"), 24),
-        "breed": clean_text(payload.get("breed"), 80),
+        "breed": scrub_free_text(payload.get("breed"), 80),
         "weight_bucket": clean_text(payload.get("weight_bucket"), 24),
         # quadro clinico normalizzato
-        "first_symptom": clean_text(payload.get("first_symptom"), 120),
+        "first_symptom": scrub_free_text(payload.get("first_symptom"), 120),
         "present_symptoms": _strlist("present_symptoms"),
         "absent_symptoms": _strlist("absent_symptoms"),
         "tests": _strlist("tests", maxn=20),
@@ -462,7 +485,7 @@ def sanitize_closure(payload):
         "triage_hit_top10": _hit(10),
         "outcome": clean_text(payload.get("outcome"), 60),
         # nota breve sanificata (no testo libero lungo)
-        "note": clean_text(payload.get("note"), 280),
+        "note": scrub_free_text(payload.get("note"), 280),
     }
 
 
@@ -733,6 +756,33 @@ class VetWebHandler(SimpleHTTPRequestHandler):
             return self._send_json(500, {"error": f"Errore server: {exc}"})
 
 
+class BoundedThreadingHTTPServer(ThreadingHTTPServer):
+    """ThreadingHTTPServer con tetto ai thread concorrenti: oltre il limite
+    le nuove connessioni restano in coda nel backlog del socket."""
+
+    daemon_threads = True
+    max_concurrent_requests = 64
+
+    def __init__(self, *args, **kwargs):
+        super().__init__(*args, **kwargs)
+        self._request_slots = threading.BoundedSemaphore(self.max_concurrent_requests)
+
+    def process_request(self, request, client_address):
+        self._request_slots.acquire()
+        try:
+            super().process_request(request, client_address)
+        except Exception:
+            self._request_slots.release()
+            raise
+
+    def process_request_thread(self, request, client_address):
+        # eseguito nel thread worker: rilascia lo slot a richiesta conclusa
+        try:
+            super().process_request_thread(request, client_address)
+        finally:
+            self._request_slots.release()
+
+
 def run_server(
     root: Path,
     host: str,
@@ -752,7 +802,7 @@ def run_server(
     VetWebHandler.closure_store = ClosureStore(closures_file, max_records=max_closures)
 
     handler_factory = partial(VetWebHandler, directory=str(root))
-    httpd = ThreadingHTTPServer((host, port), handler_factory)
+    httpd = BoundedThreadingHTTPServer((host, port), handler_factory)
 
     print(f"[OK] Server web attivo su http://{host}:{port}/web/")
     print(f"[OK] API feedback: http://{host}:{port}/api/triage-feedback")

@@ -44,7 +44,7 @@ def main():
     if not args.skip_mobile:
         npm = shutil.which("npm") or shutil.which("npm.cmd")
         if npm:
-            run("Rigenera bundle mobile", [npm, "run", "mobile:sync"], shell=True)
+            run("Rigenera bundle mobile", f'"{npm}" run mobile:sync', shell=True)
         else:
             print("[skip] npm non trovato: bundle mobile non rigenerato")
 

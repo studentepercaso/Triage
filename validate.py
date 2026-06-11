@@ -85,7 +85,7 @@ def main():
     chk("0 gruppi nome duplicati", not dups, str(dups[:3]))
 
     # farmaci puliti
-    nd = [v.get("nome") for v in voci if re.search(r"-\s*Nd\s*$", v.get("nome", ""))]
+    nd = [v.get("nome") for v in voci if re.search(r"-\s*Nd\s*$", v.get("nome") or "")]
     chk("0 nomi 'Farmaco - Nd'", not nd, str(nd[:3]))
 
     # encoding
