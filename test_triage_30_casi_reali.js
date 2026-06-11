@@ -90,6 +90,7 @@ globalThis.__triageHarness = {
   speciesMatch,
   ageMatch,
   sexMatch,
+  isTriageExcludedEntry,
   pickNextQuestion,
   hasSymptom,
   computeInteractiveWeightedScore,
@@ -265,6 +266,7 @@ function runCase(h, normalized, oneCase, matchMode = DEFAULT_MATCH_MODE) {
 
   let candidates = normalized.filter(
     (entry) =>
+      !h.isTriageExcludedEntry(entry) &&
       h.speciesMatch(entry, species) &&
       h.ageMatch(entry, age) &&
       h.sexMatch(entry, sex) &&

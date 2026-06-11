@@ -53,6 +53,7 @@ function loadHarness(appPath) {
 globalThis.__triageBenchHarness = {
   state,
   normalizeEntries,
+  ensurePathologyProfiles: typeof ensurePathologyProfiles === "function" ? ensurePathologyProfiles : undefined,
   normalizeForSearch,
   normalizeSymptomText,
   parseClinicalSymptomInput,
@@ -63,6 +64,7 @@ globalThis.__triageBenchHarness = {
   speciesMatch,
   ageMatch,
   sexMatch,
+  isTriageExcludedEntry,
   pickNextQuestion,
   scoreInteractiveEntries,
   isActionableQuestionToken,
@@ -223,7 +225,11 @@ function simulateCase(h, normalized, oneCase) {
   if (!firstTokens.length && !firstNegTokens.length) return null;
 
   let candidates = normalized.filter(
-    (entry) => h.speciesMatch(entry, oneCase.species) && h.ageMatch(entry, oneCase.age) && h.sexMatch(entry, oneCase.sex)
+    (entry) =>
+      !h.isTriageExcludedEntry(entry) &&
+      h.speciesMatch(entry, oneCase.species) &&
+      h.ageMatch(entry, oneCase.age) &&
+      h.sexMatch(entry, oneCase.sex)
   );
   if (firstTokens.length) {
     candidates = candidates.filter((entry) => h.matchesInitialSymptom(entry, firstTokens.join(" "), firstTokens));
@@ -405,6 +411,12 @@ function main() {
   const db = JSON.parse(fs.readFileSync(args.db, "utf8"));
   const { normalized } = harness.normalizeEntries(db);
   harness.state.normalized = normalized;
+  // dal commit 404288e i pathologyProfile sono LAZY: vanno costruiti esplicitamente
+  if (typeof harness.ensurePathologyProfiles === "function") {
+    harness.ensurePathologyProfiles();
+  } else {
+    throw new Error("ensurePathologyProfiles non trovata in web/app.js: API cambiata, aggiornare il benchmark");
+  }
   harness.state.entryByIdx = new Map(normalized.map((entry) => [entry.idx, entry]));
   harness.state.symptomN = normalized.length;
   harness.state.symptomDf = computeSymptomDf(normalized);

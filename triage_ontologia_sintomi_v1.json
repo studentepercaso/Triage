@@ -1,6 +1,6 @@
 {
   "version": "1.0.0",
-  "generated_at": "2026-06-01T21:35:07.512Z",
+  "generated_at": "2026-06-11T14:48:15.001Z",
   "source_db": "veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_farmaci_it_repair_full_linee_guida_web.json",
   "phrase_aliases": [
     {
@@ -452,10 +452,6 @@
       "to": "anoressia"
     },
     {
-      "from": "anoressia",
-      "to": "inappetenza"
-    },
-    {
       "from": "atassiche",
       "to": "atassia"
     },
@@ -486,10 +482,6 @@
     {
       "from": "congiuntivite",
       "to": "congiuntiva"
-    },
-    {
-      "from": "stomatite",
-      "to": "stomatiti"
     },
     {
       "from": "stomatiti",
@@ -717,8 +709,8 @@
       "df": 172
     },
     {
-      "symptom": "inappetenza",
-      "df": 148
+      "symptom": "anoressia",
+      "df": 170
     },
     {
       "symptom": "inoltre",
@@ -929,6 +921,10 @@
       "df": 49
     },
     {
+      "symptom": "stomatite",
+      "df": 48
+    },
+    {
       "symptom": "pazienti",
       "df": 47
     },
@@ -946,6 +942,10 @@
     },
     {
       "symptom": "acuto",
+      "df": 43
+    },
+    {
+      "symptom": "saliva",
       "df": 43
     },
     {
@@ -990,10 +990,6 @@
     },
     {
       "symptom": "sistema",
-      "df": 40
-    },
-    {
-      "symptom": "stomatite",
       "df": 40
     },
     {
@@ -1123,10 +1119,6 @@
     {
       "symptom": "variabile",
       "df": 35
-    },
-    {
-      "symptom": "anoressia",
-      "df": 34
     },
     {
       "symptom": "ansia",
@@ -1345,6 +1337,10 @@
       "df": 26
     },
     {
+      "symptom": "anoressia_perdita",
+      "df": 26
+    },
+    {
       "symptom": "atrofia",
       "df": 26
     },
@@ -1374,10 +1370,6 @@
     },
     {
       "symptom": "rinite",
-      "df": 26
-    },
-    {
-      "symptom": "saliva",
       "df": 26
     },
     {
@@ -1721,10 +1713,6 @@
       "df": 19
     },
     {
-      "symptom": "inappetenza_perdita",
-      "df": 19
-    },
-    {
       "symptom": "includere",
       "df": 19
     },
@@ -1894,6 +1882,10 @@
     },
     {
       "symptom": "sia",
+      "df": 17
+    },
+    {
+      "symptom": "tessuto",
       "df": 17
     }
   ]

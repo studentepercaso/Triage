@@ -888,7 +888,6 @@ const SYMPTOM_TOKEN_ALIASES = new Map([
   ["dispnea", "dispnea"],
   ["depressione", "letargia"],
   ["inappetenza", "anoressia"],
-  ["anoressia", "inappetenza"],
   ["atassiche", "atassia"],
   ["atassici", "atassia"],
   ["atassico", "atassia"],
@@ -897,7 +896,6 @@ const SYMPTOM_TOKEN_ALIASES = new Map([
   ["salivazione", "saliva"],
   ["congiuntiviti", "congiuntiva"],
   ["congiuntivite", "congiuntiva"],
-  ["stomatite", "stomatiti"],
   ["stomatiti", "stomatite"],
   ["ulcere", "stomatite"],
   ["pustole", "foruncolosi"],
@@ -1344,12 +1342,25 @@ function normalizeSymptomText(text) {
 }
 
 function canonicalizeSymptomToken(token) {
-  const t = (token ?? "").toString().trim();
+  let t = (token ?? "").toString().trim();
   if (!t || t.includes("_")) return t;
-  if (SYMPTOM_TOKEN_ALIASES.has(t)) return SYMPTOM_TOKEN_ALIASES.get(t);
-  if (t.endsWith("s") && t.length > 4) {
-    const singular = t.slice(0, -1);
-    if (SYMPTOM_TOKEN_ALIASES.has(singular)) return SYMPTOM_TOKEN_ALIASES.get(singular);
+  // Risolve le catene di alias fino al punto fisso (es. ipersalivazione->ptialismo->salivazione->saliva),
+  // con guardia anti-ciclo: query e profili convergono sempre alla stessa forma canonica.
+  const seen = new Set();
+  while (!seen.has(t)) {
+    seen.add(t);
+    if (SYMPTOM_TOKEN_ALIASES.has(t)) {
+      t = SYMPTOM_TOKEN_ALIASES.get(t);
+      continue;
+    }
+    if (t.endsWith("s") && t.length > 4) {
+      const singular = t.slice(0, -1);
+      if (SYMPTOM_TOKEN_ALIASES.has(singular)) {
+        t = SYMPTOM_TOKEN_ALIASES.get(singular);
+        continue;
+      }
+    }
+    break;
   }
   return t;
 }
@@ -1797,6 +1808,15 @@ function isSearchBlockedTitle(name) {
   if (isTriageBlockedTitle(displayName)) return true;
   if (isLikelyNoisyHeader(displayName)) return true;
   return isLikelyIndexHeader(name);
+}
+
+// Voci non diagnostiche (vaccini/farmaci): mai candidati del triage differenziale.
+// Il dataset le marca con escludi_da_triage=true (kind "farmaco"); restano ricercabili.
+function isTriageExcludedEntry(entry) {
+  if (!entry) return true;
+  if (entry?.raw?.escludi_da_triage === true) return true;
+  if ((entry?.kind ?? "").toString().toLowerCase() === "farmaco") return true;
+  return false;
 }
 
 function isSearchBlockedEntry(entry) {
@@ -3900,24 +3920,24 @@ function speciesMatch(entry, species) {
 }
 
 function ageMatch(entry, ageFilter) {
-  if (ageFilter === "all") return true;
+  if (!ageFilter || ageFilter === "all") return true;
   const age = entry?.ageProfile ?? { young: false, adult: false, senior: false };
   const known = age.young || age.adult || age.senior;
+  // Profilo sconosciuto (euristiche regex su testo rumoroso): mai escludere ciò che non si conosce.
   if (!known) return true;
 
-  // Evita filtri troppo rigidi: se un profilo contiene più fasce o i dati sono rumorosi,
-  // mantiene i candidati compatibili senza escluderli subito.
+  // Filtro tollerante ma non no-op: accetta la fascia richiesta e la fascia adiacente,
+  // esclude solo i profili chiaramente incompatibili (fallback finale false).
   const active = ageFilter === "young" ? age.young : ageFilter === "adult" ? age.adult : ageFilter === "senior" ? age.senior : false;
   if (active) return true;
 
-  const hasYoungAdult = age.young || age.adult;
-  const hasAdultSenior = age.adult || age.senior;
-  const hasYoungSenior = age.young || age.senior;
-  if (ageFilter === "young" && hasYoungAdult) return true;
-  if (ageFilter === "adult" && hasAdultSenior) return true;
-  if (ageFilter === "senior" && hasYoungSenior) return true;
+  // Tolleranza per fascia ADIACENTE: young<->adult e adult<->senior sono contigue,
+  // young<->senior no: si esclude solo l'estremo opposto a quello richiesto.
+  if (ageFilter === "young" && age.adult) return true;
+  if (ageFilter === "adult" && (age.young || age.senior)) return true;
+  if (ageFilter === "senior" && age.adult) return true;
 
-  return true;
+  return false;
 }
 
 function sexBaseSex(sexFilter) {
@@ -5662,6 +5682,7 @@ function startInteractive() {
   const seen = new Set();
   for (const entry of candidates) {
     if (isSearchBlockedEntry(entry)) continue;
+    if (isTriageExcludedEntry(entry)) continue;
     const key = searchResultDedupeKey(entry);
     if (seen.has(key)) continue;
     seen.add(key);
@@ -6086,6 +6107,11 @@ function mergeCaseRecordLocal(casePayload, nowIso = nowIsoString()) {
           : {},
     notes: (casePayload?.notes ?? prev.notes ?? "").toString(),
   };
+  // flag offline: persiste solo se richiesto dal payload (i merge da server, senza flag, lo azzerano)
+  if (casePayload?.pending_sync === true) {
+    next.pending_sync = true;
+    next.sync_error = (casePayload?.sync_error ?? "").toString();
+  }
 
   if (idx >= 0) items[idx] = next;
   else items.push(next);
@@ -6851,8 +6877,103 @@ function stopDashboardAutoRefresh() {
 function startDashboardAutoRefresh() {
   stopDashboardAutoRefresh();
   state.dashboardRefreshTimer = setInterval(() => {
-    void refreshPatientCases({ silent: true });
+    void (async () => {
+      // flush dei record offline PRIMA del download: evita che il fetch dal server
+      // sovrascriva i record locali ancora in attesa di sincronizzazione
+      await flushPendingSyncRecords();
+      await refreshPatientCases({ silent: true });
+    })();
   }, TRIAGE_DASHBOARD_REFRESH_MS);
+}
+
+// ─── Coda offline → server: ritento dei record marcati pending_sync ─────────
+
+function clearPatientPendingSyncLocal(patientId) {
+  const pid = (patientId ?? "").toString().trim();
+  if (!pid) return;
+  const items = loadPatientsLocal();
+  const idx = items.findIndex((item) => (item?.patient_id ?? "").toString().trim() === pid);
+  if (idx < 0) return;
+  const next = { ...items[idx] };
+  delete next.pending_sync;
+  delete next.sync_error;
+  items[idx] = next;
+  savePatientsLocal(items);
+}
+
+function clearCasePendingSyncLocal(caseId) {
+  const cid = (caseId ?? "").toString().trim();
+  if (!cid) return;
+  const items = loadCasesLocal();
+  const idx = items.findIndex((item) => (item?.case_id ?? "").toString().trim() === cid);
+  if (idx < 0) return;
+  const next = { ...items[idx] };
+  delete next.pending_sync;
+  delete next.sync_error;
+  items[idx] = next;
+  saveCasesLocal(items);
+}
+
+async function flushPendingClosuresLocal() {
+  let items;
+  try {
+    items = JSON.parse(localStorage.getItem(TRIAGE_CLOSURES_LOCAL_KEY) || "[]");
+  } catch {
+    return;
+  }
+  if (!Array.isArray(items)) return;
+  let changed = false;
+  for (let i = 0; i < items.length; i++) {
+    const rec = items[i];
+    if (!rec || rec.pending_sync !== true) continue;
+    const { pending_sync, sync_error, _local_saved_at, ...payload } = rec;
+    try {
+      const res = await fetch(TRIAGE_CLOSURES_API, {
+        method: "POST",
+        headers: { "Content-Type": "application/json" },
+        body: JSON.stringify(payload),
+      });
+      if (!res.ok) continue; // errore applicativo: si ritenta al prossimo trigger
+      items[i] = { ...payload, _local_saved_at, synced_at: nowIsoString() };
+      changed = true;
+    } catch {
+      // rete assente: si ritenta al prossimo trigger
+    }
+  }
+  if (changed) {
+    try {
+      localStorage.setItem(TRIAGE_CLOSURES_LOCAL_KEY, JSON.stringify(items.slice(-2000)));
+    } catch {
+      // ignore storage errors
+    }
+  }
+}
+
+let pendingSyncFlushInFlight = false;
+
+async function flushPendingSyncRecords() {
+  if (!APP_RUNTIME.useServerApi) return;
+  if (typeof navigator !== "undefined" && navigator.onLine === false) return;
+  if (pendingSyncFlushInFlight) return;
+  pendingSyncFlushInFlight = true;
+  try {
+    for (const record of loadPatientsLocal().filter((item) => item?.pending_sync === true)) {
+      const { pending_sync, sync_error, ...payload } = record;
+      const saved = await upsertPatientOnServer(payload);
+      // in caso di fallimento l'upsert ri-marca pending_sync: niente retry-loop, basta il prossimo trigger
+      if (saved && saved.pending_sync !== true) clearPatientPendingSyncLocal(record.patient_id);
+    }
+    for (const record of loadCasesLocal().filter((item) => item?.pending_sync === true)) {
+      const { pending_sync, sync_error, ...payload } = record;
+      const saved = await upsertPatientCaseOnServer(payload);
+      if (saved && saved.pending_sync !== true) clearCasePendingSyncLocal(record.case_id);
+    }
+    await flushPendingClosuresLocal();
+  } catch {
+    // mai bloccare l'app per la sync: si ritenta al prossimo trigger
+  } finally {
+    pendingSyncFlushInFlight = false;
+  }
 }
 
 async function fetchTriageFeedbackFromServer(opts = {}) {
@@ -7079,6 +7200,31 @@ function collectConfirmationMethod() {
   return map.filter(([id]) => $(id)?.checked).map(([, label]) => label).join(" + ");
 }
 
+// Replica di derive_quality di web/server.py (il server resta autoritativo sui POST e ricalcola).
+function deriveConfirmationQuality(method) {
+  const m = (method ?? "").toString().toLowerCase();
+  if (["istolog", "chirurg", "biops", "necrops", "lab specifico", "pcr", "coltura"].some((k) => m.includes(k))) return "gold";
+  if (["imaging", "ecograf", "radiograf", "tc", "rm", "citolog", "laborator", "lab"].some((k) => m.includes(k))) return "silver";
+  return "bronze";
+}
+
+// Replica di _hit di web/server.py: match per db_id, poi per nome case-insensitive, sui primi n candidati.
+function computeTriageHit(topCandidates, n, finalDbId, finalName) {
+  const subset = (Array.isArray(topCandidates) ? topCandidates : []).slice(0, n);
+  if (finalDbId) {
+    for (const c of subset) {
+      if (c?.db_id && c.db_id === finalDbId) return true;
+    }
+  }
+  if (finalName) {
+    const fl = finalName.toLowerCase();
+    for (const c of subset) {
+      if (c?.name && c.name.toLowerCase() === fl) return true;
+    }
+  }
+  return false;
+}
+
 function buildCaseClosureRecord() {
   const snap = collectTriageSnapshot();
   const patient = getActivePatient() || {};
@@ -7094,6 +7240,7 @@ function buildCaseClosureRecord() {
   }
   const other = ($("triageCloseDxOther")?.value ?? "").trim();
   if ((!finalName || sel?.value === "other") && other) finalName = other;
+  const method = collectConfirmationMethod();
 
   return {
     case_id: snap.case_id || ensureTriageFeedbackCaseId(false),
@@ -7116,7 +7263,12 @@ function buildCaseClosureRecord() {
     top_candidates: top,
     final_diagnosis: finalName,
     final_diagnosis_db_id: finalDbId,
-    confirmation_method: collectConfirmationMethod(),
+    confirmation_method: method,
+    // metriche calcolate anche lato client per le statistiche offline; il server le ricalcola sui POST
+    confirmation_quality: deriveConfirmationQuality(method),
+    triage_hit_top1: computeTriageHit(top, 1, finalDbId, finalName),
+    triage_hit_top5: computeTriageHit(top, 5, finalDbId, finalName),
+    triage_hit_top10: computeTriageHit(top, 10, finalDbId, finalName),
     triage_outcome: ($("triageCloseOutcome")?.value ?? "non_valutato"),
     note: ($("triageCloseNote")?.value ?? "").trim(),
   };
@@ -7175,8 +7327,8 @@ async function submitCaseClosure() {
     resetClosureForm();
     void renderTriageStats();
   } catch (err) {
-    // non perdere il dato: salvataggio locale di emergenza
-    saveClosureLocal(record);
+    // non perdere il dato: salvataggio locale di emergenza, marcato per il flush al ritorno online
+    saveClosureLocal({ ...record, pending_sync: true });
     setClosureStatus(`Server non raggiungibile: caso salvato in locale (${err && err.message}).`, "warn");
   }
 }
@@ -7291,7 +7443,8 @@ async function renderTriageStats() {
   const t10 = closures.filter((c) => c.triage_hit_top10).length;
   const byQ = {};
   closures.forEach((c) => {
-    const q = c.confirmation_quality || "n/d";
+    // fallback per record locali storici senza confirmation_quality: derivala dal metodo di conferma
+    const q = c.confirmation_quality || (c.confirmation_method ? deriveConfirmationQuality(c.confirmation_method) : "n/d");
     byQ[q] = (byQ[q] || 0) + 1;
   });
   const qline = Object.entries(byQ).map(([k, v]) => `${escapeHtml(k)}: ${v}`).join(" · ") || "—";
@@ -8508,8 +8661,13 @@ async function main() {
   $("queryInput").focus();
 
   // Inizializzazioni secondarie (non bloccano il primo render)
+  // Flush della coda offline PRIMA del primo download, per non perdere i record pending_sync.
+  await flushPendingSyncRecords();
   await refreshPatientsAndDashboard({ silent: true, syncForm: true });
   startDashboardAutoRefresh();
+  window.addEventListener("online", () => {
+    void flushPendingSyncRecords();
+  });
   await refreshTriageFeedbackCounter();
   await registerAppServiceWorker();
 }

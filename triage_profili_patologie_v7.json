@@ -54,10 +54,10 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -136,11 +136,10 @@
     },
     "cardinal_symptoms": [
       "febbre",
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "analisi delle urine piuria",
@@ -179,9 +178,9 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "saliva",
       "ematuria",
       "ittero",
+      "saliva",
       "mucose",
       "edema",
       "vomito"
@@ -333,9 +332,9 @@
       "vomito"
     ],
     "secondary_symptoms": [
-      "anoressia",
       "versamento",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
     "discriminating_exams": [
       {
@@ -470,11 +469,10 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -498,11 +496,10 @@
     "cardinal_symptoms": [
       "linfoadenomegalia",
       "starnuti",
-      "convulsioni"
+      "convulsioni",
+      "anoressia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "pressione sanguigna per escludere l ipertensione sistemica",
@@ -544,11 +541,10 @@
       "ittero",
       "versamento",
       "febbre",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "biopsia chirurgica definitiva",
@@ -767,11 +763,10 @@
     "cardinal_symptoms": [
       "polifagia",
       "atassia",
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -909,11 +904,10 @@
     },
     "cardinal_symptoms": [
       "ittero",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -1075,12 +1069,12 @@
       "atassia",
       "convulsioni",
       "diarrea",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
+      "vomito",
       "dispnea",
-      "inappetenza",
       "febbre"
     ],
     "discriminating_exams": [
@@ -1138,10 +1132,10 @@
     ],
     "secondary_symptoms": [
       "febbre",
+      "anoressia",
       "letargia",
       "vomito",
-      "mucose",
-      "inappetenza"
+      "mucose"
     ],
     "discriminating_exams": [
       {
@@ -1212,8 +1206,8 @@
     },
     "cardinal_symptoms": [
       "epatomegalia",
-      "saliva",
       "prurito",
+      "saliva",
       "mucose",
       "dispnea",
       "edema"
@@ -1251,12 +1245,12 @@
       "polidipsia",
       "poliuria",
       "disidratazione",
+      "anoressia",
       "letargia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "mucose",
-      "inappetenza"
+      "mucose"
     ],
     "discriminating_exams": [
       {
@@ -1322,11 +1316,11 @@
       "versamento",
       "dispnea",
       "febbre",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
       "anemia_immunomediata",
-      "inappetenza"
+      "letargia"
     ],
     "discriminating_exams": [
       {
@@ -1433,11 +1427,11 @@
     },
     "cardinal_symptoms": [
       "melena",
-      "ittero"
+      "ittero",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "mucose",
-      "inappetenza"
+      "mucose"
     ],
     "discriminating_exams": [],
     "duration_hint": "mixed"
@@ -1631,6 +1625,7 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "saliva",
       "atassia",
       "convulsioni",
       "diarrea",
@@ -1638,7 +1633,6 @@
       "vomito"
     ],
     "secondary_symptoms": [
-      "ptialismo",
       "febbre"
     ],
     "discriminating_exams": [
@@ -1675,6 +1669,7 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "saliva",
       "atassia",
       "dispnea",
       "convulsioni",
@@ -1682,7 +1677,6 @@
       "vomito"
     ],
     "secondary_symptoms": [
-      "ptialismo",
       "mucose",
       "febbre"
     ],
@@ -1840,10 +1834,10 @@
     "cardinal_symptoms": [
       "zoppia",
       "versamento",
+      "anoressia",
       "letargia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "febbre"
     ],
     "discriminating_exams": [
@@ -1908,11 +1902,11 @@
       "versamento",
       "dispnea",
       "edema",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -1960,20 +1954,19 @@
       "female": true
     },
     "cardinal_symptoms": [
-      "anoressia",
       "distensione",
       "zoppia",
       "atassia",
       "polidipsia",
-      "tosse"
+      "tosse",
+      "poliuria"
     ],
     "secondary_symptoms": [
-      "poliuria",
       "versamento",
       "convulsioni",
       "diarrea",
-      "inappetenza",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
@@ -2080,10 +2073,10 @@
       "diarrea"
     ],
     "secondary_symptoms": [
+      "anoressia",
       "letargia",
       "vomito",
       "mucose",
-      "inappetenza",
       "febbre"
     ],
     "discriminating_exams": [
@@ -2377,11 +2370,10 @@
     },
     "cardinal_symptoms": [
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "l esame ecocardiografico puo rivelare un disturbo miocardico ipertrofico o infiltrativo",
@@ -2410,11 +2402,10 @@
     "cardinal_symptoms": [
       "sincope",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -2438,12 +2429,11 @@
     "cardinal_symptoms": [
       "sincope",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "anomalie elettrolitiche possono predisporre al blocco av",
@@ -2551,12 +2541,11 @@
       "polidipsia",
       "poliuria",
       "disidratazione",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -2649,11 +2638,10 @@
       "tosse",
       "dispnea",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "anemia secondaria a ulcerazione gastrointestinale sanguinante",
@@ -2979,14 +2967,14 @@
     },
     "cardinal_symptoms": [
       "prurito",
+      "saliva",
       "tosse",
       "dispnea",
       "diarrea",
-      "febbre",
-      "letargia"
+      "febbre"
     ],
     "secondary_symptoms": [
-      "ptialismo",
+      "letargia",
       "vomito"
     ],
     "discriminating_exams": [
@@ -3054,7 +3042,7 @@
       "vomito"
     ],
     "secondary_symptoms": [
-      "salivazione",
+      "saliva",
       "dispnea",
       "febbre"
     ],
@@ -3355,10 +3343,10 @@
       "polidipsia",
       "poliuria",
       "diarrea",
-      "vomito"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
+      "vomito",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -3384,11 +3372,10 @@
     "cardinal_symptoms": [
       "diarrea",
       "febbre",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "anomalie biochimiche effetti di diarrea disidratazione",
@@ -3427,9 +3414,9 @@
       "diarrea"
     ],
     "secondary_symptoms": [
+      "anoressia",
       "letargia",
       "vomito",
-      "inappetenza",
       "febbre"
     ],
     "discriminating_exams": [
@@ -3565,12 +3552,11 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -3595,8 +3581,8 @@
       "vomito"
     ],
     "secondary_symptoms": [
-      "anoressia",
-      "dispnea"
+      "dispnea",
+      "anoressia"
     ],
     "discriminating_exams": [],
     "duration_hint": "acute"
@@ -3620,11 +3606,11 @@
     },
     "cardinal_symptoms": [
       "melena",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -3667,11 +3653,10 @@
       "distensione",
       "versamento",
       "dispnea",
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "reperti radiografici",
@@ -3755,8 +3740,8 @@
     ],
     "secondary_symptoms": [
       "edema",
-      "letargia",
-      "inappetenza"
+      "anoressia",
+      "letargia"
     ],
     "discriminating_exams": [],
     "duration_hint": "mixed"
@@ -3783,11 +3768,11 @@
       "disidratazione",
       "dispnea",
       "edema",
+      "anoressia",
       "letargia"
     ],
     "secondary_symptoms": [
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -3873,11 +3858,10 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "disidratazione"
+      "disidratazione",
+      "anoressia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -4039,9 +4023,9 @@
     ],
     "secondary_symptoms": [
       "convulsioni",
+      "anoressia",
       "letargia",
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -4085,11 +4069,11 @@
       "versamento",
       "dispnea",
       "edema",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -4125,8 +4109,8 @@
       "febbre"
     ],
     "secondary_symptoms": [
-      "letargia",
-      "inappetenza"
+      "anoressia",
+      "letargia"
     ],
     "discriminating_exams": [
       {
@@ -4211,9 +4195,9 @@
     ],
     "secondary_symptoms": [
       "febbre",
+      "anoressia",
       "letargia",
-      "vomito",
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -4395,10 +4379,10 @@
       "diarrea"
     ],
     "secondary_symptoms": [
-      "salivazione",
+      "anoressia",
       "letargia",
       "vomito",
-      "inappetenza"
+      "saliva"
     ],
     "discriminating_exams": [
       {
@@ -4672,12 +4656,11 @@
     "cardinal_symptoms": [
       "polifagia",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "non utile se non per la valutazione della malattia intestinale sottostante",
@@ -4713,7 +4696,7 @@
     ],
     "secondary_symptoms": [
       "febbre",
-      "inappetenza"
+      "anoressia"
     ],
     "discriminating_exams": [
       {
@@ -4820,12 +4803,11 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "acute"
   },
@@ -4848,11 +4830,10 @@
     },
     "cardinal_symptoms": [
       "ematochezia",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "coltura e test di sensibilita per la diagnosi di prototheca spp",
@@ -4887,8 +4868,8 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "saliva",
-      "alopecia"
+      "alopecia",
+      "saliva"
     ],
     "secondary_symptoms": [],
     "discriminating_exams": [
@@ -5179,18 +5160,17 @@
     },
     "cardinal_symptoms": [
       "melena",
-      "anoressia",
       "ittero",
       "polidipsia",
       "poliuria",
-      "diarrea"
+      "diarrea",
+      "anoressia"
     ],
     "secondary_symptoms": [
       "letargia",
       "vomito",
       "mucose",
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [],
     "duration_hint": "mixed"
@@ -5400,13 +5380,13 @@
       "convulsioni",
       "diarrea",
       "febbre",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
+      "letargia",
       "vomito",
       "squame",
-      "dispnea",
-      "inappetenza"
+      "dispnea"
     ],
     "discriminating_exams": [
       {
@@ -5582,10 +5562,10 @@
       "ittero",
       "mucose",
       "disidratazione",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -5640,11 +5620,11 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "zoppia"
+      "zoppia",
+      "anoressia"
     ],
     "secondary_symptoms": [
       "stomatite",
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -6185,12 +6165,11 @@
       "polidipsia",
       "poliuria",
       "disidratazione",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -6268,9 +6247,8 @@
     },
     "cardinal_symptoms": [
       "ematochezia",
-      "anoressia",
       "diarrea",
-      "inappetenza",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [],
@@ -6388,11 +6366,10 @@
       "starnuti",
       "distensione",
       "tosse",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "disturbi elettrolitici compatibili con ostruzione gastrointestinale e anoressia",
@@ -6502,8 +6479,8 @@
       "vomito"
     ],
     "secondary_symptoms": [
-      "anoressia",
-      "versamento"
+      "versamento",
+      "anoressia"
     ],
     "discriminating_exams": [],
     "duration_hint": "chronic"
@@ -6558,11 +6535,10 @@
     "cardinal_symptoms": [
       "saliva",
       "tosse",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -6735,15 +6711,15 @@
     "cardinal_symptoms": [
       "starnuti",
       "zoppia",
+      "stomatite",
       "atassia",
       "mucose",
-      "edema",
-      "febbre"
+      "edema"
     ],
     "secondary_symptoms": [
-      "stomatiti",
-      "letargia",
-      "inappetenza"
+      "febbre",
+      "anoressia",
+      "letargia"
     ],
     "discriminating_exams": [
       {
@@ -7186,10 +7162,10 @@
       "mucose",
       "disidratazione",
       "convulsioni",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza"
+      "letargia"
     ],
     "discriminating_exams": [
       {
@@ -7225,11 +7201,11 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "tosse"
+      "tosse",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "dispnea",
-      "inappetenza"
+      "dispnea"
     ],
     "discriminating_exams": [],
     "duration_hint": "chronic"
@@ -7325,13 +7301,13 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "saliva",
       "atassia",
       "tosse",
       "dispnea",
       "vomito"
     ],
     "secondary_symptoms": [
-      "ptialismo",
       "letargia"
     ],
     "discriminating_exams": [
@@ -7376,10 +7352,10 @@
       "convulsioni"
     ],
     "secondary_symptoms": [
-      "stomatiti",
+      "anoressia",
       "letargia",
       "vomito",
-      "inappetenza"
+      "stomatite"
     ],
     "discriminating_exams": [
       {
@@ -7608,11 +7584,11 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "stomatite",
-      "inappetenza"
+      "stomatite"
     ],
     "discriminating_exams": [],
     "duration_hint": "chronic"
@@ -7700,10 +7676,10 @@
       "male": false,
       "female": false
     },
-    "cardinal_symptoms": [],
-    "secondary_symptoms": [
-      "ptialismo"
+    "cardinal_symptoms": [
+      "saliva"
     ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -7784,12 +7760,12 @@
     },
     "cardinal_symptoms": [
       "febbre",
+      "anoressia",
       "letargia"
     ],
     "secondary_symptoms": [
       "starnuti",
-      "stomatite",
-      "inappetenza"
+      "stomatite"
     ],
     "discriminating_exams": [],
     "duration_hint": "mixed"
@@ -7974,16 +7950,15 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "anoressia",
       "ittero",
       "atassia",
       "versamento",
       "dispnea",
-      "convulsioni"
+      "convulsioni",
+      "febbre"
     ],
     "secondary_symptoms": [
-      "inappetenza",
-      "febbre",
+      "anoressia",
       "letargia"
     ],
     "discriminating_exams": [
@@ -8129,12 +8104,11 @@
       "atassia",
       "disidratazione",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "test pcr conferma l fpv nel sangue nelle feci o nei tessuti",
@@ -8226,20 +8200,18 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "saliva",
       "starnuti",
-      "anoressia",
       "ittero",
+      "saliva",
+      "zoppia",
       "stomatite",
-      "zoppia"
+      "tosse"
     ],
     "secondary_symptoms": [
-      "tosse",
       "dispnea",
       "edema",
-      "inappetenza",
       "febbre",
-      "stomatiti",
+      "anoressia",
       "vomito",
       "congiuntiva",
       "letargia"
@@ -8519,11 +8491,10 @@
       "prurito",
       "alopecia",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -8550,11 +8521,11 @@
       "poliuria",
       "disidratazione",
       "febbre",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "vomito",
-      "inappetenza"
+      "letargia",
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -8610,8 +8581,8 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "saliva",
       "distensione",
+      "saliva",
       "mucose",
       "dispnea",
       "vomito"
@@ -8652,11 +8623,10 @@
     },
     "cardinal_symptoms": [
       "distensione",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "l endoscopia rilevera malattie ostruttive o infiammatorie ulcerative dello stomaco",
@@ -8684,17 +8654,16 @@
     },
     "cardinal_symptoms": [
       "melena",
-      "anoressia",
       "distensione",
       "polidipsia",
       "disidratazione",
-      "diarrea"
+      "diarrea",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "salivazione",
       "vomito",
-      "mucose",
-      "inappetenza"
+      "saliva",
+      "mucose"
     ],
     "discriminating_exams": [
       {
@@ -8796,12 +8765,11 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "elisa e pcr per il parvovirus sono negativi",
@@ -8833,15 +8801,13 @@
     },
     "cardinal_symptoms": [
       "melena",
-      "anoressia",
       "mucose",
       "disidratazione",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "acvim 2026 endoscopia con biopsie multiple resta il gold standard",
@@ -8904,12 +8870,11 @@
       "female": true
     },
     "cardinal_symptoms": [
+      "saliva",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "ptialismo",
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "indagine radiografica del torace solitamente insignificante",
@@ -9076,12 +9041,12 @@
       "polidipsia",
       "poliuria",
       "diarrea",
+      "anoressia",
       "letargia"
     ],
     "secondary_symptoms": [
       "squame",
-      "prurito",
-      "inappetenza"
+      "prurito"
     ],
     "discriminating_exams": [
       {
@@ -9245,10 +9210,10 @@
       "male": false,
       "female": false
     },
-    "cardinal_symptoms": [],
-    "secondary_symptoms": [
-      "stomatiti"
+    "cardinal_symptoms": [
+      "stomatite"
     ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -9551,11 +9516,11 @@
     },
     "cardinal_symptoms": [
       "melena",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "mucose",
-      "inappetenza"
+      "mucose"
     ],
     "discriminating_exams": [
       {
@@ -9741,11 +9706,11 @@
     "cardinal_symptoms": [
       "ematuria",
       "ittero",
-      "convulsioni"
+      "convulsioni",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -9843,11 +9808,10 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "chronic"
   },
@@ -9904,9 +9868,8 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "anoressia",
       "ittero",
-      "inappetenza",
+      "anoressia",
       "letargia",
       "vomito"
     ],
@@ -9942,10 +9905,10 @@
       "diarrea"
     ],
     "secondary_symptoms": [
+      "anoressia",
       "letargia",
       "vomito",
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -9994,11 +9957,11 @@
       "edema",
       "diarrea",
       "febbre",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "vomito",
-      "inappetenza"
+      "letargia",
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -10057,9 +10020,9 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
-      "vomito",
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -10155,12 +10118,12 @@
       "poliuria",
       "versamento",
       "diarrea",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
+      "letargia",
       "vomito",
-      "squame",
-      "inappetenza"
+      "squame"
     ],
     "discriminating_exams": [
       {
@@ -10355,12 +10318,11 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "saliva",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "ptialismo",
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "puo anche diagnosticare il ger associato e la dismotilita esofagea",
@@ -10419,13 +10381,13 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "mucose"
+      "mucose",
+      "anoressia"
     ],
     "secondary_symptoms": [
       "congiuntiva",
       "prurito",
       "dispnea",
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -10691,12 +10653,11 @@
     "cardinal_symptoms": [
       "linfoadenomegalia",
       "stranguria",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -10782,11 +10743,11 @@
       "convulsioni",
       "diarrea",
       "febbre",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "vomito",
-      "inappetenza"
+      "letargia",
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -10824,11 +10785,10 @@
     "cardinal_symptoms": [
       "polidipsia",
       "poliuria",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -10962,11 +10922,11 @@
       "disidratazione",
       "convulsioni",
       "febbre",
-      "letargia"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "vomito",
-      "inappetenza"
+      "letargia",
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -11008,12 +10968,11 @@
     "cardinal_symptoms": [
       "polidipsia",
       "poliuria",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "chronic"
   },
@@ -11259,9 +11218,9 @@
     ],
     "secondary_symptoms": [
       "edema",
+      "anoressia",
       "letargia",
-      "vomito",
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -11360,11 +11319,10 @@
       "female": true
     },
     "cardinal_symptoms": [
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "anemia se concomitante ulcerazione gastrointestinale",
@@ -11411,8 +11369,8 @@
       "convulsioni"
     ],
     "secondary_symptoms": [
-      "letargia",
-      "inappetenza"
+      "anoressia",
+      "letargia"
     ],
     "discriminating_exams": [
       {
@@ -11544,10 +11502,10 @@
     "cardinal_symptoms": [
       "atassia",
       "convulsioni",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "febbre"
     ],
     "discriminating_exams": [],
@@ -11705,12 +11663,11 @@
       "atassia",
       "convulsioni",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "emocromo e analisi delle urine generalmente normali",
@@ -11950,10 +11907,10 @@
       "diarrea"
     ],
     "secondary_symptoms": [
+      "anoressia",
       "letargia",
       "vomito",
-      "mucose",
-      "inappetenza"
+      "mucose"
     ],
     "discriminating_exams": [
       {
@@ -12022,12 +11979,11 @@
       "distensione",
       "tosse",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "differenziare l ileo adinamico dalle ostruzioni intestinali meccaniche",
@@ -12107,11 +12063,10 @@
       "female": true
     },
     "cardinal_symptoms": [
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "chronic"
   },
@@ -12136,11 +12091,11 @@
       "alopecia",
       "edema",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -12277,11 +12232,10 @@
       "disuria",
       "ematuria",
       "febbre",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "citologia negativa possibile con prostatite cronica",
@@ -12357,11 +12311,11 @@
     "cardinal_symptoms": [
       "tosse",
       "febbre",
+      "anoressia",
       "letargia"
     ],
     "secondary_symptoms": [
-      "starnuti",
-      "inappetenza"
+      "starnuti"
     ],
     "discriminating_exams": [],
     "duration_hint": "unknown"
@@ -12385,14 +12339,13 @@
     },
     "cardinal_symptoms": [
       "polifagia",
-      "anoressia",
       "atassia",
       "polidipsia",
       "poliuria",
-      "convulsioni"
+      "convulsioni",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -12505,8 +12458,8 @@
       "febbre"
     ],
     "secondary_symptoms": [
-      "vomito",
-      "inappetenza"
+      "anoressia",
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -12793,13 +12746,13 @@
     },
     "cardinal_symptoms": [
       "tosse",
+      "anoressia",
       "letargia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "salivazione",
-      "dispnea",
-      "inappetenza"
+      "saliva",
+      "dispnea"
     ],
     "discriminating_exams": [
       {
@@ -12860,12 +12813,11 @@
       "atassia",
       "convulsioni",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "analisi delle urine danno renale lieve e non specifico",
@@ -13048,8 +13000,8 @@
       "febbre",
       "vomito",
       "congiuntiva",
-      "anoressia",
-      "prurito"
+      "prurito",
+      "anoressia"
     ],
     "discriminating_exams": [
       {
@@ -13128,11 +13080,11 @@
       "dispnea",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito",
       "congiuntiva",
-      "starnuti",
-      "inappetenza"
+      "starnuti"
     ],
     "discriminating_exams": [
       {
@@ -13247,10 +13199,10 @@
     "cardinal_symptoms": [
       "poliuria",
       "disidratazione",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -13285,16 +13237,15 @@
     "cardinal_symptoms": [
       "epatomegalia",
       "melena",
-      "anoressia",
       "ittero",
       "distensione",
-      "polidipsia"
+      "polidipsia",
+      "poliuria"
     ],
     "secondary_symptoms": [
-      "poliuria",
       "diarrea",
-      "inappetenza",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
@@ -13348,11 +13299,10 @@
       "pollachiuria",
       "disuria",
       "ematuria",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "l emocromo e la biochimica non sono rilevanti",
@@ -13608,10 +13558,10 @@
       "dispnea",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito",
-      "prurito",
-      "inappetenza"
+      "prurito"
     ],
     "discriminating_exams": [
       {
@@ -13651,22 +13601,21 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "anoressia",
       "prurito",
       "ittero",
       "alopecia",
       "polidipsia",
-      "tosse"
+      "tosse",
+      "poliuria"
     ],
     "secondary_symptoms": [
-      "poliuria",
       "versamento",
       "dispnea",
       "convulsioni",
       "edema",
       "diarrea",
-      "inappetenza",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito",
       "congiuntiva",
@@ -13948,12 +13897,11 @@
       "melena",
       "edema",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "aspirato con ago sottile e citologia per la diagnosi definitiva",
@@ -14002,11 +13950,10 @@
     "cardinal_symptoms": [
       "disidratazione",
       "febbre",
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "unknown"
   },
@@ -14253,8 +14200,8 @@
       "diarrea"
     ],
     "secondary_symptoms": [
+      "anoressia",
       "vomito",
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -14469,11 +14416,11 @@
       "atassia",
       "edema",
       "diarrea",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -14504,10 +14451,10 @@
       "polidipsia",
       "poliuria",
       "disidratazione",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -14724,12 +14671,12 @@
       "tosse",
       "versamento",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "salivazione",
+      "saliva",
       "stomatite",
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -14784,11 +14731,11 @@
     "cardinal_symptoms": [
       "ittero",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -14818,11 +14765,10 @@
     "cardinal_symptoms": [
       "mucose",
       "febbre",
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "aspirato o biopsia del midollo osseo",
@@ -14920,11 +14866,10 @@
       "distensione",
       "dispnea",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "biopsia chirurgica della massa se possibile",
@@ -15572,9 +15517,9 @@
       "febbre"
     ],
     "secondary_symptoms": [
-      "stomatiti",
       "letargia",
       "vomito",
+      "stomatite",
       "anoressia"
     ],
     "discriminating_exams": [
@@ -15900,13 +15845,13 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "saliva",
       "atassia",
       "convulsioni",
       "letargia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "ptialismo",
       "febbre"
     ],
     "discriminating_exams": [],
@@ -16024,10 +15969,10 @@
       "dispnea",
       "convulsioni",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -16333,12 +16278,11 @@
       "disidratazione",
       "diarrea",
       "febbre",
+      "anoressia",
       "letargia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "mixed"
   },
@@ -16364,11 +16308,11 @@
       "edema",
       "diarrea",
       "febbre",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [],
     "duration_hint": "mixed"
@@ -16647,7 +16591,7 @@
     ],
     "secondary_symptoms": [
       "dispnea",
-      "inappetenza"
+      "anoressia"
     ],
     "discriminating_exams": [
       {
@@ -16744,12 +16688,12 @@
       "distensione",
       "tosse",
       "versamento",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
-      "mucose",
-      "inappetenza"
+      "vomito",
+      "mucose"
     ],
     "discriminating_exams": [
       {
@@ -17019,10 +16963,10 @@
     ],
     "secondary_symptoms": [
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito",
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -17105,12 +17049,12 @@
       "disidratazione",
       "diarrea",
       "febbre",
-      "letargia",
-      "vomito"
+      "anoressia",
+      "letargia"
     ],
     "secondary_symptoms": [
-      "stomatiti",
-      "inappetenza"
+      "vomito",
+      "stomatite"
     ],
     "discriminating_exams": [
       {
@@ -17238,12 +17182,12 @@
     "cardinal_symptoms": [
       "tosse",
       "disidratazione",
+      "anoressia",
       "letargia",
       "vomito"
     ],
     "secondary_symptoms": [
-      "dispnea",
-      "inappetenza"
+      "dispnea"
     ],
     "discriminating_exams": [
       {
@@ -17281,11 +17225,11 @@
     "cardinal_symptoms": [
       "tosse",
       "febbre",
+      "anoressia",
       "letargia"
     ],
     "secondary_symptoms": [
-      "dispnea",
-      "inappetenza"
+      "dispnea"
     ],
     "discriminating_exams": [
       {
@@ -17558,11 +17502,10 @@
     },
     "cardinal_symptoms": [
       "zoppia",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "il versamento articolare e il principale reperto radiografico",
@@ -17596,10 +17539,10 @@
       "epatomegalia",
       "polidipsia",
       "poliuria",
-      "mucose"
+      "mucose",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -17770,9 +17713,9 @@
     ],
     "secondary_symptoms": [
       "convulsioni",
-      "salivazione",
       "diarrea",
       "vomito",
+      "saliva",
       "anoressia"
     ],
     "discriminating_exams": [
@@ -17823,6 +17766,7 @@
     "cardinal_symptoms": [
       "prurito",
       "diarrea",
+      "anoressia",
       "letargia",
       "vomito"
     ],
@@ -17831,7 +17775,6 @@
       "squame",
       "congiuntiva",
       "stomatite",
-      "inappetenza",
       "febbre"
     ],
     "discriminating_exams": [
@@ -17978,11 +17921,10 @@
     },
     "cardinal_symptoms": [
       "disuria",
+      "anoressia",
       "letargia"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "emocromo include neutrofili immaturi e neutrofili tossici",
@@ -18191,12 +18133,11 @@
     },
     "cardinal_symptoms": [
       "saliva",
+      "stomatite",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "stomatiti",
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [],
     "duration_hint": "chronic"
   },
@@ -18397,9 +18338,9 @@
     ],
     "secondary_symptoms": [
       "diarrea",
+      "anoressia",
       "letargia",
-      "vomito",
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [
       {
@@ -18563,9 +18504,9 @@
       "febbre"
     ],
     "secondary_symptoms": [
+      "anoressia",
       "letargia",
-      "vomito",
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [],
     "duration_hint": "chronic"
@@ -18588,13 +18529,12 @@
       "female": false
     },
     "cardinal_symptoms": [
+      "saliva",
       "diarrea",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "ptialismo",
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "campioni di urina coltura con sospetta pielonefrite",
@@ -18642,13 +18582,13 @@
     },
     "cardinal_symptoms": [
       "prurito",
+      "saliva",
       "atassia",
       "convulsioni",
       "diarrea",
       "vomito"
     ],
     "secondary_symptoms": [
-      "ptialismo",
       "dispnea",
       "febbre",
       "letargia"
@@ -18705,10 +18645,10 @@
     },
     "cardinal_symptoms": [
       "disidratazione",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -18732,16 +18672,14 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "anoressia",
       "mucose",
       "disidratazione",
       "edema",
-      "inappetenza",
-      "febbre"
-    ],
-    "secondary_symptoms": [
+      "febbre",
+      "anoressia",
       "letargia"
     ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "sierologia e pcr",
@@ -18775,9 +18713,7 @@
       "febbre",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "ptialismo"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "accurato se positivo ma il test negativo non esclude la rabbia",
@@ -18925,8 +18861,8 @@
       "letargia"
     ],
     "secondary_symptoms": [
-      "stomatiti",
       "vomito",
+      "stomatite",
       "mucose"
     ],
     "discriminating_exams": [
@@ -19224,9 +19160,9 @@
       "convulsioni",
       "edema",
       "febbre",
+      "anoressia",
       "letargia",
-      "congiuntiva",
-      "inappetenza"
+      "congiuntiva"
     ],
     "discriminating_exams": [
       {
@@ -19305,10 +19241,10 @@
     },
     "cardinal_symptoms": [
       "atassia",
-      "convulsioni"
+      "convulsioni",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [
@@ -19337,10 +19273,10 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "disidratazione"
+      "disidratazione",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [],
@@ -19998,11 +19934,10 @@
       "female": false
     },
     "cardinal_symptoms": [
-      "congiuntiva"
+      "congiuntiva",
+      "stomatite"
     ],
-    "secondary_symptoms": [
-      "stomatiti"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "positivo al test degli anticorpi antinucleari",
@@ -20198,10 +20133,10 @@
       "zoppia",
       "convulsioni",
       "diarrea",
-      "vomito"
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza"
+      "vomito"
     ],
     "discriminating_exams": [],
     "duration_hint": "chronic"
@@ -20264,9 +20199,7 @@
       "diarrea",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "ptialismo"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "test emoccult normale",
@@ -20318,11 +20251,10 @@
     },
     "cardinal_symptoms": [
       "mucose",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "ecografia addominale",
@@ -20410,11 +20342,11 @@
     },
     "cardinal_symptoms": [
       "starnuti",
-      "zoppia"
+      "zoppia",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "squame",
-      "inappetenza"
+      "squame"
     ],
     "discriminating_exams": [
       {
@@ -20572,7 +20504,7 @@
       "linfoadenomegalia"
     ],
     "secondary_symptoms": [
-      "salivazione"
+      "saliva"
     ],
     "discriminating_exams": [
       {
@@ -20609,11 +20541,11 @@
     },
     "cardinal_symptoms": [
       "prurito",
-      "febbre"
+      "febbre",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "congiuntiva",
-      "inappetenza"
+      "congiuntiva"
     ],
     "discriminating_exams": [
       {
@@ -21291,7 +21223,6 @@
       "edema"
     ],
     "secondary_symptoms": [
-      "ptialismo",
       "febbre"
     ],
     "discriminating_exams": [],
@@ -21355,10 +21286,10 @@
     ],
     "secondary_symptoms": [
       "circolare",
+      "anoressia",
       "letargia",
       "vomito",
-      "versamento",
-      "inappetenza"
+      "versamento"
     ],
     "discriminating_exams": [
       {
@@ -21804,11 +21735,10 @@
       "pollachiuria",
       "disuria",
       "ematuria",
+      "anoressia",
       "vomito"
     ],
-    "secondary_symptoms": [
-      "inappetenza"
-    ],
+    "secondary_symptoms": [],
     "discriminating_exams": [
       {
         "norm": "coltura delle urine per escludere un infezione concomitante",
@@ -22160,11 +22090,11 @@
     },
     "cardinal_symptoms": [
       "alopecia",
-      "edema"
+      "edema",
+      "anoressia"
     ],
     "secondary_symptoms": [
       "stomatite",
-      "inappetenza",
       "febbre",
       "letargia"
     ],
@@ -22454,8 +22384,8 @@
       "mucose",
       "disidratazione",
       "diarrea",
-      "stomatite",
-      "inappetenza"
+      "anoressia",
+      "stomatite"
     ],
     "discriminating_exams": [],
     "duration_hint": "chronic"
@@ -22499,10 +22429,11 @@
       "male": false,
       "female": false
     },
-    "cardinal_symptoms": [],
+    "cardinal_symptoms": [
+      "anoressia"
+    ],
     "secondary_symptoms": [
-      "stomatite",
-      "inappetenza"
+      "stomatite"
     ],
     "discriminating_exams": [
       {
@@ -22535,10 +22466,10 @@
     },
     "cardinal_symptoms": [
       "atassia",
-      "convulsioni"
+      "convulsioni",
+      "anoressia"
     ],
     "secondary_symptoms": [
-      "inappetenza",
       "letargia"
     ],
     "discriminating_exams": [

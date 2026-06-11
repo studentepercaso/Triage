@@ -12,10 +12,16 @@ const OUT_PROFILES = path.join(ROOT, "triage_profili_patologie_v7.json");
 
 function loadContext(appPath) {
   let source = fs.readFileSync(appPath, "utf8");
-  source = source.replace(/main\(\)\.catch\([\s\S]*$/, "");
+  const stripped = source.replace(/main\(\)\.catch\([\s\S]*$/, "");
+  if (stripped.length >= source.length) {
+    throw new Error("bootstrap main().catch( non trovato in web/app.js: aggiornare la regex di strip");
+  }
+  source = stripped;
   source += `
 globalThis.__triageExport = {
+  state,
   normalizeEntries,
+  ensurePathologyProfiles: typeof ensurePathologyProfiles === "function" ? ensurePathologyProfiles : undefined,
   normalizeForSearch,
   SYMPTOM_PHRASE_ALIASES,
   SYMPTOM_TOKEN_ALIASES,
@@ -61,6 +67,13 @@ function main() {
   const ctx = loadContext(appPath);
   const db = JSON.parse(fs.readFileSync(DB_PATH, "utf8"));
   const { normalized } = ctx.normalizeEntries(db);
+  // dal commit 404288e i pathologyProfile sono LAZY: senza questa chiamata i profili escono vuoti
+  ctx.state.normalized = normalized;
+  if (typeof ctx.ensurePathologyProfiles === "function") {
+    ctx.ensurePathologyProfiles();
+  } else {
+    throw new Error("ensurePathologyProfiles non trovata in web/app.js: API cambiata, aggiornare il benchmark");
+  }
   const symptomDf = computeSymptomDf(normalized);
 
   const phraseAliases = (ctx.SYMPTOM_PHRASE_ALIASES ?? []).map(([rx, repl]) => ({
