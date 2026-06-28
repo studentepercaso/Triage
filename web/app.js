@@ -939,6 +939,52 @@ const SYMPTOM_TOKEN_ALIASES = new Map([
   ["convulsione", "convulsioni"],
   ["polidpsia", "polidipsia"],
   ["poliurua", "poliuria"],
+  // Sintomi osservabili dal proprietario mancanti dal vocabolario: recuperano profili con
+  // SEGNI_CLINICI ma 0 token estratti (gap estrazione, 2026-06-28). Forme di superficie -> canonico.
+  ["cieco", "cecita"],
+  ["cieca", "cecita"],
+  ["ciechi", "cecita"],
+  ["cieche", "cecita"],
+  ["cecita", "cecita"],
+  ["nodulo", "nodulo"],
+  ["noduli", "nodulo"],
+  ["nodulare", "nodulo"],
+  ["nodulari", "nodulo"],
+  ["emorragia", "emorragia"],
+  ["emorragie", "emorragia"],
+  ["emorragico", "emorragia"],
+  ["emorragica", "emorragia"],
+  ["sanguinamento", "emorragia"],
+  ["secrezione", "scolo"],
+  ["secrezioni", "scolo"],
+  ["scolo", "scolo"],
+  ["scoli", "scolo"],
+  // Sintomi comportamentali (cluster malattie comportamentali: aggressione, ansia, marcatura).
+  ["ansia", "ansia"],
+  ["ansioso", "ansia"],
+  ["ansiosa", "ansia"],
+  ["ansiosi", "ansia"],
+  ["ansiose", "ansia"],
+  ["aggressivita", "aggressivita"],
+  ["aggressivo", "aggressivita"],
+  ["aggressiva", "aggressivita"],
+  ["aggressivi", "aggressivita"],
+  ["aggressive", "aggressivita"],
+  ["aggressione", "aggressivita"],
+  ["marcatura", "marcatura"],
+  ["marcature", "marcatura"],
+  // Sintomi neuro/urinari osservabili dal proprietario (mielopatia, uretere ectopico, idrocefalo, Shaker).
+  ["incontinenza", "incontinenza"],
+  ["incontinente", "incontinenza"],
+  ["incontinenti", "incontinenza"],
+  ["collasso", "collasso"],
+  ["collassato", "collasso"],
+  ["collassata", "collasso"],
+  ["collassati", "collasso"],
+  ["tremore", "tremori"],
+  ["tremori", "tremori"],
+  ["tremante", "tremori"],
+  ["tremolante", "tremori"],
 ]);
 
 const SYMPTOM_NEGATION_CUES = new Set([
@@ -1726,6 +1772,9 @@ function isGenericTriageToken(token) {
   if (TRIAGE_BAD_QUESTION_TOKENS.has(t)) return true;
   if (SYMPTOM_TOKEN_STOPWORDS.has(t)) return true;
   if (/^\d+$/.test(t)) return true;
+  // i sintomi forti standalone (es. dolore, debolezza) restano validi anche se figurano
+  // tra le ancore di bigramma: vanno valutati prima dello short-circuit anchor.
+  if (TRIAGE_STRONG_SINGLE_TOKENS.has(t)) return false;
   // non chiedere ancore vaghe come singolo token (meglio bigrammi)
   if (SYMPTOM_BIGRAM_ANCHORS.has(t)) return true;
   return false;
@@ -1815,7 +1864,11 @@ function isSearchBlockedTitle(name) {
 function isTriageExcludedEntry(entry) {
   if (!entry) return true;
   if (entry?.raw?.escludi_da_triage === true) return true;
-  if ((entry?.kind ?? "").toString().toLowerCase() === "farmaco") return true;
+  // procedure e lab_test appartengono all'asse degli esami discriminanti, non ai candidati
+  // di diagnosi differenziale: vanno esclusi dai candidati triage in modo esplicito (invariante,
+  // non per semplice assenza di sintomi nel testo).
+  const kind = (entry?.kind ?? "").toString().toLowerCase();
+  if (kind === "farmaco" || kind === "procedure" || kind === "lab_test") return true;
   return false;
 }
 
@@ -4098,7 +4151,8 @@ function pickNextQuestion(candidateEntries, askedSet, probabilityByIdx = null) {
   if (n < 2) return null;
 
   // Evita domande con rami troppo piccoli, ma conserva anche sintomi rarissimi ma potenzialmente molto discriminativi.
-  const minSide = Math.max(2, Math.round(n * 0.02));
+  // A pochi candidati (n<=6) basta 1 per lato, altrimenti la domanda non potrebbe MAI essere proposta (zona morta a n=3).
+  const minSide = n <= 6 ? 1 : Math.max(2, Math.round(n * 0.02));
   const minBranchMass = 0.02;
 
   const baseProb = new Map();
@@ -4174,10 +4228,9 @@ function pickNextQuestion(candidateEntries, askedSet, probabilityByIdx = null) {
   const phraseDfMap = state.symptomPhraseDf ?? new Map();
   const candidates = [];
   for (const item of counts.values()) {
-    const yesCount = item.count;
-    const noCount = n - yesCount;
-    if (yesCount < minSide || yesCount >= n) continue;
-    if (noCount < minSide) continue;
+    // item.count e un limite superiore lasco (membership in profilo/tokenSet): il conteggio REALE del
+    // ramo "si" usa la partizione stretta hasInteractiveQuestion. Pre-filtro sicuro: strict <= item.count.
+    if (item.count < minSide) continue;
 
     const yesWeights = [];
     const noWeights = [];
@@ -4187,6 +4240,11 @@ function pickNextQuestion(candidateEntries, askedSet, probabilityByIdx = null) {
       if (hasInteractiveQuestion(entry, question)) yesWeights.push(p);
       else noWeights.push(p);
     }
+    const yesCount = yesWeights.length;
+    const noCount = noWeights.length;
+    if (yesCount < minSide || yesCount >= n) continue;
+    if (noCount < minSide) continue;
+
     const totalMass = yesWeights.reduce((a, b) => a + b, 0) + noWeights.reduce((a, b) => a + b, 0);
     if (!totalMass) continue;
     const pYes = yesWeights.reduce((a, b) => a + b, 0) / totalMass;
