@@ -161,7 +161,7 @@ Caratteristiche principali della UI aggiornata:
 - Modalita `Solo aggiornamenti` compatibile con:
   - sezione classica `AGGIORNAMENTI_UE`
   - integrazione inline (`[AGGIORNAMENTI_UE_INLINE]`)
-- Modalita interattiva (beta): selezione specie/eta/sesso + sintomo iniziale, domande successive su sintomi correlati, punteggio di confidenza per candidato, prior clinico euristico da incidenza/prevalenza e suggerimento esami per ridurre i candidati.
+- Modalita interattiva (beta): selezione specie/eta/sesso + sintomo iniziale, domande successive su sintomi correlati, punteggio di confidenza per candidato, prior clinico euristico da incidenza/prevalenza e suggerimento esami per ridurre i candidati. Candidati limitati alle sole malattie (esclusi farmaci, procedure, lab_test e capitoli d'urgenza `[EM]`). Aggiornamento motore 2026-06-28: benchmark top-1 55.0% -> 68.3%, top-3 77.5% -> 95.0% (vedi `DOCUMENTAZIONE_COMPLETA.md`).
 - Riepilogo risultati live (`resultsSummary`) e reset rapido filtri.
 - Scorciatoie tastiera: `/` oppure `Ctrl+K` per focus sulla ricerca.
 - Dataset UI fisso: `veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_farmaci_it_repair_full_linee_guida_web.json`

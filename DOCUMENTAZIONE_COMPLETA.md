@@ -50,6 +50,19 @@ Sistema di raccolta **casi clinici chiusi** per costruire statistiche reali, int
 - **Statistiche** [genera_statistiche_casi.py](genera_statistiche_casi.py): genera `triage_diagnosis_performance.json` (accuracy top1/5/10 per specie/qualità + confusioni), `triage_statistical_priors.json` (P(diagnosi|segnalamento) pesata per qualità) e `triage_symptom_likelihoods.json` (P(sintomo|diagnosi)). Marca le stime con `affidabile` solo sopra `--min-sample`.
 - Soglie indicative: ~500 casi prime stime, 2.000-5.000 ranking utile, 10.000+ calibrazione per sottogruppi. L'uso dei prior nel ranking (Sprint 6) va attivato **solo** con dati sufficienti.
 
+### Miglioramenti motore triage 2026-06-28
+
+Interventi su `web/app.js` (+ mirror `mobile-shell/www/app.js`), ognuno misurato e tenuto solo se neutro-o-migliore (branch `migliora-triage-estrazione`):
+
+- **Sintomi forti riabilitati**: `isGenericTriageToken` non scarta più `dolore`, `debolezza` (+31 `TRIAGE_STRONG_SINGLE_TOKENS`) come generici prima del check actionable.
+- **Type-gate triage esplicito**: `isTriageExcludedEntry` esclude `kind ∈ {farmaco, procedure, lab_test}` (invariante, non più per sola assenza di sintomi) e i **capitoli `[EM]`** (reference d'urgenza, non candidati di diagnosi differenziale; l'emergenza resta gestita dai red-flag UI).
+- **Fix selezione domande**: risolta la zona morta a 3 candidati (`minSide = n<=6 ? 1 : …`); il conteggio del ramo "sì" usa la partizione reale `hasInteractiveQuestion`, non il limite lasco `item.count`.
+- **Espansione ontologia sintomi** (`SYMPTOM_TOKEN_ALIASES`): aggiunti sintomi osservabili dal proprietario mancanti — fisici (`cecità`, `nodulo`, `emorragia`, `scolo`), comportamentali (`ansia`, `aggressività`, `marcatura`), neuro/urinari (`incontinenza`, `collasso`, `tremori`).
+
+Risultati cumulativi (nessuna regressione sui casi reali): profili patologia con segnale **566 → 634**; gap estrazione (malattie con `SEGNI_CLINICI` ma 0 token) **112 → 44**; benchmark 120 **top-1 55.0% → 68.3%, top-3 77.5% → 95.0%**; suite reali 30/30/50 = **25/27/49** top-1 (match top-10 100%); E2E UI 13/13. Dettaglio in `REPORT_MIGLIORAMENTI_TRIAGE_20260628.md`.
+
+Esperimenti scartati (misurati e reverted): tuning likelihood differenziale (famiglia pesi `BAYES_PROFILE_PRIOR`, già nota neutra/peggiore) e collasso dei bigrammi "due sintomi forti adiacenti" (uccide coppie cliniche reali come `poliuria_polidipsia`).
+
 ## File canonici da usare
 
 Usa questi file come riferimento operativo:
@@ -347,7 +360,7 @@ Il triage e una modalita guidata, non un motore diagnostico definitivo.
 ### Logica di alto livello
 
 1. normalizza testi e sinonimi dei sintomi;
-2. filtra i candidati per segnalamento e sintomo iniziale;
+2. filtra i candidati per segnalamento e sintomo iniziale, escludendo le voci non-diagnostiche (`isTriageExcludedEntry`: farmaci, procedure, lab_test e capitoli `[EM]`);
 3. assegna un punteggio basato su presenza/assenza dei sintomi, distintivita e prior clinico euristico;
 4. converte i punteggi in probabilita relative;
 5. seleziona la domanda successiva con miglior capacita di separare i candidati;
@@ -382,8 +395,9 @@ In `web/app.js` le aree chiave sono:
 ### Limiti noti del triage
 
 - il `top-1` non va interpretato come diagnosi confermata;
-- il ranking finale e meno affidabile su quadri molto aspecifici;
-- il layer di normalizzazione sintomi contiene ancora alcuni alias da rifinire;
+- il ranking finale e meno affidabile su quadri molto aspecifici (es. "debolezza + vomito"): patologie esotiche con lunghi elenchi di sintomi possono scavalcare quelle comuni; serve un prior di prevalenza/normalizzazione per copertura, non ancora implementato (richiede dati epidemiologici);
+- il layer di normalizzazione sintomi e stato esteso (2026-06-28) ma **restano ~44 profili "gap estrazione"** con `SEGNI_CLINICI` non mappati al vocabolario (casi difficili: anatomia dentale, blocchi ECG, reperti di laboratorio); recuperabili con espansione mirata del vocabolario;
+- i **241 capitoli `[EM]`** non hanno sintomi strutturati: sono reference d'urgenza, raggiungibili via ricerca ma esclusi dai candidati triage;
 - la qualita del ranking dipende molto dalla copertura della voce clinica e dei profili estratti.
 
 ## Esami discriminanti
@@ -458,6 +472,17 @@ node .\benchmark_triage_stabile_120.js `
   --cases-out .\benchmark_triage_cases_stabile_120_prob_prior_20260313.json `
   --target 120
 ```
+
+### Invarianti motore triage (regressione)
+
+Test rapido che codifica i fix 2026-06-28 (esclusione farmaci/procedure/lab_test/`[EM]`, sintomi forti e ontologia estesa, copertura profili) cosi' non regrediscono silenziosamente:
+
+```powershell
+npm run test:triage:invarianti
+# oppure: node .\test_triage_invarianti.js
+```
+
+Exit 0 se tutti gli invarianti passano. Soglie di guardia: profili disease con segnale >= 620 (attuale 634), gap-estrazione non-`[EM]` <= 60 (attuale 44).
 
 ### Audit campionario del 10%
 

@@ -43,6 +43,11 @@ Nota server:
   - output differenziali (top-5/top-10) + esami utili a discriminare i candidati
   - chiusura caso strutturata e statistiche di accuratezza (vedi sopra)
   - segnalazione libera opzionale per ogni sezione (in coda al pannello "Chiudi caso")
+- **Motore triage 2026-06-28** (vedi `..\DOCUMENTAZIONE_COMPLETA.md` e `..\REPORT_MIGLIORAMENTI_TRIAGE_20260628.md`):
+  - candidati limitati alle sole malattie: esclusi esplicitamente farmaci, procedure, lab_test e capitoli d'urgenza `[EM]`;
+  - sintomi forti (`dolore`, `debolezza`) e nuovi termini osservabili dal proprietario (cecità, nodulo, emorragia, scolo, ansia, aggressività, marcatura, incontinenza, collasso, tremori) ora riconosciuti;
+  - fix selezione domande (niente più stallo a 3 candidati);
+  - risultato: benchmark top-1 55.0% → 68.3%, top-3 77.5% → 95.0%; suite reali 25/27/49 (top-10 100%).
 
 ## Dataset fisso
 
