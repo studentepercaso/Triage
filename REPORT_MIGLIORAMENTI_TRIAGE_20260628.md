@@ -16,6 +16,8 @@ Implementazione dei fix dal piano `REPORT_VERIFICA_FONTI_FLUSSI_DB_20260628.md`.
    - **Neuro/urinari** (batch 3): `incontinenza` (incontinente/-i), `collasso` (collassato/-a/-i), `tremori` (tremore/tremante/tremolante) — recuperano mielopatia degenerativa, uretere ectopico, idrocefalo, Sindrome di Shaker.
    - Esclusi di proposito i segni solo-clinici non osservabili dal proprietario (anemia, uveite, tachicardia, ipertensione, ipotensione) → restano correttamente fuori dal triage interattivo.
 
+5. **Esclusione capitoli [EM] dal triage** — `isTriageExcludedEntry` esclude le entry il cui nome inizia con `[EM]` (medicina d'urgenza). Sono contenuto reference narrativo, non candidati di diagnosi differenziale; l'emergenza è gestita dai red-flag UI dedicati. Risolve casi reali in cui un capitolo [EM] scavalcava la diagnosi vera (es. C23 Borreliosi: "[EM] Malattie fungine" era #1 → ora Borreliosi #1). Fix collegato al benchmark: `benchmark_triage_stabile_120.js` ora filtra `isTriageExcludedEntry` anche nella selezione dei casi target (un'entry esclusa non può essere la risposta attesa → testarla era un caso impossibile).
+
 **NON modificato di proposito**: likelihood dei token "differential" (app.js:3794/3834). È famiglia "pesi `BAYES_PROFILE_PRIOR`", per cui il tuning è già risultato neutro/peggiore (6 ipotesi, verifica precedente). Lasciato invariato — basso valore atteso, rischio regressione.
 
 ## Risultati misurati (cumulativi)
@@ -27,11 +29,12 @@ Implementazione dei fix dal piano `REPORT_VERIFICA_FONTI_FLUSSI_DB_20260628.md`.
 | + fix zona morta n=3 | 589 | 89 | 61.7% | 86.7% |
 | + ontologia fisica | 609 | 69 | 65.0% | 90.0% |
 | + ontologia comportamentale | 625 | 53 | 66.7% | 92.5% |
-| + ontologia neuro/urinaria (batch 3) | **634** | **44** | **66.7%** | **93.3%** |
+| + ontologia neuro/urinaria (batch 3) | 634 | 44 | 66.7% | 93.3% |
+| + esclusione [EM] dal triage | 634 | 44 | **68.3%** | **95.0%** |
 
-**Suite triage (invariate, nessuna regressione):** 30 reali top-1 24/30, 30 addizionali 27/30, 50 case reports 49/50, match top-10 100% su tutte. **E2E UI 13/13 PASS.**
+**Suite triage:** 30 reali top-1 **25/30** (era 24, +1 da esclusione [EM]: C23 Borreliosi), 30 addizionali 27/30, 50 case reports 49/50, match top-10 100% su tutte. **E2E UI 13/13 PASS.**
 
-Guadagno netto: **+68 profili** discriminanti, **gap estrazione da 112 a 44** (-61%), **+11.7pp top-1 / +15.8pp top-3** sul benchmark, senza alcuna regressione sui casi reali.
+Guadagno netto: **+68 profili** discriminanti, **gap estrazione da 112 a 44** (-61%), **benchmark top-1 55.0%→68.3% (+13.3pp), top-3 77.5%→95.0% (+17.5pp)**, 30-reali 24→25, senza alcuna regressione.
 
 ## Stato e prossimi passi
 

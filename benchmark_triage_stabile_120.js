@@ -157,6 +157,8 @@ function buildStableCases(h, normalized, target) {
   const pool = buildNegativePool(h, normalized);
   const base = normalized
     .filter((entry) => (entry.kind ?? "").toString().toLowerCase() === "disease")
+    // un'entry esclusa dal triage non puo mai essere la risposta attesa: non va usata come caso target.
+    .filter((entry) => !(typeof h.isTriageExcludedEntry === "function" && h.isTriageExcludedEntry(entry)))
     .filter((entry) => (entry.pathologyProfile?.cardinalSymptoms?.length ?? 0) > 0 || (entry.pathologyProfile?.secondarySymptoms?.length ?? 0) > 1)
     .sort((a, b) => (a.name ?? "").localeCompare(b.name ?? ""));
 

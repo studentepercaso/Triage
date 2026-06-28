@@ -1869,6 +1869,9 @@ function isTriageExcludedEntry(entry) {
   // non per semplice assenza di sintomi nel testo).
   const kind = (entry?.kind ?? "").toString().toLowerCase();
   if (kind === "farmaco" || kind === "procedure" || kind === "lab_test") return true;
+  // I capitoli [EM] (medicina d'urgenza) sono contenuto reference narrativo, non candidati di
+  // diagnosi differenziale: escluderli dal triage (l'emergenza e gestita dai red-flag UI dedicati).
+  if (/^\[EM\]/.test((entry?.name ?? entry?.raw?.nome ?? "").toString().trim())) return true;
   return false;
 }
 
