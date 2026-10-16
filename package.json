@@ -9,6 +9,8 @@
     "test:mobile:smoke": "node ./scripts/test_mobile_smoke.mjs",
     "test:e2e": "node ./test_e2e_ui.mjs",
     "test:triage:invarianti": "node ./test_triage_invarianti.js",
+    "test:triage:regressioni-cliniche": "node ./test_triage_regressioni_cliniche.js",
+    "test:ux:invarianti": "node ./test_ux_invarianti.mjs",
     "mobile:add:android": "npx cap add android",
     "mobile:add:ios": "npx cap add ios",
     "mobile:open:android": "npx cap open android",

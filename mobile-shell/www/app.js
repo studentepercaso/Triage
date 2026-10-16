@@ -3368,6 +3368,45 @@ function formatSectionHtml(text, query, sectionName = "") {
     .join("");
 }
 
+function safeExternalSourceUrl(value) {
+  const raw = (value ?? "").toString().trim();
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function formatExternalSourcesHtml(entry, query) {
+  const references = Array.isArray(entry?.raw?.fonti_esterne) ? entry.raw.fonti_esterne : [];
+  if (!references.length) return "";
+  const catalog = new Map((state.db?.fonti_catalogo ?? []).map((source) => [source?.id, source]));
+
+  const rows = references.map((reference) => {
+    const canonical = catalog.get(reference?.fonte_id) || {};
+    const title = canonical.titolo || reference?.titolo || reference?.fonte_id || "Fonte senza titolo";
+    const url =
+      safeExternalSourceUrl(canonical.canonical_url) ||
+      safeExternalSourceUrl(reference?.url) ||
+      safeExternalSourceUrl(canonical.url);
+    const metadata = [];
+    const year = canonical.anno || reference?.anno;
+    const category = canonical.categoria || reference?.categoria;
+    const pages = Array.isArray(reference?.pagine) ? reference.pagine.filter((page) => page !== "") : [];
+    if (year) metadata.push(String(year));
+    if (category) metadata.push(String(category));
+    if (pages.length) metadata.push(`pagine ${pages.join(", ")}`);
+    const titleHtml = url
+      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${highlight(title, query)}<span class="sr-only"> (apre in una nuova scheda)</span></a>`
+      : `<span>${highlight(title, query)}</span>`;
+    return `<li>${titleHtml}${metadata.length ? `<div class="external-source__meta">${escapeHtml(metadata.join(" · "))}</div>` : ""}</li>`;
+  });
+
+  return `<p class="external-sources__notice">Riferimenti associati alla voce; non equivalgono a citazioni puntuali di ogni affermazione.</p><ul class="external-sources">${rows.join("")}</ul>`;
+}
+
 // ── Cross-link: trasforma nomi di voci in link navigabili ──
 const CROSSLINK_SECTION_KEYS = new Set([
   "VEDERE_ANCHE", "SEE_ALSO", "DIAGNOSI_DIFFERENZIALE", "DIFFERENTIAL DIAGNOSIS",
@@ -4618,11 +4657,21 @@ function ensureResultsDelegation(list) {
   // Un solo listener delegato sul contenitore invece di N listener per riga.
   if (list.__delegated) return;
   list.__delegated = true;
-  list.addEventListener("click", (e) => {
-    const row = e.target.closest(".result");
+  const activateRow = (row, options = {}) => {
     if (!row || row.dataset.idx == null) return;
     const idx = Number(row.dataset.idx);
-    if (Number.isFinite(idx)) selectEntry(idx);
+    if (Number.isFinite(idx)) selectEntry(idx, options);
+  };
+  list.addEventListener("click", (e) => {
+    const row = e.target.closest(".result");
+    activateRow(row, { focusResult: true, revealDetail: true });
+  });
+  list.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = e.target.closest(".result[data-idx]");
+    if (!row) return;
+    e.preventDefault();
+    activateRow(row, { focusResult: true, revealDetail: true });
   });
 }
 
@@ -4632,7 +4681,9 @@ function renderResults(results) {
   ensureResultsDelegation(list);
 
   if (!results.length) {
-    list.innerHTML = `<div class="result"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare query o modalità</div></div>`;
+    list.innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare query o modalità</div></div>`;
+    $("queryInput")?.removeAttribute("aria-activedescendant");
+    $("queryInput")?.setAttribute("aria-expanded", "false");
     return;
   }
 
@@ -4656,7 +4707,7 @@ function renderResults(results) {
     }
 
     parts.push(
-      `<div class="result result--enter${activeCls}" data-idx="${entry.idx}" style="--stagger:${stagger}ms">` +
+      `<div class="result result--enter${activeCls}" id="result-option-${entry.idx}" role="option" tabindex="0" aria-selected="${state.activeIndex === entry.idx}" data-idx="${entry.idx}" style="--stagger:${stagger}ms">` +
         `<div class="result__title">${highlight(displayName || "N/D", state.query)}</div>` +
         `<div class="result__meta">${metaBits.join(" ")}</div>` +
         `<div class="result__snippet">${highlight(snippet || "", state.query)}</div>` +
@@ -4664,6 +4715,15 @@ function renderResults(results) {
     );
   });
   list.innerHTML = parts.join("");
+  const queryInput = $("queryInput");
+  if (queryInput) {
+    queryInput.setAttribute("aria-expanded", "true");
+    if (state.activeIndex != null && results.some((r) => r.entry.idx === state.activeIndex)) {
+      queryInput.setAttribute("aria-activedescendant", `result-option-${state.activeIndex}`);
+    } else {
+      queryInput.removeAttribute("aria-activedescendant");
+    }
+  }
 }
 
 function renderDetail(entry, queryLower) {
@@ -4720,6 +4780,9 @@ function renderDetail(entry, queryLower) {
   let renderedSectionCount = 0;
   for (const [name, content] of sectionEntries) {
     let sectionHtml = formatSectionHtml((content ?? "").toString(), query, name);
+    if (sectionNameNormalized(name) === "FONTI_ESTERNE") {
+      sectionHtml = formatExternalSourcesHtml(entry, query) || sectionHtml;
+    }
     if (!sectionHtml) continue;
     // Cross-link: trasforma nomi di voci in link navigabili
     sectionHtml = linkifyCrossReferences(sectionHtml, name);
@@ -5341,6 +5404,8 @@ function computeConfidenceFromProbability(probabilityPct) {
 function stopInteractive(message = "Inserisci specie, età, sesso e un sintomo principale, poi premi Avvia.", resetInput = false) {
   const hadActive = !!state.interactive?.active;
   setTriageActiveChrome(false);
+  const symptomInput = $("triageSymptom");
+  if (symptomInput) delete symptomInput.dataset.redFlag;
   const finalCaseId = hadActive ? ensureTriageFeedbackCaseId(false) : "";
   const finalSnapshot = hadActive ? collectTriageSnapshot() : null;
   const finalTopCandidates = hadActive ? getTopCandidatesSnapshot(5) : [];
@@ -5411,6 +5476,7 @@ function stopInteractive(message = "Inserisci specie, età, sesso e un sintomo p
   if (t) t.textContent = "-";
   $("triageStatus").textContent = message;
   $("triageSummaryMeta").textContent = "Inserisci un sintomo, poi rispondi alle domande";
+  renderTriageRedFlags([]);
 
   if (hadActive && finalCaseId && state.activePatientId) {
     void persistCurrentTriageCase("stopped", {
@@ -5429,6 +5495,9 @@ function renderInteractiveResults(entries) {
   state.interactive.logScoreByIdx = scored.rawByIdx;
 
   state.lastResults = results;
+  if (results.length && !results.some((r) => r.entry.idx === state.activeIndex)) {
+    state.activeIndex = results[0].entry.idx;
+  }
   renderResults(results);
   renderTriageRedFlags(results);
 
@@ -5443,8 +5512,6 @@ function renderInteractiveResults(entries) {
     return;
   }
 
-  const stillPresent = results.some((r) => r.entry.idx === state.activeIndex);
-  if (!stillPresent) state.activeIndex = results[0].entry.idx;
   const selected = state.entryByIdx.get(state.activeIndex);
   renderDetail(selected, "");
   $("copyMdBtn").disabled = !selected;
@@ -5696,8 +5763,8 @@ function refreshInteractiveFlow() {
 
 function setTriageActiveChrome(active) {
   // UI pulita: a triage avviato togli il rumore (chip emergenze + dettagli aperti).
-  const chips = $("emergencyChips");
-  if (chips) chips.hidden = !!active;
+  const shortcuts = document.querySelector(".emergency-shortcuts");
+  if (shortcuts) shortcuts.hidden = !!active;
   const adv = $("triageAdvanced");
   if (active && adv) adv.open = false;
   const hero = document.querySelector(".triage-hero");
@@ -5805,7 +5872,7 @@ function startInteractive() {
   } else {
     setTriagePatientStatus("Triage avviato. Apri la scheda «Vuoi salvare il paziente?» per anagrafica e follow-up.", "success");
   }
-  showTriageSavePatientCard(true);
+  showTriageSavePatientCard(!patient);
   setTriageActiveChrome(true);
   refreshInteractiveFlow();
 }
@@ -5921,13 +5988,27 @@ async function copyToClipboard(text) {
   await navigator.clipboard.writeText(text);
 }
 
-function selectEntry(idx) {
+function selectEntry(idx, options = {}) {
   ensurePathologyProfiles();
   state.activeIndex = idx;
   const entry = state.normalized.find((e) => e.idx === idx);
   renderResults(state.lastResults ?? []);
   renderDetail(entry, (state.query ?? "").trim().toLowerCase());
   $("copyMdBtn").disabled = !entry;
+
+  if (options.focusResult || options.revealDetail) {
+    setTimeout(() => {
+      const mobile = window.matchMedia?.("(max-width: 900px)")?.matches === true;
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+      if (options.revealDetail && mobile) {
+        const panel = document.querySelector(".panel-detail");
+        panel?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        $("detailTitle")?.focus({ preventScroll: true });
+      } else if (options.focusResult) {
+        $("resultsList")?.querySelector(`[data-idx="${idx}"]`)?.focus({ preventScroll: true });
+      }
+    }, 0);
+  }
 }
 
 function getSectionKeyForSearch(sectionUiValue) {
@@ -6065,12 +6146,13 @@ function loadLocalJsonArray(key) {
 }
 
 function saveLocalJsonArray(key, items, maxRecords = 5000) {
-  if (!localStoreEnabled()) return;
+  if (!localStoreEnabled()) return false;
   const safe = Array.isArray(items) ? items.slice(-Math.max(1, maxRecords)) : [];
   try {
     localStorage.setItem(key, JSON.stringify(safe));
+    return true;
   } catch {
-    // ignore storage errors
+    return false;
   }
 }
 
@@ -6087,7 +6169,7 @@ function loadPatientsLocal() {
 }
 
 function savePatientsLocal(items) {
-  saveLocalJsonArray(TRIAGE_PATIENTS_LOCAL_KEY, items, TRIAGE_LOCAL_PATIENTS_MAX);
+  return saveLocalJsonArray(TRIAGE_PATIENTS_LOCAL_KEY, items, TRIAGE_LOCAL_PATIENTS_MAX);
 }
 
 function loadCasesLocal() {
@@ -6095,7 +6177,7 @@ function loadCasesLocal() {
 }
 
 function saveCasesLocal(items) {
-  saveLocalJsonArray(TRIAGE_CASES_LOCAL_KEY, items, TRIAGE_LOCAL_CASES_MAX);
+  return saveLocalJsonArray(TRIAGE_CASES_LOCAL_KEY, items, TRIAGE_LOCAL_CASES_MAX);
 }
 
 function mergePatientRecordLocal(patientPayload) {
@@ -6113,7 +6195,9 @@ function mergePatientRecordLocal(patientPayload) {
   };
   if (idx >= 0) items[idx] = next;
   else items.push(next);
-  savePatientsLocal(sortByRecentIso(items));
+  if (!savePatientsLocal(sortByRecentIso(items))) {
+    throw new Error("Spazio locale non disponibile: il paziente non è stato salvato sul dispositivo.");
+  }
   return next;
 }
 
@@ -6176,7 +6260,9 @@ function mergeCaseRecordLocal(casePayload, nowIso = nowIsoString()) {
 
   if (idx >= 0) items[idx] = next;
   else items.push(next);
-  saveCasesLocal(sortByRecentIso(items));
+  if (!saveCasesLocal(sortByRecentIso(items))) {
+    throw new Error("Spazio locale non disponibile: il caso non è stato salvato sul dispositivo.");
+  }
   return next;
 }
 
@@ -6224,7 +6310,7 @@ function markCaseFeedbackLocal(caseId, feedbackTime = nowIsoString()) {
     next_feedback_due_at: isoPlusDaysClient(feedbackTime, intervalDays),
   };
   items[idx] = next;
-  saveCasesLocal(sortByRecentIso(items));
+  if (!saveCasesLocal(sortByRecentIso(items))) return null;
   return next;
 }
 
@@ -6242,8 +6328,9 @@ function saveTriageFeedbackItemsLocal(items) {
   const safe = Array.isArray(items) ? items.slice(-TRIAGE_FEEDBACK_MAX) : [];
   try {
     localStorage.setItem(TRIAGE_FEEDBACK_KEY, JSON.stringify(safe));
+    return true;
   } catch {
-    // ignore quota/storage errors
+    return false;
   }
 }
 
@@ -6446,7 +6533,11 @@ function renderActivePatientInfo() {
   const base = patient
     ? `${patient.name} (${patientSpeciesLabel(patient.species)}${patient.breed ? `, ${patient.breed}` : ""})`
     : "Nessun paziente selezionato";
-  if (hint) hint.textContent = patient ? `Paziente attivo: ${base}` : "";
+  if (hint) {
+    hint.textContent = patient
+      ? `Paziente attivo: ${base}. Specie, età, sesso, razza e peso sono riportati nel triage.`
+      : "Nessun paziente selezionato: il triage non verrà associato a una scheda.";
+  }
   if (summary) summary.textContent = patient ? base : "Nessun paziente selezionato";
 }
 
@@ -6501,6 +6592,29 @@ function ageValueForPatientForm(ageFromServer) {
     "tutte": "",
   };
   return labelToValue[a] || "";
+}
+
+function triageSizeFromWeight(weightKg) {
+  const kg = Number(String(weightKg ?? "").replace(",", "."));
+  if (!Number.isFinite(kg) || kg <= 0) return "all";
+  if (kg < 5) return "toy";
+  if (kg < 10) return "small";
+  if (kg < 25) return "medium";
+  if (kg < 45) return "large";
+  return "giant";
+}
+
+function syncPatientToTriageSignalment(patient) {
+  if (!patient) return;
+  const species = (patient.species ?? "").toString().toLowerCase();
+  const age = ageValueForPatientForm(patient.age);
+  const sex = sexValueForPatientForm(patient.sex);
+  if ($("triageSpecies")) $("triageSpecies").value = ["dog", "cat"].includes(species) ? species : "all";
+  if ($("triageAge")) $("triageAge").value = age || "all";
+  if ($("triageSex")) $("triageSex").value = sex || "all";
+  if ($("triageBreed")) $("triageBreed").value = (patient.breed ?? "").toString();
+  if ($("triageWeight")) $("triageWeight").value = (patient.weight_kg ?? "").toString();
+  if ($("triageSize")) $("triageSize").value = triageSizeFromWeight(patient.weight_kg);
 }
 
 function populatePatientForm(patient) {
@@ -6605,7 +6719,13 @@ async function upsertPatientOnServer(patientPayload) {
     }
     const payload = await res.json();
     const item = payload?.item || null;
-    if (item) mergePatientRecordLocal(item);
+    if (item) {
+      try {
+        mergePatientRecordLocal(item);
+      } catch (storageErr) {
+        console.warn("Paziente salvato sul server, ma non nella cache locale:", storageErr?.message || storageErr);
+      }
+    }
     return item;
   } catch (err) {
     // NON mascherare il fallimento: distingui errore server (app) da rete (offline)
@@ -6694,7 +6814,13 @@ async function upsertPatientCaseOnServer(casePayload) {
     }
     const payload = await res.json();
     const item = payload?.item || null;
-    if (item) mergeCaseRecordLocal(item, item.updated_at || nowIsoString());
+    if (item) {
+      try {
+        mergeCaseRecordLocal(item, item.updated_at || nowIsoString());
+      } catch (storageErr) {
+        console.warn("Caso salvato sul server, ma non nella cache locale:", storageErr?.message || storageErr);
+      }
+    }
     return item;
   } catch (err) {
     // NON mascherare il fallimento: distingui errore server (app) da rete (offline)
@@ -6854,11 +6980,18 @@ async function refreshPatientsAndDashboard(opts = {}) {
 
     let desired = (state.activePatientId || readLocalValue(TRIAGE_ACTIVE_PATIENT_KEY) || "").trim();
     if (desired && !getPatientById(desired)) desired = "";
-    if (!desired && state.patients.length) desired = (state.patients[0]?.patient_id ?? "").toString().trim();
     setActivePatientId(desired, true);
 
     renderPatientSelect();
-    if (syncForm) populatePatientForm(getActivePatient());
+    if (syncForm) {
+      const patient = getActivePatient();
+      if (patient) {
+        populatePatientForm(patient);
+        syncPatientToTriageSignalment(patient);
+      } else {
+        clearPatientForm();
+      }
+    }
     await refreshPatientCases({ silent: true });
     if (!silent) setTriagePatientStatus("Pazienti e dashboard aggiornati.", "success");
   } catch (err) {
@@ -6905,9 +7038,19 @@ async function persistCurrentTriageCase(reason = "update", override = {}) {
   if (!payload) return null;
   try {
     const item = await upsertPatientCaseOnServer(payload);
-    if (item?.case_id) {
+    if (item?.case_id && state.activePatientId === payload.patient_id) {
       setActiveCaseId(item.case_id, true);
-      await refreshPatientCases({ silent: true });
+      if (item.pending_sync) {
+        const current = Array.isArray(state.patientCases) ? state.patientCases : [];
+        const idx = current.findIndex((entry) => entry?.case_id === item.case_id);
+        if (idx >= 0) current[idx] = item;
+        else current.unshift(item);
+        state.patientCases = current;
+        renderPatientDashboard();
+        setTriagePatientStatus("Caso salvato solo sul dispositivo: sincronizzazione in attesa.", "warn");
+      } else {
+        await refreshPatientCases({ silent: true });
+      }
     }
     return item;
   } catch (err) {
@@ -7204,7 +7347,8 @@ function setClosureStatus(message, tone = "info") {
   const el = $("triageCloseStatus");
   if (!el) return;
   el.textContent = message || "";
-  el.className = "triage-feedback__status" + (tone ? ` triage-feedback__status--${tone}` : "");
+  el.className = "triage-feedback__status";
+  el.dataset.tone = tone === "ok" ? "success" : tone;
 }
 
 function weightBucketFromKg(value) {
@@ -7340,10 +7484,13 @@ function saveClosureLocal(record) {
     const arr = JSON.parse(localStorage.getItem(TRIAGE_CLOSURES_LOCAL_KEY) || "[]");
     arr.push({ ...record, _local_saved_at: new Date().toISOString() });
     localStorage.setItem(TRIAGE_CLOSURES_LOCAL_KEY, JSON.stringify(arr.slice(-2000)));
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
+
+let closureSubmissionPending = false;
 
 async function submitCaseClosure() {
   const record = buildCaseClosureRecord();
@@ -7360,15 +7507,27 @@ async function submitCaseClosure() {
     return;
   }
 
-  // offline / mobile: nessun server -> coda locale
-  if (!APP_RUNTIME.useServerApi) {
-    saveClosureLocal(record);
-    setClosureStatus("Caso chiuso e salvato in locale (modalita offline).", "ok");
-    resetClosureForm();
-    void renderTriageStats();
-    return;
+  if (closureSubmissionPending) return;
+  closureSubmissionPending = true;
+  const submitBtn = $("triageCloseCaseBtn");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-busy", "true");
   }
+
   try {
+    // offline / mobile: nessun server -> coda locale
+    if (!APP_RUNTIME.useServerApi) {
+      if (!saveClosureLocal(record)) {
+        setClosureStatus("Spazio locale non disponibile: il caso non è stato chiuso.", "warn");
+        return;
+      }
+      setClosureStatus("Caso chiuso e salvato in locale (modalità offline).", "ok");
+      resetClosureForm();
+      void renderTriageStats();
+      return;
+    }
+
     const res = await fetch(TRIAGE_CLOSURES_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -7389,8 +7548,18 @@ async function submitCaseClosure() {
     void renderTriageStats();
   } catch (err) {
     // non perdere il dato: salvataggio locale di emergenza, marcato per il flush al ritorno online
-    saveClosureLocal({ ...record, pending_sync: true });
-    setClosureStatus(`Server non raggiungibile: caso salvato in locale (${err && err.message}).`, "warn");
+    const savedLocally = saveClosureLocal({ ...record, pending_sync: true });
+    if (savedLocally) {
+      setClosureStatus(`Server non raggiungibile: caso salvato in locale (${err && err.message}).`, "warn");
+    } else {
+      setClosureStatus(`Salvataggio non riuscito: server e spazio locale non disponibili (${err && err.message}).`, "warn");
+    }
+  } finally {
+    closureSubmissionPending = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+    }
   }
 }
 
@@ -7422,17 +7591,22 @@ const TRIAGE_RED_FLAGS = [
   { re: /tossicos|avvelenam|intossicaz/i, label: "intossicazione" },
   { re: /ittero/i, label: "ittero" },
   { re: /colpo di calore|ipertermia|ipotermia/i, label: "alterazione termica" },
+  { re: /paralisi|paresi acuta|parapleg/i, label: "paralisi acuta" },
 ];
 
 function detectTriageRedFlags(results) {
   const it = state.interactive || {};
-  const hay = [it.firstSymptom || "", ...(Array.isArray(it.present) ? it.present : [])].join(" ").toLowerCase();
-  const labels = [];
+  const parsedInitial = parseClinicalSymptomInput(it.firstSymptom || "");
+  const hay = [
+    ...(parsedInitial.presentTokens || []),
+    ...(Array.isArray(it.present) ? it.present : []),
+  ].join(" ").toLowerCase();
+  const explicit = ($("triageSymptom")?.dataset?.redFlag ?? "").trim();
+  const labels = explicit ? [explicit] : [];
   for (const f of TRIAGE_RED_FLAGS) {
     if (f.re.test(hay)) labels.push(f.label);
   }
-  const emergency = (results || []).slice(0, 10).some((r) => (r?.entry?.name || "").includes("[EM]"));
-  return { labels: [...new Set(labels)], emergency };
+  return { labels: [...new Set(labels)], emergency: false };
 }
 
 function renderTriageRedFlags(results) {
@@ -7448,11 +7622,9 @@ function renderTriageRedFlags(results) {
   }
   el.hidden = false;
   el.innerHTML =
-    '<div style="border:1px solid #c0392b;background:#fdecea;color:#7b241c;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:.9rem">' +
     "<strong>⚠ Red flag</strong>: " +
     items.map(escapeHtml).join(", ") +
-    ". Valuta stabilizzazione e priorità d'urgenza prima del percorso diagnostico." +
-    "</div>";
+    ". Valuta stabilizzazione e priorità d'urgenza prima del percorso diagnostico.";
 }
 
 // ─── Dashboard statistiche casi (accuratezza top1/5/10) ─────────────────────
@@ -7751,7 +7923,10 @@ function validateTriageFeedback(form) {
   return "";
 }
 
+let triageFeedbackSubmissionPending = false;
+
 async function saveTriageFeedback(source = "manual") {
+  if (triageFeedbackSubmissionPending) return;
   const form = collectTriageFeedbackForm();
   if (isQuestionRelatedIssueType(form.issue_type) && !form.triage_question_text) {
     form.triage_question_text = currentQuestionLabel();
@@ -7765,38 +7940,61 @@ async function saveTriageFeedback(source = "manual") {
     return;
   }
 
-  const items = loadTriageFeedbackItemsLocal();
-  const record = {
-    feedback_id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    created_at: nowIsoString(),
-    source,
-    ...form,
-    triage_snapshot: collectTriageSnapshot(),
-  };
-  items.push(record);
-  saveTriageFeedbackItemsLocal(items);
+  triageFeedbackSubmissionPending = true;
+  const saveBtn = $("triageFbSaveBtn");
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.setAttribute("aria-busy", "true");
+  }
 
-  let savedOnServer = false;
   try {
-    await postTriageFeedbackToServer(record);
-    triageFeedbackServerOnline = true;
-    savedOnServer = true;
-  } catch (err) {
-    triageFeedbackServerOnline = false;
-  }
+    const items = loadTriageFeedbackItemsLocal();
+    const record = {
+      feedback_id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      created_at: nowIsoString(),
+      source,
+      ...form,
+      triage_snapshot: collectTriageSnapshot(),
+    };
+    items.push(record);
+    const savedLocally = saveTriageFeedbackItemsLocal(items);
 
-  markCaseFeedbackLocal(form.case_id, record.created_at);
+    let savedOnServer = false;
+    try {
+      const serverResult = await postTriageFeedbackToServer(record);
+      savedOnServer = serverResult?.ok === true && serverResult?.offline !== true;
+      triageFeedbackServerOnline = savedOnServer;
+    } catch (err) {
+      triageFeedbackServerOnline = false;
+    }
 
-  await refreshTriageFeedbackCounter();
-  await refreshPatientCases({ silent: true });
-  if (savedOnServer) {
-    setTriageFeedbackStatus("Feedback salvato su server (e anche in cache locale).", "success");
-  } else {
-    setTriageFeedbackStatus("Server feedback non raggiungibile: salvato solo in locale.", "warn");
+    if (!savedOnServer && !savedLocally) {
+      setTriageFeedbackStatus("Feedback non salvato: server e spazio locale non disponibili.", "warn");
+      updateTriageFeedbackFlow({ persistDraft: true });
+      return;
+    }
+
+    markCaseFeedbackLocal(form.case_id, record.created_at);
+
+    await refreshTriageFeedbackCounter();
+    await refreshPatientCases({ silent: true });
+    if (savedOnServer && savedLocally) {
+      setTriageFeedbackStatus("Feedback salvato su server e nella cache locale.", "success");
+    } else if (savedOnServer) {
+      setTriageFeedbackStatus("Feedback salvato sul server; cache locale non disponibile.", "success");
+    } else {
+      setTriageFeedbackStatus("Server feedback non raggiungibile: salvato solo in locale.", "warn");
+    }
+    resetTriageFeedbackForm({ keepVet: true, keepCaseId: true, keepContext: true });
+    clearTriageFeedbackDraft();
+    updateTriageFeedbackFlow({ persistDraft: true });
+  } finally {
+    triageFeedbackSubmissionPending = false;
+    if (saveBtn) {
+      saveBtn.removeAttribute("aria-busy");
+      updateTriageFeedbackFlow({ persistDraft: false });
+    }
   }
-  resetTriageFeedbackForm({ keepVet: true, keepCaseId: true, keepContext: true });
-  clearTriageFeedbackDraft();
-  updateTriageFeedbackFlow({ persistDraft: true });
 }
 
 async function exportTriageFeedback() {
@@ -8005,7 +8203,7 @@ function runSearch(opts = {}) {
     state.lastQueryNorm = "";
     renderResults([]);
     $("resultsCount").textContent = "0";
-    $("resultsList").innerHTML = `<div class="result"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Suggerimenti qui sopra, oppure premi Invio.</div></div>`;
+    $("resultsList").innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Suggerimenti qui sopra, oppure premi Invio.</div></div>`;
     $("detailTitle").textContent = "Seleziona un risultato";
     $("detailSubtitle").textContent = "-";
     $("detailBody").innerHTML = `<div class="empty"><div class="empty__title">Pronto</div><div class="empty__text">Scrivi nella barra di ricerca per iniziare.</div></div>`;
@@ -8187,11 +8385,13 @@ function runSearch(opts = {}) {
   }
 
   if (!limited.length) {
-    $("resultsList").innerHTML = `<div class="result"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare filtro (Opzioni) o usa una parola piu corta</div></div>`;
+    $("resultsList").innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare filtro (Opzioni) o usa una parola più corta</div></div>`;
+    $("queryInput")?.removeAttribute("aria-activedescendant");
   } else if (fallbackNote) {
     const list = $("resultsList");
     const note = document.createElement("div");
     note.className = "result";
+    note.setAttribute("role", "status");
     note.innerHTML = `<div class="result__meta">${escapeHtml(fallbackNote)}</div>`;
     list.prepend(note);
   }
@@ -8207,6 +8407,9 @@ function runSearch(opts = {}) {
 }
 
 async function loadDatabase(url) {
+  // Gli indici derivati appartengono al dataset corrente: un reload deve ricostruirli.
+  __pathologyProfilesBuilt = false;
+  state._crossLinkIndex = null;
   showLoading("Caricamento database...", "Parsing JSON e preparazione ricerca.");
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -8237,7 +8440,9 @@ async function loadDatabase(url) {
     const updatesCount = normalized.filter((x) => x.hasUpdates).length;
     setResultsSummary(`Voci: ${normalized.length} | Con aggiornamenti: ${updatesCount}`);
     $("resultsCount").textContent = "0";
-    $("resultsList").innerHTML = `<div class="result"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Digita nella barra di ricerca: i risultati si aggiornano automaticamente.</div></div>`;
+    $("resultsList").innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Digita nella barra di ricerca: i risultati si aggiornano automaticamente.</div></div>`;
+    $("queryInput")?.removeAttribute("aria-activedescendant");
+    $("queryInput")?.setAttribute("aria-expanded", "false");
     $("detailTitle").textContent = "Seleziona un risultato";
     $("detailSubtitle").textContent = "-";
     $("detailBody").innerHTML = `<div class="empty"><div class="empty__title">Pronto</div><div class="empty__text">Scrivi per cercare, oppure apri \"Opzioni\" per cambiare filtri.</div></div>`;
@@ -8271,6 +8476,14 @@ function updateFiltersSummary() {
   $("filtersSummaryMeta").textContent = parts.join(" | ") || "-";
 }
 
+function syncTypeChips(type = state.type || "all") {
+  document.querySelectorAll("#typeChips .type-chip").forEach((chip) => {
+    const active = chip.dataset.type === type;
+    chip.classList.toggle("type-chip--active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function syncUiToState() {
   state.datasetUrl = DEFAULT_DATASET_URL;
   if ($("datasetDisplay") && DEFAULT_DATASET_LABEL) $("datasetDisplay").textContent = DEFAULT_DATASET_LABEL;
@@ -8281,6 +8494,7 @@ function syncUiToState() {
   state.limit = parseInt($("limitSelect").value, 10) || 50;
   state.section = $("sectionSelect").value;
   $("sectionField").hidden = state.mode !== "section";
+  syncTypeChips(state.type);
   updateFiltersSummary();
 }
 
@@ -8291,6 +8505,7 @@ function resetFiltersToDefault() {
   $("autoSearchToggle").checked = true;
   $("queryInput").value = "";
   if ($("sectionSelect").options.length) $("sectionSelect").selectedIndex = 0;
+  syncTypeChips(DEFAULT_TYPE);
 }
 
 function installHandlers() {
@@ -8384,15 +8599,18 @@ function installHandlers() {
   if (patientSelect) {
     patientSelect.addEventListener("change", () => {
       const pid = (patientSelect.value ?? "").toString().trim();
+      const previousPatientId = state.activePatientId;
+      if (state.interactive?.active && pid !== previousPatientId) {
+        stopInteractive("Paziente cambiato: verifica il segnalamento e riavvia il triage.", false);
+      }
       setActivePatientId(pid, true);
       const patient = getActivePatient();
       if (patient) {
         populatePatientForm(patient);
-        if ($("triageSpecies")?.value === "all" && (patient.species === "dog" || patient.species === "cat")) {
-          $("triageSpecies").value = patient.species;
-        }
+        syncPatientToTriageSignalment(patient);
         setTriagePatientStatus(`Paziente attivo: ${patient.name}.`, "success");
       } else {
+        setActiveCaseId("", true);
         clearPatientForm();
         setTriagePatientStatus("Nessun paziente attivo.", "warn");
       }
@@ -8411,6 +8629,7 @@ function installHandlers() {
   const patientSaveBtn = $("triagePatientSaveBtn");
   if (patientSaveBtn) {
     patientSaveBtn.addEventListener("click", async () => {
+      if (patientSaveBtn.disabled) return;
       const selectedId = (($("triagePatientSelect")?.value ?? state.activePatientId) || "").toString().trim();
       const payload = collectPatientForm(selectedId);
       if (!payload.name) {
@@ -8418,25 +8637,41 @@ function installHandlers() {
         $("triagePatientName")?.focus();
         return;
       }
+      patientSaveBtn.disabled = true;
+      patientSaveBtn.setAttribute("aria-busy", "true");
+      setTriagePatientStatus("Salvataggio paziente in corso…", "info");
       try {
         const saved = await upsertPatientOnServer(payload);
         if (saved?.patient_id) {
           setActivePatientId(saved.patient_id, true);
           populatePatientForm(saved);
+          syncPatientToTriageSignalment(saved);
           const list = state.patients ?? [];
           const idx = list.findIndex((p) => (p?.patient_id ?? "").toString() === (saved.patient_id ?? "").toString());
           if (idx >= 0) list[idx] = saved;
           else list.unshift(saved);
           state.patients = list;
           renderPatientSelect();
-          await refreshPatientCases({ silent: true });
-          setTriagePatientStatus(`Paziente salvato: ${saved.name ?? "OK"}.`, "success");
-          void refreshPatientsAndDashboard({ silent: true, syncForm: false });
+          if (saved.pending_sync) {
+            state.patientCases = [];
+            state.duePatientCases = [];
+            renderPatientDashboard();
+            setTriagePatientStatus(`Paziente salvato solo sul dispositivo: sincronizzazione in attesa.`, "warn");
+          } else {
+            await refreshPatientCases({ silent: true });
+            setTriagePatientStatus(`Paziente salvato: ${saved.name ?? "OK"}.`, "success");
+            void refreshPatientsAndDashboard({ silent: true, syncForm: false });
+          }
+          showTriageSavePatientCard(false);
+          if (state.interactive?.active) void persistCurrentTriageCase("patient-linked");
         } else {
           setTriagePatientStatus("Paziente salvato, ma risposta server non valida.", "warn");
         }
       } catch (err) {
         setTriagePatientStatus(`Errore salvataggio paziente: ${err?.message || err}`, "warn");
+      } finally {
+        patientSaveBtn.disabled = false;
+        patientSaveBtn.removeAttribute("aria-busy");
       }
     });
   }
@@ -8444,6 +8679,9 @@ function installHandlers() {
   const patientNewBtn = $("triagePatientNewBtn");
   if (patientNewBtn) {
     patientNewBtn.addEventListener("click", () => {
+      if (state.interactive?.active) {
+        stopInteractive("Nuovo paziente: compila la scheda, verifica il segnalamento e riavvia il triage.", false);
+      }
       setActivePatientId("", true);
       setActiveCaseId("", true);
       clearPatientForm();
@@ -8654,14 +8892,58 @@ function installHandlers() {
   });
 
   const aboutModal = $("aboutModal");
+  const aboutDialog = aboutModal?.querySelector("[role='dialog']");
+  let aboutReturnFocus = null;
+
+  const closeAboutModal = () => {
+    if (!aboutModal || aboutModal.hidden) return;
+    aboutModal.hidden = true;
+    const target = aboutReturnFocus;
+    aboutReturnFocus = null;
+    if (target?.isConnected) target.focus();
+  };
+
   $("aboutBtn").addEventListener("click", () => {
+    aboutReturnFocus = document.activeElement;
     aboutModal.hidden = false;
+    setTimeout(() => {
+      const closeBtn = aboutModal.querySelector("button[data-close]");
+      (closeBtn || aboutDialog)?.focus();
+    }, 0);
   });
   aboutModal.addEventListener("click", (e) => {
     const target = e.target;
-    if (target?.dataset?.close) aboutModal.hidden = true;
+    if (target?.dataset?.close) closeAboutModal();
   });
   document.addEventListener("keydown", (e) => {
+    if (!aboutModal.hidden) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeAboutModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = [...aboutModal.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter((el) => !el.hidden && el.getClientRects().length > 0);
+        if (!focusable.length) {
+          e.preventDefault();
+          aboutDialog?.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+
     const tag = (e.target?.tagName || "").toLowerCase();
     const typingContext = tag === "input" || tag === "textarea" || e.target?.isContentEditable;
     const slashShortcut = e.key === "/" && !typingContext;
@@ -8669,12 +8951,11 @@ function installHandlers() {
 
     if (slashShortcut || commandShortcut) {
       e.preventDefault();
+      if ($("panelSearch")?.hidden) $("tabBtnSearch")?.click();
       $("queryInput").focus();
       $("queryInput").select();
       return;
     }
-
-    if (e.key === "Escape") aboutModal.hidden = true;
   });
 }
 
@@ -8765,4 +9046,8 @@ main().catch((e) => {
   const tabTriage = document.getElementById("tabBtnTriage");
   if (tabSearch) tabSearch.addEventListener("click", moveToSearch);
   if (tabTriage) tabTriage.addEventListener("click", moveToTriage);
+  document.addEventListener("vetapp:tabchange", (event) => {
+    if (event?.detail?.tab === "triage") moveToTriage();
+    else if (event?.detail?.tab === "search") moveToSearch();
+  });
 })();

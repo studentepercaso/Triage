@@ -5,9 +5,19 @@ import math
 import re
 import sys
 from collections import Counter, defaultdict
+from copy import deepcopy
 from dataclasses import dataclass, field
 from pathlib import Path
 from typing import Any, Dict, List, Optional, Tuple
+
+from bibliography_mapping import (
+    mapping_policy_declared as shared_mapping_policy_declared,
+    name_gate_ok as shared_name_gate_ok,
+    score_target_sections as shared_score_target_sections,
+    synchronize_entry_sources,
+    validate_mapping_policy as shared_validate_mapping_policy,
+    validate_unique_source_ids as shared_validate_unique_source_ids,
+)
 
 
 try:
@@ -405,15 +415,34 @@ class SourceDoc:
     # term -> set(pageNumber)
     term_pages: Dict[str, set[int]]
     url: str = ""
+    canonical_url: str = ""
+    doi: str = ""
+    pmid: str = ""
+    pmcid: str = ""
+    isbn: str = ""
     year: Optional[int] = None
     source_kind: str = "file"
     title_prefixes: List[str] = field(default_factory=list)
     exclude_title_prefixes: List[str] = field(default_factory=list)
     exclude_name_patterns: List[str] = field(default_factory=list)
+    exclude_name_prefixes_any: List[str] = field(default_factory=list)
     require_name_patterns_any: List[str] = field(default_factory=list)
+    require_name_prefixes_any: List[str] = field(default_factory=list)
     per_source_top: Optional[int] = None
     min_score: Optional[float] = None
     target_sections: List[str] = field(default_factory=list)
+    keywords: List[str] = field(default_factory=list)
+    weighted_terms: Dict[str, float] = field(default_factory=dict)
+    mapping_allowlist_entry_ids: List[str] = field(default_factory=list)
+    candidate_entry_ids: List[str] = field(default_factory=list)
+    allow_zero_mapping: bool = False
+    mapping_policy_declared: bool = False
+    integration_status: str = ""
+    mapping_status: str = ""
+    mapping_scope: str = ""
+    superseded_by_source_id: str = ""
+    supersedes_source_ids: List[str] = field(default_factory=list)
+    supersession_scope: str = ""
     notes: str = ""
     priority: str = ""
 
@@ -456,6 +485,17 @@ def unique_strings(values: List[str]) -> List[str]:
 
 
 def title_gate_ok_for_doc(doc: "SourceDoc", raw_name: str, name_tokens: set[str]) -> bool:
+    if doc.source_kind == "web":
+        return shared_name_gate_ok(
+            {
+                "require_name_patterns_any": doc.require_name_patterns_any,
+                "require_name_prefixes_any": doc.require_name_prefixes_any,
+                "exclude_name_patterns": doc.exclude_name_patterns,
+                "exclude_name_prefixes_any": doc.exclude_name_prefixes_any,
+                "title_prefixes": doc.title_prefixes,
+            },
+            raw_name,
+        )
     raw_name_norm = (raw_name or "").strip().lower()
     for pattern in (doc.exclude_name_patterns or []):
         if pattern and pattern in raw_name_norm:
@@ -476,6 +516,18 @@ def title_gate_ok_for_doc(doc: "SourceDoc", raw_name: str, name_tokens: set[str]
             if t.startswith(p):
                 return True
     return False
+
+
+def score_web_entry(doc: "SourceDoc", entry: Dict[str, Any]) -> Tuple[float, List[str]]:
+    """Usa esattamente lo scorer condiviso dalla bonifica Wave 1."""
+    if doc.source_kind != "web":
+        raise ValueError("score_web_entry accetta soltanto fonti web")
+    source = {
+        "target_sections": doc.target_sections,
+        "weighted_terms": doc.weighted_terms,
+        "keywords": doc.keywords,
+    }
+    return shared_score_target_sections(source, entry)
 
 
 def build_source_doc(
@@ -556,6 +608,7 @@ def build_web_source_docs(manifest_path: Path) -> List[SourceDoc]:
     else:
         items = []
 
+    shared_validate_unique_source_ids(items, context=f"manifest web {manifest_path}")
     docs: List[SourceDoc] = []
     for item in items:
         if not isinstance(item, dict):
@@ -566,7 +619,17 @@ def build_web_source_docs(manifest_path: Path) -> List[SourceDoc]:
 
         category = str(item.get("category") or item.get("categoria") or "generico").strip() or "generico"
         source_id = str(item.get("id") or "").strip() or slugify(title)
+        mapping_policy_declared = shared_mapping_policy_declared(item)
+        if mapping_policy_declared:
+            # Anche il generatore generale deve rifiutare manifest contraddittori:
+            # un'allowlist non e autorizzata se status/scope/zero policy non concordano.
+            shared_validate_mapping_policy(item)
         url = str(item.get("url") or "").strip()
+        canonical_url = str(item.get("canonical_url") or "").strip()
+        doi = str(item.get("doi") or "").strip()
+        pmid = str(item.get("pmid") or "").strip()
+        pmcid = str(item.get("pmcid") or "").strip()
+        isbn = str(item.get("isbn") or "").strip()
         year = parse_optional_int(item.get("year") or item.get("anno"))
         default_weight = parse_optional_float(item.get("default_weight")) or 7.0
         per_source_top = parse_optional_int(item.get("per_source_top"))
@@ -586,9 +649,19 @@ def build_web_source_docs(manifest_path: Path) -> List[SourceDoc]:
             for x in (item.get("exclude_name_patterns") or [])
             if str(x or "").strip()
         ]
+        exclude_name_prefixes_any = [
+            str(x).strip().lower()
+            for x in (item.get("exclude_name_prefixes_any") or [])
+            if str(x or "").strip()
+        ]
         require_name_patterns_any = [
             str(x).strip().lower()
             for x in (item.get("require_name_patterns_any") or item.get("include_name_patterns") or [])
+            if str(x or "").strip()
+        ]
+        require_name_prefixes_any = [
+            str(x).strip().lower()
+            for x in (item.get("require_name_prefixes_any") or [])
             if str(x or "").strip()
         ]
         target_sections = [
@@ -598,20 +671,35 @@ def build_web_source_docs(manifest_path: Path) -> List[SourceDoc]:
         ]
         notes = str(item.get("notes") or item.get("note") or "").strip()
         priority = str(item.get("priority") or item.get("priorita") or "").strip()
+        mapping_allowlist_entry_ids = unique_strings(item.get("mapping_allowlist_entry_ids") or [])
+        candidate_entry_ids = unique_strings(item.get("candidate_entry_ids") or [])
+        allow_zero_mapping = bool(item.get("allow_zero_mapping"))
+        integration_status = str(item.get("integration_status") or "").strip()
+        mapping_status = str(item.get("mapping_status") or "").strip()
+        mapping_scope = str(item.get("mapping_scope") or "").strip()
+        superseded_by_source_id = str(item.get("superseded_by_source_id") or "").strip()
+        supersedes_source_ids = unique_strings(item.get("supersedes_source_ids") or [])
+        supersession_scope = str(item.get("supersession_scope") or "").strip()
 
         weights: Dict[str, float] = {}
-        raw_keywords = item.get("keywords") or item.get("parole_chiave") or []
+        raw_keywords = [
+            str(raw).strip()
+            for raw in (item.get("keywords") or item.get("parole_chiave") or [])
+            if str(raw or "").strip()
+        ]
         for raw in raw_keywords:
             for term in tokenize_nostop(str(raw), min_len=3):
                 weights[term] = max(weights.get(term, 0.0), default_weight)
 
-        weighted_terms = item.get("weighted_terms") or item.get("termini_pesati") or {}
-        if isinstance(weighted_terms, dict):
-            for raw_term, raw_weight in weighted_terms.items():
+        raw_weighted_terms = item.get("weighted_terms") or item.get("termini_pesati") or {}
+        exact_weighted_terms: Dict[str, float] = {}
+        if isinstance(raw_weighted_terms, dict):
+            for raw_term, raw_weight in raw_weighted_terms.items():
                 term = str(raw_term or "").strip().lower()
                 if not term:
                     continue
                 weight = parse_optional_float(raw_weight) or default_weight
+                exact_weighted_terms[term] = weight
                 weights[term] = max(weights.get(term, 0.0), weight)
 
         if not weights:
@@ -627,15 +715,34 @@ def build_web_source_docs(manifest_path: Path) -> List[SourceDoc]:
                 weights=weights,
                 term_pages=defaultdict(set),
                 url=url,
+                canonical_url=canonical_url,
+                doi=doi,
+                pmid=pmid,
+                pmcid=pmcid,
+                isbn=isbn,
                 year=year,
                 source_kind="web",
                 title_prefixes=title_prefixes,
                 exclude_title_prefixes=exclude_title_prefixes,
                 exclude_name_patterns=exclude_name_patterns,
+                exclude_name_prefixes_any=exclude_name_prefixes_any,
                 require_name_patterns_any=require_name_patterns_any,
+                require_name_prefixes_any=require_name_prefixes_any,
                 per_source_top=per_source_top,
                 min_score=min_score,
                 target_sections=target_sections,
+                keywords=raw_keywords,
+                weighted_terms=exact_weighted_terms,
+                mapping_allowlist_entry_ids=mapping_allowlist_entry_ids,
+                candidate_entry_ids=candidate_entry_ids,
+                allow_zero_mapping=allow_zero_mapping,
+                mapping_policy_declared=mapping_policy_declared,
+                integration_status=integration_status,
+                mapping_status=mapping_status,
+                mapping_scope=mapping_scope,
+                superseded_by_source_id=superseded_by_source_id,
+                supersedes_source_ids=supersedes_source_ids,
+                supersession_scope=supersession_scope,
                 notes=notes,
                 priority=priority,
             )
@@ -645,45 +752,73 @@ def build_web_source_docs(manifest_path: Path) -> List[SourceDoc]:
 
 
 def merge_ref_lists(existing_refs: List[Dict[str, Any]], new_refs: List[Dict[str, Any]]) -> List[Dict[str, Any]]:
+    """Unisce per fonte senza perdere provenance, locator o metadati futuri.
+
+    Le ref esistenti sono copiate integralmente. Una ref appena generata può
+    aggiornare i campi autorevoli della fonte, ma l'assenza di un campo nuovo
+    non cancella mai informazioni già presenti.
+    """
     merged: Dict[str, Dict[str, Any]] = {}
     order: List[str] = []
 
-    for ref in list(existing_refs or []) + list(new_refs or []):
-        if not isinstance(ref, dict):
-            continue
-        source_id = str(ref.get("fonte_id") or "").strip()
-        if not source_id:
-            continue
-        if source_id not in merged:
-            merged[source_id] = {"fonte_id": source_id}
-            order.append(source_id)
+    for is_new, refs in ((False, existing_refs or []), (True, new_refs or [])):
+        for ref in refs:
+            if not isinstance(ref, dict):
+                continue
+            source_id = str(ref.get("fonte_id") or "").strip()
+            if not source_id:
+                continue
+            if source_id not in merged:
+                merged[source_id] = deepcopy(ref)
+                merged[source_id]["fonte_id"] = source_id
+                order.append(source_id)
+                continue
 
-        dst = merged[source_id]
-        if not dst.get("titolo") and ref.get("titolo"):
-            dst["titolo"] = ref.get("titolo")
-        if not dst.get("categoria") and ref.get("categoria"):
-            dst["categoria"] = ref.get("categoria")
-        if not dst.get("url") and ref.get("url"):
-            dst["url"] = ref.get("url")
-        if not dst.get("source_kind") and ref.get("source_kind"):
-            dst["source_kind"] = ref.get("source_kind")
-        if not dst.get("anno") and ref.get("anno"):
-            dst["anno"] = ref.get("anno")
+            dst = merged[source_id]
+            # Campi arbitrari (claim_id, locator, strutture nested, ecc.) vengono
+            # preservati e acquisiti se mancanti, senza ricostruire una shape chiusa.
+            for key, value in ref.items():
+                if key == "fonte_id" or value in (None, "", []):
+                    continue
+                if key not in dst or dst.get(key) in (None, "", []):
+                    dst[key] = deepcopy(value)
 
-        score = parse_optional_float(ref.get("score")) or 0.0
-        if score > (parse_optional_float(dst.get("score")) or 0.0):
-            dst["score"] = round(score, 1)
+            # Una ref nuova è autorevole per URL, identificatori e provenance del
+            # mapping; aggiorna solo i valori forniti, senza cancellare gli altri.
+            if is_new:
+                for key in ("url", "doi", "pmid", "pmcid", "isbn", "mapping_basis", "mapping_scope"):
+                    if ref.get(key) not in (None, "", []):
+                        dst[key] = deepcopy(ref[key])
 
-        pages = [p for p in (ref.get("pagine") or []) if isinstance(p, int)]
-        if pages:
-            prev_pages = [p for p in (dst.get("pagine") or []) if isinstance(p, int)]
-            dst["pagine"] = sorted(set(prev_pages) | set(pages))
+            score = parse_optional_float(ref.get("score")) or 0.0
+            if score > (parse_optional_float(dst.get("score")) or 0.0):
+                dst["score"] = round(score, 1)
 
-        terms = unique_strings([str(x) for x in (dst.get("termini") or [])] + [str(x) for x in (ref.get("termini") or [])])
-        if terms:
-            dst["termini"] = terms
+            pages = [p for p in (ref.get("pagine") or []) if isinstance(p, int)]
+            if pages:
+                prev_pages = [p for p in (dst.get("pagine") or []) if isinstance(p, int)]
+                dst["pagine"] = sorted(set(prev_pages) | set(pages))
 
-    return sorted(order and [merged[sid] for sid in order] or [], key=lambda x: x.get("score", 0), reverse=True)
+            terms = unique_strings(
+                [str(x) for x in (dst.get("termini") or [])]
+                + [str(x) for x in (ref.get("termini") or [])]
+            )
+            if terms:
+                dst["termini"] = terms
+
+    return [merged[source_id] for source_id in order]
+
+
+def select_entry_refs(
+    existing_refs: List[Dict[str, Any]],
+    new_refs: List[Dict[str, Any]],
+    *,
+    replace_existing_refs: bool,
+) -> List[Dict[str, Any]]:
+    """Applica esplicitamente la semantica merge/replace della pipeline generale."""
+    if replace_existing_refs:
+        return [deepcopy(ref) for ref in (new_refs or []) if isinstance(ref, dict)]
+    return merge_ref_lists(existing_refs, new_refs)
 
 
 def build_catalog_item(doc: SourceDoc) -> Dict[str, Any]:
@@ -696,6 +831,12 @@ def build_catalog_item(doc: SourceDoc) -> Dict[str, Any]:
     }
     if doc.url:
         item["url"] = doc.url
+    if doc.canonical_url:
+        item["canonical_url"] = doc.canonical_url
+    for identifier in ("doi", "pmid", "pmcid", "isbn"):
+        value = getattr(doc, identifier)
+        if value:
+            item[identifier] = value
     if doc.year is not None:
         item["anno"] = doc.year
     if doc.source_kind:
@@ -706,10 +847,30 @@ def build_catalog_item(doc: SourceDoc) -> Dict[str, Any]:
         item["exclude_title_prefixes"] = doc.exclude_title_prefixes
     if doc.exclude_name_patterns:
         item["exclude_name_patterns"] = doc.exclude_name_patterns
+    if doc.exclude_name_prefixes_any:
+        item["exclude_name_prefixes_any"] = doc.exclude_name_prefixes_any
     if doc.require_name_patterns_any:
         item["require_name_patterns_any"] = doc.require_name_patterns_any
+    if doc.require_name_prefixes_any:
+        item["require_name_prefixes_any"] = doc.require_name_prefixes_any
     if doc.target_sections:
         item["sezioni_target"] = doc.target_sections
+    if doc.source_kind == "web" and doc.mapping_policy_declared:
+        item["mapping_allowlist_entry_ids"] = doc.mapping_allowlist_entry_ids
+        item["candidate_entry_ids"] = doc.candidate_entry_ids
+        item["allow_zero_mapping"] = doc.allow_zero_mapping
+    if doc.integration_status:
+        item["integration_status"] = doc.integration_status
+    if doc.mapping_status:
+        item["mapping_status"] = doc.mapping_status
+    if doc.mapping_scope:
+        item["mapping_scope"] = doc.mapping_scope
+    if doc.superseded_by_source_id:
+        item["superseded_by_source_id"] = doc.superseded_by_source_id
+    if doc.supersedes_source_ids:
+        item["supersedes_source_ids"] = doc.supersedes_source_ids
+    if doc.supersession_scope:
+        item["supersession_scope"] = doc.supersession_scope
     if doc.notes:
         item["note"] = doc.notes
     if doc.priority:
@@ -766,6 +927,20 @@ def build_ref_line(ref: Dict[str, Any], catalog_by_id: Dict[str, Dict[str, Any]]
     if url:
         parts.append(url)
     return " - ".join(parts)
+
+
+def apply_entry_refs(
+    entry: Dict[str, Any],
+    refs: List[Dict[str, Any]],
+    catalog_by_id: Dict[str, Dict[str, Any]],
+    section_name: str = "FONTI_ESTERNE",
+) -> None:
+    """Applica refs anche se vuote e sincronizza tutte le viste bibliografiche."""
+    lines = [
+        build_ref_line(ref, catalog_by_id)
+        for ref in sorted(refs, key=lambda item: item.get("score", 0), reverse=True)
+    ]
+    synchronize_entry_sources(entry, refs, "\n".join(lines).strip(), section_name)
 
 
 def score_entry(entry_tokens: set[str], weights: Dict[str, float]) -> float:
@@ -903,6 +1078,7 @@ def main():
     # NB: chiave = id voce (univoco) o, in mancanza, l'indice; NON numero_pagina
     # (molte voci hanno pagina 0 -> collisione che assegnerebbe le stesse fonti a tutte).
     entry_tokens_by_page: Dict[Any, set[str]] = {}
+    entry_sections_by_page: Dict[Any, Dict[str, str]] = {}
     name_tokens_by_page: Dict[Any, set[str]] = {}
     raw_name_by_page: Dict[Any, str] = {}
     entry_type_by_page: Dict[Any, str] = {}
@@ -920,6 +1096,12 @@ def main():
         name_tokens = set(tokenize_nostop(name))
         name_tokens_by_page[page] = name_tokens
         entry_tokens_by_page[page] = set(tokenize_nostop(name + "\n" + full))
+        sections = v.get("sezioni") if isinstance(v.get("sezioni"), dict) else {}
+        entry_sections_by_page[page] = {
+            str(key): str(value)
+            for key, value in sections.items()
+            if isinstance(value, str) and value.strip()
+        }
 
     # DF/IDF sul DB baseline (per filtrare termini troppo generici)
     df: Counter = Counter()
@@ -965,7 +1147,8 @@ def main():
     links_by_page: Dict[Any, List[Dict[str, Any]]] = defaultdict(list)
     for doc in docs:
         scored: List[Tuple[float, Any]] = []
-        for page, toks in entry_tokens_by_page.items():
+        eligible_by_page: Dict[Any, Tuple[float, set[str], List[str]]] = {}
+        for page, all_entry_tokens in entry_tokens_by_page.items():
             if page in noise_pages and doc.category != "laboratorio/diagnostica":
                 continue
             if entry_type_by_page.get(page) == "lab_test" and doc.category != "laboratorio/diagnostica":
@@ -973,14 +1156,64 @@ def main():
             name_toks = name_tokens_by_page.get(page, set())
             if not title_gate_ok_for_doc(doc, raw_name_by_page.get(page, ""), name_toks):
                 continue
-            if args.min_name_match > 0:
+            if doc.source_kind == "web":
+                # Per fonti web target_sections è un confine semantico, non un metadato
+                # descrittivo: nessun fallback a testo_completo o ad altre sezioni.
+                if not doc.target_sections:
+                    continue
+                sections = entry_sections_by_page.get(page, {})
+                target_text = "\n".join(
+                    sections.get(section, "") for section in doc.target_sections if sections.get(section)
+                )
+                if not target_text.strip():
+                    continue
+                # Il nome è solo un gate; non contribuisce allo score delle claim-section.
+                toks = set(tokenize_nostop(target_text))
+                s, matched_terms = score_web_entry(doc, {"sezioni": sections})
+            else:
+                toks = all_entry_tokens
+                s = score_entry(toks, doc.weights)
+                matched_terms = []
+            if doc.source_kind != "web" and args.min_name_match > 0:
                 anchors = name_anchor_terms(name_toks, doc.weights, args.name_prefix)
                 if len(anchors) < args.min_name_match:
                     continue
-            s = score_entry(toks, doc.weights)
+            eligible_by_page[page] = (s, toks, matched_terms)
             if s > 0:
                 scored.append((s, page))
         scored.sort(reverse=True, key=lambda x: x[0])
+
+        if doc.source_kind == "web":
+            # Lo scoring web produce candidati soltanto. Nessuna associazione viene
+            # scritta senza un ID presente nell'allowlist esplicita del manifest.
+            for page in doc.mapping_allowlist_entry_ids:
+                if page not in entry_tokens_by_page:
+                    raise SystemExit(f"[FAIL] {doc.source_id}: entry allowlist inesistente {page}")
+                if page not in eligible_by_page:
+                    raise SystemExit(f"[FAIL] {doc.source_id}: entry allowlist non supera gate/target_sections {page}")
+                s, _target_tokens, key_terms = eligible_by_page[page]
+                pages: List[int] = []
+                links_by_page[page].append(
+                    {
+                        "fonte_id": doc.source_id,
+                        "titolo": doc.title,
+                        "categoria": doc.category,
+                        "score": round(s, 1),
+                        "pagine": pages,
+                        "termini": key_terms,
+                        "source_kind": doc.source_kind,
+                        "url": doc.url,
+                        "anno": doc.year,
+                        "mapping_basis": "explicit-entry-allowlist",
+                        "mapping_scope": doc.mapping_scope,
+                        **({"doi": doc.doi} if doc.doi else {}),
+                        **({"pmid": doc.pmid} if doc.pmid else {}),
+                        **({"pmcid": doc.pmcid} if doc.pmcid else {}),
+                        **({"isbn": doc.isbn} if doc.isbn else {}),
+                    }
+                )
+            continue
+
         kept = 0
         per_source_top = doc.per_source_top or args.per_source_top
         min_score = doc.min_score if doc.min_score is not None else args.min_score
@@ -1006,6 +1239,10 @@ def main():
                     "source_kind": doc.source_kind,
                     "url": doc.url,
                     "anno": doc.year,
+                    **({"doi": doc.doi} if doc.doi else {}),
+                    **({"pmid": doc.pmid} if doc.pmid else {}),
+                    **({"pmcid": doc.pmcid} if doc.pmcid else {}),
+                    **({"isbn": doc.isbn} if doc.isbn else {}),
                 }
             )
             kept += 1
@@ -1022,19 +1259,12 @@ def main():
         page = v.get("id") or i
         new_refs = links_by_page.get(page, [])
         existing_refs = v.get("fonti_esterne") if isinstance(v.get("fonti_esterne"), list) else []
-        refs = list(new_refs) if args.replace_existing_refs else merge_ref_lists(existing_refs, new_refs)
-        if not refs:
-            continue
-
-        v["fonti_esterne"] = refs
-        sez = v.get("sezioni") or {}
-        if not isinstance(sez, dict):
-            sez = {}
-
-        # stringa compatta per UI
-        lines = [build_ref_line(r, catalog_by_id) for r in sorted(refs, key=lambda x: x.get("score", 0), reverse=True)]
-        sez[section_name] = "\n".join(lines).strip()
-        v["sezioni"] = sez
+        refs = select_entry_refs(
+            existing_refs,
+            new_refs,
+            replace_existing_refs=args.replace_existing_refs,
+        )
+        apply_entry_refs(v, refs, catalog_by_id, section_name)
 
     # aggiorna catalogo fonti
     db["fonti_catalogo"] = merged_catalog

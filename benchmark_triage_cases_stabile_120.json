@@ -1,31 +1,56 @@
 [
   {
     "id": "S001",
+    "expectedIdx": 297,
+    "expectedName": "1| DDC",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "ascite",
+    "firstSymptom": "ascite",
+    "additionalTokens": [
+      "polidipsia",
+      "poliuria",
+      "disidratazione"
+    ],
+    "absentTokens": [
+      "distensione",
+      "ittero",
+      "ansia"
+    ],
+    "additionalSurface": [
+      "aumentata sete",
+      "poliurua",
+      "disidratazione"
+    ]
+  },
+  {
+    "id": "S002",
     "expectedIdx": 1,
     "expectedName": "Aborto spontaneo (interruzione precoce della gravidanza) - Cani",
     "species": "dog",
     "age": "adult",
     "sex": "all",
-    "firstToken": "disidratazione",
-    "firstSymptom": "disidratato",
+    "firstToken": "depressione",
+    "firstSymptom": "depressione",
     "additionalTokens": [
-      "depressione",
-      "diarrea",
-      "febbre"
+      "disidratazione",
+      "febbre",
+      "diarrea"
     ],
     "absentTokens": [
-      "polidipsia",
+      "tosse",
       "poliuria",
-      "distensione"
+      "atassia"
     ],
     "additionalSurface": [
-      "depressione",
-      "diarreaa",
-      "piressia"
+      "disidratazione",
+      "piressia",
+      "diarrea"
     ]
   },
   {
-    "id": "S002",
+    "id": "S003",
     "expectedIdx": 0,
     "expectedName": "Aborto spontaneo (interruzione precoce della gravidanza) - Gatti",
     "species": "cat",
@@ -38,7 +63,7 @@
     ],
     "absentTokens": [
       "vomito",
-      "anoressia",
+      "dolore",
       "letargia"
     ],
     "additionalSurface": [
@@ -46,175 +71,576 @@
     ]
   },
   {
-    "id": "S003",
+    "id": "S004",
+    "expectedIdx": 2,
+    "expectedName": "Aborto, interruzione della gravidanza",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "vomito",
+    "firstSymptom": "vomitazioni",
+    "additionalTokens": [
+      "scolo"
+    ],
+    "absentTokens": [
+      "distensione",
+      "ittero",
+      "ansia"
+    ],
+    "additionalSurface": [
+      "scolo"
+    ]
+  },
+  {
+    "id": "S005",
+    "expectedIdx": 199,
+    "expectedName": "Acari dell'orecchio",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "croste",
+    "firstSymptom": "croste",
+    "additionalTokens": [
+      "prurito"
+    ],
+    "absentTokens": [
+      "febbre",
+      "convulsioni",
+      "dispnea"
+    ],
+    "additionalSurface": [
+      "prurito"
+    ]
+  },
+  {
+    "id": "S006",
+    "expectedIdx": 115,
+    "expectedName": "Accidenti cerebrovascolari",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "edema",
+    "firstSymptom": "edema",
+    "additionalTokens": [
+      "emorragia"
+    ],
+    "absentTokens": [
+      "prurito",
+      "tremori",
+      "ulcere"
+    ],
+    "additionalSurface": [
+      "emorragia"
+    ]
+  },
+  {
+    "id": "S007",
     "expectedIdx": 5,
     "expectedName": "Acidosi Metabolica",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "depressione",
-    "firstSymptom": "depressione",
+    "firstToken": "debolezza_muscolare",
+    "firstSymptom": "debolezza_muscolare",
     "additionalTokens": [
       "tachipnea",
-      "convulsioni",
-      "diarrea"
+      "depressione",
+      "convulsioni"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "circolare",
+      "marcatura",
+      "stomatite"
     ],
     "additionalSurface": [
       "tachipnea",
-      "convulsioni",
-      "diarrea"
+      "depressione",
+      "convulsioni"
     ]
   },
   {
-    "id": "S004",
+    "id": "S008",
+    "expectedIdx": 6,
+    "expectedName": "Acne: gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "pustole",
+    "firstSymptom": "pustole",
+    "additionalTokens": [
+      "croste",
+      "alopecia",
+      "dolore"
+    ],
+    "absentTokens": [
+      "convulsioni",
+      "dispnea",
+      "edema"
+    ],
+    "additionalSurface": [
+      "croste",
+      "alopecia",
+      "dolore"
+    ]
+  },
+  {
+    "id": "S009",
+    "expectedIdx": 522,
+    "expectedName": "Acquisita la Manovra Portosistemica",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "ascite",
+    "firstSymptom": "ascite",
+    "additionalTokens": [
+      "disidratazione",
+      "emorragia"
+    ],
+    "absentTokens": [
+      "collasso",
+      "zoppia",
+      "distensione"
+    ],
+    "additionalSurface": [
+      "disidratato",
+      "emorragia"
+    ]
+  },
+  {
+    "id": "S010",
     "expectedIdx": 8,
     "expectedName": "Addome acuto",
     "species": "all",
     "age": "all",
     "sex": "male",
-    "firstToken": "melena",
-    "firstSymptom": "melena",
+    "firstToken": "dolore_mediante",
+    "firstSymptom": "dolore_mediante",
     "additionalTokens": [
-      "ascite",
-      "ittero",
-      "distensione"
+      "vero_dolore",
+      "dolore_associato",
+      "inappetenza"
     ],
     "absentTokens": [
-      "epatomegalia",
       "sincope",
-      "ematuria"
+      "nodulo",
+      "aggressivita"
     ],
     "additionalSurface": [
-      "ascite",
-      "itterizia",
-      "distensione"
+      "vero_dolore",
+      "dolore_associato",
+      "inappetenza"
     ]
   },
   {
-    "id": "S005",
-    "expectedIdx": 604,
+    "id": "S011",
+    "expectedIdx": 574,
     "expectedName": "Adenite sebacea, granulomatosa",
     "species": "all",
     "age": "adult",
     "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
+    "firstToken": "circolare",
+    "firstSymptom": "circolare",
     "additionalTokens": [
+      "prurito",
       "alopecia"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "alopecia"
-    ]
-  },
-  {
-    "id": "S006",
-    "expectedIdx": 19,
-    "expectedName": "Adenocarcinoma della tiroide: cani",
-    "species": "dog",
-    "age": "senior",
-    "sex": "all",
-    "firstToken": "polifagia",
-    "firstSymptom": "polifagia",
-    "additionalTokens": [
-      "poliuria",
-      "polidipsia",
-      "edema"
-    ],
-    "absentTokens": [
-      "depressione",
-      "distensione",
-      "alopecia"
-    ],
-    "additionalSurface": [
-      "poliuria",
-      "beve molto",
-      "edema"
-    ]
-  },
-  {
-    "id": "S007",
-    "expectedIdx": 15,
-    "expectedName": "Adenocarcinoma nasale",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "linfoadenomegalia",
-    "firstSymptom": "linfoadenomegalia",
-    "additionalTokens": [
-      "starnuti",
-      "convulsioni",
-      "anoressia"
-    ],
-    "absentTokens": [
-      "vomito",
+      "dolore",
       "letargia",
-      "febbre"
+      "anoressia"
     ],
     "additionalSurface": [
-      "starnuti",
-      "convulsioni",
-      "anoressia"
+      "prurito",
+      "alopecia"
     ]
   },
   {
-    "id": "S008",
-    "expectedIdx": 17,
-    "expectedName": "Adenocarcinoma renale",
-    "species": "dog",
-    "age": "adult",
+    "id": "S012",
+    "expectedIdx": 13,
+    "expectedName": "Adenocarcinoma del sacco anale",
+    "species": "all",
+    "age": "young",
     "sex": "all",
-    "firstToken": "ematuria",
-    "firstSymptom": "urine con sangue",
+    "firstToken": "anoressia",
+    "firstSymptom": "anoressia",
     "additionalTokens": [
       "letargia"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "disuria"
+      "alopecia",
+      "prurito",
+      "tremori"
     ],
     "additionalSurface": [
       "apatia"
     ]
   },
   {
-    "id": "S009",
+    "id": "S013",
+    "expectedIdx": 18,
+    "expectedName": "Adenocarcinoma della tiroide: cani",
+    "species": "dog",
+    "age": "senior",
+    "sex": "all",
+    "firstToken": "facciale_dolore",
+    "firstSymptom": "facciale_dolore",
+    "additionalTokens": [
+      "polifagia",
+      "tosse",
+      "polidipsia"
+    ],
+    "absentTokens": [
+      "ascite",
+      "distensione",
+      "ittero"
+    ],
+    "additionalSurface": [
+      "polifagia",
+      "tosse",
+      "beve molto"
+    ]
+  },
+  {
+    "id": "S014",
+    "expectedIdx": 14,
+    "expectedName": "Adenocarcinoma nasale",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "epifora_dolore",
+    "firstSymptom": "epifora_dolore",
+    "additionalTokens": [
+      "linfoadenomegalia",
+      "dolore_alla",
+      "starnuti"
+    ],
+    "absentTokens": [
+      "coma",
+      "inappetenza",
+      "ipertermia"
+    ],
+    "additionalSurface": [
+      "linfoadenomegalia",
+      "dolore_alla",
+      "starnuti"
+    ]
+  },
+  {
+    "id": "S015",
     "expectedIdx": 16,
+    "expectedName": "Adenocarcinoma renale",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "inappetenza",
+    "firstSymptom": "inappetenza",
+    "additionalTokens": [
+      "ematuria",
+      "letargia",
+      "nodulo"
+    ],
+    "absentTokens": [
+      "deperimento",
+      "vomito",
+      "dolore"
+    ],
+    "additionalSurface": [
+      "urine con sangue",
+      "apatia",
+      "nodulo"
+    ]
+  },
+  {
+    "id": "S016",
+    "expectedIdx": 15,
     "expectedName": "Adenocarcinoma, Pancreas",
     "species": "all",
     "age": "adult",
     "sex": "female",
-    "firstToken": "ittero",
-    "firstSymptom": "itterizia",
+    "firstToken": "debolezza_anoressia",
+    "firstSymptom": "debolezza_anoressia",
     "additionalTokens": [
-      "febbre",
-      "anoressia",
-      "vomito"
+      "vomito_debolezza",
+      "ittero",
+      "debolezza"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "ptialismo",
+      "starnuti",
+      "stranguria"
     ],
     "additionalSurface": [
-      "ipertermia",
-      "anoressia",
-      "vomitto"
+      "vomito_debolezza",
+      "itterica",
+      "debolezza"
     ]
   },
   {
-    "id": "S010",
-    "expectedIdx": 256,
+    "id": "S017",
+    "expectedIdx": 294,
+    "expectedName": "Adenoma epatocellulare",
+    "species": "all",
+    "age": "senior",
+    "sex": "all",
+    "firstToken": "causare_dolore",
+    "firstSymptom": "causare_dolore",
+    "additionalTokens": [
+      "conseguente_debolezza",
+      "inappetenza",
+      "debolezza"
+    ],
+    "absentTokens": [
+      "starnuti",
+      "stranguria",
+      "linfoadenomegalia"
+    ],
+    "additionalSurface": [
+      "conseguente_debolezza",
+      "inappetenza",
+      "debolezza"
+    ]
+  },
+  {
+    "id": "S018",
+    "expectedIdx": 23,
+    "expectedName": "Aggressione verso gli esseri umani: gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "midriasi_dolore",
+    "firstSymptom": "midriasi_dolore",
+    "additionalTokens": [
+      "dolore_inoltre",
+      "aggressivita",
+      "atassia"
+    ],
+    "absentTokens": [
+      "scolo",
+      "tachipnea",
+      "collasso"
+    ],
+    "additionalSurface": [
+      "dolore_inoltre",
+      "aggressivita",
+      "atassia"
+    ]
+  },
+  {
+    "id": "S019",
+    "expectedIdx": 21,
+    "expectedName": "Aggressione verso i bambini: cani",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "dolore_ansia",
+    "firstSymptom": "dolore_ansia",
+    "additionalTokens": [
+      "inoltre_dolore",
+      "aggressivita",
+      "ansia"
+    ],
+    "absentTokens": [
+      "pustole",
+      "circolare",
+      "marcatura"
+    ],
+    "additionalSurface": [
+      "inoltre_dolore",
+      "aggressivita",
+      "ansia"
+    ]
+  },
+  {
+    "id": "S020",
+    "expectedIdx": 22,
+    "expectedName": "Aggressione verso persone familiari: cani",
+    "species": "dog",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "polifagia",
+    "firstSymptom": "polifagia",
+    "additionalTokens": [
+      "aggressivita",
+      "ansia",
+      "collasso"
+    ],
+    "absentTokens": [
+      "febbre",
+      "convulsioni",
+      "dispnea"
+    ],
+    "additionalSurface": [
+      "aggressivita",
+      "ansia",
+      "collasso"
+    ]
+  },
+  {
+    "id": "S021",
+    "expectedIdx": 25,
+    "expectedName": "Aggressione, aggressione intergatto",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "marcatura",
+    "firstSymptom": "marcatura",
+    "additionalTokens": [
+      "aggressivita",
+      "ansia"
+    ],
+    "absentTokens": [
+      "croste",
+      "disuria",
+      "incontinenza"
+    ],
+    "additionalSurface": [
+      "aggressivita",
+      "ansia"
+    ]
+  },
+  {
+    "id": "S022",
+    "expectedIdx": 24,
+    "expectedName": "Aggressione, protezione del cibo e delle risorse: cani",
+    "species": "dog",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "polifagia",
+    "firstSymptom": "polifagia",
+    "additionalTokens": [
+      "aggressivita",
+      "ansia"
+    ],
+    "absentTokens": [
+      "ulcere",
+      "sincope",
+      "nodulo"
+    ],
+    "additionalSurface": [
+      "aggressivita",
+      "ansia"
+    ]
+  },
+  {
+    "id": "S023",
+    "expectedIdx": 27,
+    "expectedName": "Aggressività, Panoramica: Cani",
+    "species": "dog",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "dolore_cecita",
+    "firstSymptom": "dolore_cecita",
+    "additionalTokens": [
+      "neurologico_dolore",
+      "cecita",
+      "aggressivita"
+    ],
+    "absentTokens": [
+      "letargia",
+      "anoressia",
+      "diarrea"
+    ],
+    "additionalSurface": [
+      "neurologico_dolore",
+      "cecita",
+      "aggressivita"
+    ]
+  },
+  {
+    "id": "S024",
+    "expectedIdx": 26,
+    "expectedName": "Aggressività, Panoramica: Gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "aggressivita",
+    "firstSymptom": "aggressivita",
+    "additionalTokens": [
+      "ansia"
+    ],
+    "absentTokens": [
+      "linfoadenomegalia",
+      "ematochezia",
+      "iporessia"
+    ],
+    "additionalSurface": [
+      "ansia"
+    ]
+  },
+  {
+    "id": "S025",
+    "expectedIdx": 29,
+    "expectedName": "Alcalosi metabolica",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "debolezza_aritmia",
+    "firstSymptom": "debolezza_aritmia",
+    "additionalTokens": [
+      "vomito_debolezza",
+      "debolezza",
+      "vomito"
+    ],
+    "absentTokens": [
+      "ansia",
+      "alopecia",
+      "prurito"
+    ],
+    "additionalSurface": [
+      "vomito_debolezza",
+      "debolezza",
+      "vomito"
+    ]
+  },
+  {
+    "id": "S026",
+    "expectedIdx": 90,
+    "expectedName": "Allevamento, tempistica",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "edema",
+    "firstSymptom": "edema",
+    "additionalTokens": [
+      "scolo"
+    ],
+    "absentTokens": [
+      "pollachiuria",
+      "ptialismo",
+      "starnuti"
+    ],
+    "additionalSurface": [
+      "scolo"
+    ]
+  },
+  {
+    "id": "S027",
+    "expectedIdx": 32,
+    "expectedName": "Alopecia non infiammatoria: cani",
+    "species": "dog",
+    "age": "young",
+    "sex": "all",
+    "firstToken": "alopecia",
+    "firstSymptom": "alopecia",
+    "additionalTokens": [
+      "polidipsia",
+      "poliuria",
+      "nodulo"
+    ],
+    "absentTokens": [
+      "stomatite",
+      "deperimento",
+      "vomito"
+    ],
+    "additionalSurface": [
+      "beve molto",
+      "minzione frequente",
+      "nodulo"
+    ]
+  },
+  {
+    "id": "S028",
+    "expectedIdx": 242,
     "expectedName": "Alopecia paraneoplastica felina",
     "species": "cat",
     "age": "senior",
@@ -225,313 +651,440 @@
       "alopecia"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "convulsioni",
+      "dispnea",
+      "edema"
     ],
     "additionalSurface": [
       "alopecia"
     ]
   },
   {
-    "id": "S011",
-    "expectedIdx": 36,
+    "id": "S029",
+    "expectedIdx": 30,
+    "expectedName": "Alopecia—Gatti",
+    "species": "cat",
+    "age": "young",
+    "sex": "all",
+    "firstToken": "croste",
+    "firstSymptom": "croste",
+    "additionalTokens": [
+      "prurito",
+      "alopecia"
+    ],
+    "absentTokens": [
+      "pallore",
+      "coma",
+      "inappetenza"
+    ],
+    "additionalSurface": [
+      "prurito",
+      "alopecia"
+    ]
+  },
+  {
+    "id": "S030",
+    "expectedIdx": 285,
+    "expectedName": "Amiloide epatica",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "proteinuria_dolore",
+    "firstSymptom": "proteinuria_dolore",
+    "additionalTokens": [
+      "dolore_emorragia",
+      "emorragia",
+      "febbre"
+    ],
+    "absentTokens": [
+      "dispnea",
+      "edema",
+      "disidratazione"
+    ],
+    "additionalSurface": [
+      "dolore_emorragia",
+      "emorragia",
+      "febbre"
+    ]
+  },
+  {
+    "id": "S031",
+    "expectedIdx": 34,
     "expectedName": "Amiloidosi",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
+    "firstToken": "dolore_articolare",
+    "firstSymptom": "dolore_articolare",
     "additionalTokens": [
+      "pallore",
       "ittero",
-      "poliuria",
-      "polidipsia"
+      "ascite"
     ],
     "absentTokens": [
-      "diarrea",
-      "convulsioni",
-      "atassia"
+      "zoppia",
+      "distensione",
+      "ansia"
     ],
     "additionalSurface": [
-      "itterizia",
-      "minzione frequente",
-      "polidpsia"
+      "pallore",
+      "ittero",
+      "ascite"
     ]
   },
   {
-    "id": "S012",
-    "expectedIdx": 38,
+    "id": "S032",
+    "expectedIdx": 36,
     "expectedName": "Anafilassi",
     "species": "all",
     "age": "all",
     "sex": "female",
-    "firstToken": "epatomegalia",
-    "firstSymptom": "epatomegalia",
+    "firstToken": "salivazione",
+    "firstSymptom": "salivazione",
     "additionalTokens": [
-      "prurito",
-      "edema",
-      "dispnea"
+      "congiuntivite",
+      "epatomegalia",
+      "prurito"
     ],
     "absentTokens": [
-      "sincope",
-      "ematuria",
-      "disuria"
+      "polifagia",
+      "pollachiuria",
+      "ptialismo"
     ],
     "additionalSurface": [
-      "prurito",
-      "edema",
-      "difficolta respiratoria"
+      "congiuntivite",
+      "epatomegalia",
+      "prurito"
     ]
   },
   {
-    "id": "S013",
-    "expectedIdx": 39,
+    "id": "S033",
+    "expectedIdx": 37,
     "expectedName": "Anemia da malattia renale cronica",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "depressione",
-    "firstSymptom": "depressione",
+    "firstToken": "alla_debolezza",
+    "firstSymptom": "alla_debolezza",
     "additionalTokens": [
+      "pallore",
       "tachipnea",
-      "letargia",
-      "anoressia"
+      "depressione"
     ],
     "absentTokens": [
-      "vomito",
-      "febbre",
-      "diarrea"
+      "ematemesi",
+      "pustole",
+      "circolare"
     ],
     "additionalSurface": [
-      "tachipnea",
-      "abbattimento",
-      "anoressia"
+      "pallore",
+      "respirazione rapida",
+      "depressione"
     ]
   },
   {
-    "id": "S014",
-    "expectedIdx": 41,
+    "id": "S034",
+    "expectedIdx": 39,
     "expectedName": "Anemia immunomediata",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "epatomegalia",
-    "firstSymptom": "epatomegalia",
+    "firstToken": "debolezza_anoressia",
+    "firstSymptom": "debolezza_anoressia",
     "additionalTokens": [
-      "melena",
-      "ittero",
-      "tachipnea"
+      "letargia_debolezza",
+      "pallore",
+      "ittero"
     ],
     "absentTokens": [
-      "sincope",
-      "ematuria",
-      "disuria"
+      "depressione",
+      "scolo",
+      "tachipnea"
     ],
     "additionalSurface": [
-      "melena",
-      "itterizia",
-      "tachipnea"
+      "letargia_debolezza",
+      "pallore",
+      "ittero"
     ]
   },
   {
-    "id": "S015",
-    "expectedIdx": 40,
+    "id": "S035",
+    "expectedIdx": 38,
     "expectedName": "Anemia, aplastica",
     "species": "all",
     "age": "adult",
     "sex": "all",
-    "firstToken": "ematuria",
-    "firstSymptom": "sangue nelle urine",
+    "firstToken": "pallide_debolezza",
+    "firstSymptom": "pallide_debolezza",
     "additionalTokens": [
+      "debolezza_letargia",
       "melena",
-      "febbre",
-      "letargia"
+      "ematuria"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "convulsioni",
+      "dispnea",
+      "edema"
     ],
     "additionalSurface": [
+      "debolezza_letargia",
       "melena",
-      "febbre",
-      "letarggia"
+      "urine con sangue"
     ]
   },
   {
-    "id": "S016",
-    "expectedIdx": 42,
+    "id": "S036",
+    "expectedIdx": 40,
     "expectedName": "Anemia, carenza di ferro",
     "species": "all",
     "age": "adult",
     "sex": "all",
-    "firstToken": "ematochezia",
-    "firstSymptom": "ematochezia",
+    "firstToken": "debolezza_tachipnea",
+    "firstSymptom": "debolezza_tachipnea",
     "additionalTokens": [
-      "melena",
-      "tachipnea",
-      "diarrea"
+      "ematochezia",
+      "letargia_debolezza",
+      "melena"
     ],
     "absentTokens": [
-      "vomito",
-      "anoressia",
-      "febbre"
+      "tremori",
+      "ulcere",
+      "sincope"
     ],
     "additionalSurface": [
-      "melena",
-      "tachipnea",
-      "feci molli"
+      "ematochezia",
+      "letargia_debolezza",
+      "melena"
     ]
   },
   {
-    "id": "S017",
-    "expectedIdx": 44,
+    "id": "S037",
+    "expectedIdx": 41,
+    "expectedName": "Anemia, non rigenerativa",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "tachicardia_debolezza",
+    "firstSymptom": "tachicardia_debolezza",
+    "additionalTokens": [
+      "pallore",
+      "debolezza",
+      "letargia"
+    ],
+    "absentTokens": [
+      "ipertermia",
+      "croste",
+      "disuria"
+    ],
+    "additionalSurface": [
+      "pallore",
+      "debolezza",
+      "letargia"
+    ]
+  },
+  {
+    "id": "S038",
+    "expectedIdx": 42,
     "expectedName": "Anemia, rigenerativa",
     "species": "all",
     "age": "all",
     "sex": "female",
-    "firstToken": "melena",
-    "firstSymptom": "melena",
+    "firstToken": "pallore_debolezza",
+    "firstSymptom": "pallore_debolezza",
     "additionalTokens": [
-      "ittero",
-      "anoressia",
-      "anemia_immunomediata"
+      "debolezza_intolleranza",
+      "pallore",
+      "melena"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "stranguria",
+      "linfoadenomegalia",
+      "ematochezia"
     ],
     "additionalSurface": [
-      "ittero",
-      "appetito ridotto",
-      "anemia_immunomediata"
+      "debolezza_intolleranza",
+      "pallore",
+      "melena"
     ]
   },
   {
-    "id": "S018",
-    "expectedIdx": 35,
+    "id": "S039",
+    "expectedIdx": 33,
     "expectedName": "Anfetamine e tossicosi da farmaci ADD/ADHD",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "depressione",
-    "firstSymptom": "depressione",
+    "firstToken": "salivazione",
+    "firstSymptom": "salivazione",
     "additionalTokens": [
-      "tachipnea",
-      "atassia",
-      "convulsioni"
+      "ipertermia",
+      "tremori",
+      "ansia"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "edema",
+      "emorragia",
+      "disidratazione"
     ],
     "additionalSurface": [
-      "tachipnea",
-      "atassia",
-      "convulsioni"
+      "ipertermia",
+      "tremori",
+      "ansia"
     ]
   },
   {
-    "id": "S019",
-    "expectedIdx": 551,
+    "id": "S040",
+    "expectedIdx": 523,
     "expectedName": "Anomalia vascolare portosistemica, congenita",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "pollachiuria",
-    "firstSymptom": "pollachiuria",
+    "firstToken": "centrale_debolezza",
+    "firstSymptom": "centrale_debolezza",
     "additionalTokens": [
-      "disuria",
-      "ematuria",
-      "poliuria"
+      "debolezza_movimento",
+      "ptialismo",
+      "pollachiuria"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "starnuti"
+      "nodulo",
+      "melena",
+      "pallore"
     ],
     "additionalSurface": [
-      "disuria",
-      "sangue nelle urine",
-      "minzione frequente"
+      "debolezza_movimento",
+      "ptialismo",
+      "pollachiuria"
     ]
   },
   {
-    "id": "S020",
-    "expectedIdx": 107,
+    "id": "S041",
+    "expectedIdx": 142,
+    "expectedName": "Anomalie oculari congenite",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "cecita",
+    "firstSymptom": "cecita",
+    "additionalTokens": [
+      "zoppia",
+      "depressione",
+      "emorragia"
+    ],
+    "absentTokens": [
+      "ulcere",
+      "sincope",
+      "nodulo"
+    ],
+    "additionalSurface": [
+      "zoppa",
+      "depressione",
+      "emorragia"
+    ]
+  },
+  {
+    "id": "S042",
+    "expectedIdx": 102,
     "expectedName": "Ansia da viaggio in macchina: cani e gatti",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "vomito",
-    "firstSymptom": "vomitto",
+    "firstToken": "inappetenza",
+    "firstSymptom": "inappetenza",
     "additionalTokens": [
+      "ansia",
+      "vomito",
       "dispnea"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "dolore",
+      "letargia",
+      "anoressia"
     ],
     "additionalSurface": [
+      "ansia",
+      "vomito",
       "dispnea"
     ]
   },
   {
-    "id": "S021",
-    "expectedIdx": 511,
+    "id": "S043",
+    "expectedIdx": 486,
     "expectedName": "Ansimare e Tachipnea",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "polifagia",
-    "firstSymptom": "polifagia",
+    "firstToken": "epatomegalia",
+    "firstSymptom": "epatomegalia",
     "additionalTokens": [
-      "epatomegalia",
-      "ascite",
-      "distensione"
+      "polifagia",
+      "tosse",
+      "polidipsia"
     ],
     "absentTokens": [
-      "depressione",
-      "alopecia",
-      "disidratazione"
+      "coma",
+      "inappetenza",
+      "ipertermia"
     ],
     "additionalSurface": [
-      "epatomegalia",
-      "ascite",
-      "distensione"
+      "polifagia",
+      "tosse",
+      "beve molto"
     ]
   },
   {
-    "id": "S022",
-    "expectedIdx": 533,
+    "id": "S044",
+    "expectedIdx": 505,
     "expectedName": "Appestare",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "disidratazione",
-    "firstSymptom": "mucose secche",
+    "firstToken": "ulcere_orali",
+    "firstSymptom": "ulcere_orali",
     "additionalTokens": [
+      "coma",
       "depressione",
-      "atassia",
-      "diarrea"
+      "atassia"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "edema",
+      "emorragia",
+      "tosse"
     ],
     "additionalSurface": [
+      "coma",
       "depressione",
-      "atassia",
-      "diarrea"
+      "atassia"
     ]
   },
   {
-    "id": "S023",
-    "expectedIdx": 69,
+    "id": "S045",
+    "expectedIdx": 588,
+    "expectedName": "Aritmia sinusale",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "svilupparsi_debolezza",
+    "firstSymptom": "svilupparsi_debolezza",
+    "additionalTokens": [
+      "sincope",
+      "debolezza",
+      "debolezza_pause"
+    ],
+    "absentTokens": [
+      "inappetenza",
+      "ipertermia",
+      "croste"
+    ],
+    "additionalSurface": [
+      "sincope",
+      "debolezza",
+      "debolezza_pause"
+    ]
+  },
+  {
+    "id": "S046",
+    "expectedIdx": 65,
     "expectedName": "Arresto atriale",
     "species": "all",
     "age": "all",
@@ -539,316 +1092,468 @@
     "firstToken": "sincope",
     "firstSymptom": "sincope",
     "additionalTokens": [
-      "distensione",
       "letargia"
     ],
     "absentTokens": [
-      "vomito",
-      "anoressia",
-      "febbre"
-    ],
-    "additionalSurface": [
-      "distensione",
-      "letarggia"
-    ]
-  },
-  {
-    "id": "S024",
-    "expectedIdx": 57,
-    "expectedName": "Artrite, settico",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "zoppia",
-    "firstSymptom": "zoppia",
-    "additionalTokens": [
-      "letargia",
-      "anoressia",
-      "febbre"
-    ],
-    "absentTokens": [
-      "vomito",
-      "diarrea",
-      "convulsioni"
-    ],
-    "additionalSurface": [
-      "apatia",
-      "scarso appetito",
-      "febbre"
-    ]
-  },
-  {
-    "id": "S025",
-    "expectedIdx": 3,
-    "expectedName": "Ascesso",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "febbre",
-    "firstSymptom": "febbre",
-    "additionalTokens": [
-      "letargia",
-      "anoressia"
-    ],
-    "absentTokens": [
-      "vomito",
-      "diarrea",
-      "convulsioni"
-    ],
-    "additionalSurface": [
-      "letargia",
-      "scarso appetito"
-    ]
-  },
-  {
-    "id": "S026",
-    "expectedIdx": 58,
-    "expectedName": "Ascite",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "distensione",
-    "firstSymptom": "distensione",
-    "additionalTokens": [
-      "edema",
-      "dispnea",
-      "letargia"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "edema",
-      "dispnea",
-      "abbattimento"
-    ]
-  },
-  {
-    "id": "S027",
-    "expectedIdx": 59,
-    "expectedName": "Aspergillosi, invasiva disseminata",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "zoppia",
-    "firstSymptom": "difficolta a camminare",
-    "additionalTokens": [
-      "distensione",
-      "poliuria",
-      "polidipsia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "distensione",
-      "urina molto",
-      "sete aumentata"
-    ]
-  },
-  {
-    "id": "S028",
-    "expectedIdx": 80,
-    "expectedName": "Bartonellosi",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "linfoadenomegalia",
-    "firstSymptom": "linfoadenomegalia",
-    "additionalTokens": [
-      "atassia",
       "convulsioni",
-      "febbre"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "atassia",
-      "convulsioni",
-      "ipertermia"
-    ]
-  },
-  {
-    "id": "S029",
-    "expectedIdx": 87,
-    "expectedName": "Blastomicosi",
-    "species": "all",
-    "age": "adult",
-    "sex": "male",
-    "firstToken": "sincope",
-    "firstSymptom": "sincope",
-    "additionalTokens": [
-      "zoppia",
-      "edema",
-      "tosse"
-    ],
-    "absentTokens": [
-      "vomito",
-      "letargia",
-      "diarrea"
-    ],
-    "additionalSurface": [
-      "zoppa",
-      "edema",
-      "tosse"
-    ]
-  },
-  {
-    "id": "S030",
-    "expectedIdx": 88,
-    "expectedName": "Blefarite",
-    "species": "cat",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia",
+      "dispnea",
       "edema"
     ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
     "additionalSurface": [
-      "alopecia",
-      "edema"
+      "apatia"
     ]
   },
   {
-    "id": "S031",
-    "expectedIdx": 72,
-    "expectedName": "Blocco atrioventricolare di primo grado",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "diarrea",
-    "firstSymptom": "diarrea",
-    "additionalTokens": [
-      "anoressia",
-      "vomito"
-    ],
-    "absentTokens": [
-      "letargia",
-      "febbre",
-      "convulsioni"
-    ],
-    "additionalSurface": [
-      "appetito ridotto",
-      "vomitazioni"
-    ]
-  },
-  {
-    "id": "S032",
-    "expectedIdx": 73,
-    "expectedName": "Blocco atrioventricolare di secondo grado – Mobitz tipo I",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "sincope",
-    "firstSymptom": "sincope",
-    "additionalTokens": [
-      "diarrea",
-      "anoressia",
-      "vomito"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "scariche liquide",
-      "anoressia",
-      "vomito"
-    ]
-  },
-  {
-    "id": "S033",
-    "expectedIdx": 74,
-    "expectedName": "Blocco atrioventricolare di secondo grado – Mobitz tipo II",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "sincope",
-    "firstSymptom": "sincope",
-    "additionalTokens": [
-      "diarrea",
-      "letargia",
-      "anoressia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "ematuria",
-      "disuria"
-    ],
-    "additionalSurface": [
-      "diarreaa",
-      "letargia",
-      "scarso appetito"
-    ]
-  },
-  {
-    "id": "S034",
-    "expectedIdx": 620,
-    "expectedName": "Bradicardia sinusale",
+    "id": "S047",
+    "expectedIdx": 587,
+    "expectedName": "Arresto sinusale e blocco senoatriale",
     "species": "all",
     "age": "all",
     "sex": "female",
     "firstToken": "sincope",
     "firstSymptom": "sincope",
     "additionalTokens": [
-      "distensione",
-      "tosse",
-      "atassia"
+      "debolezza",
+      "debolezza_sincope"
     ],
     "absentTokens": [
-      "epatomegalia",
+      "prurito",
+      "tremori",
+      "ulcere"
+    ],
+    "additionalSurface": [
+      "debolezza",
+      "debolezza_sincope"
+    ]
+  },
+  {
+    "id": "S048",
+    "expectedIdx": 54,
+    "expectedName": "Artrite, settico",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "poliarticolare_dolore",
+    "firstSymptom": "poliarticolare_dolore",
+    "additionalTokens": [
+      "dolore_articolare",
+      "zoppia",
+      "anoressia"
+    ],
+    "absentTokens": [
+      "diarrea",
+      "debolezza",
+      "convulsioni"
+    ],
+    "additionalSurface": [
+      "dolore_articolare",
+      "zoppia",
+      "anoressia"
+    ]
+  },
+  {
+    "id": "S049",
+    "expectedIdx": 3,
+    "expectedName": "Ascesso",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "dolore_gonfiore",
+    "firstSymptom": "dolore_gonfiore",
+    "additionalTokens": [
+      "calore_dolore",
+      "febbre",
+      "anoressia"
+    ],
+    "absentTokens": [
       "ematuria",
-      "disuria"
+      "melena",
+      "pallore"
+    ],
+    "additionalSurface": [
+      "calore_dolore",
+      "piressia",
+      "anoressia"
+    ]
+  },
+  {
+    "id": "S050",
+    "expectedIdx": 55,
+    "expectedName": "Ascite",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "debolezza_episodica",
+    "firstSymptom": "debolezza_episodica",
+    "additionalTokens": [
+      "distensione",
+      "dispnea",
+      "edema"
+    ],
+    "absentTokens": [
+      "polidipsia",
+      "depressione",
+      "scolo"
     ],
     "additionalSurface": [
       "distensione",
+      "dispnea",
+      "edema"
+    ]
+  },
+  {
+    "id": "S051",
+    "expectedIdx": 59,
+    "expectedName": "Asma, bronchite – Gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "starnuti",
+    "firstSymptom": "starnuti",
+    "additionalTokens": [
+      "ansia",
       "tosse",
+      "polidipsia"
+    ],
+    "absentTokens": [
+      "vomito",
+      "dolore",
+      "letargia"
+    ],
+    "additionalSurface": [
+      "ansia",
+      "tosse",
+      "aumentata sete"
+    ]
+  },
+  {
+    "id": "S052",
+    "expectedIdx": 57,
+    "expectedName": "Aspergillosi nasale",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "nasale_dolore",
+    "firstSymptom": "nasale_dolore",
+    "additionalTokens": [
+      "dolore_facciale",
+      "starnuti",
+      "dolore"
+    ],
+    "absentTokens": [
+      "inappetenza",
+      "ipertermia",
+      "croste"
+    ],
+    "additionalSurface": [
+      "dolore_facciale",
+      "starnuti",
+      "dolore"
+    ]
+  },
+  {
+    "id": "S053",
+    "expectedIdx": 56,
+    "expectedName": "Aspergillosi, invasiva disseminata",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "dolore_focale",
+    "firstSymptom": "dolore_focale",
+    "additionalTokens": [
+      "paraplegia_dolore",
+      "debolezza_vomito",
+      "dolore_spinale"
+    ],
+    "absentTokens": [
+      "prurito",
+      "tremori",
+      "ulcere"
+    ],
+    "additionalSurface": [
+      "paraplegia_dolore",
+      "debolezza_vomito",
+      "dolore_spinale"
+    ]
+  },
+  {
+    "id": "S054",
+    "expectedIdx": 73,
+    "expectedName": "Azotemia e Uremia",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "aggressivita",
+    "firstSymptom": "aggressivita",
+    "additionalTokens": [
+      "polidipsia",
+      "poliuria",
+      "disidratazione"
+    ],
+    "absentTokens": [
+      "coma",
+      "inappetenza",
+      "ipertermia"
+    ],
+    "additionalSurface": [
+      "aumentata sete",
+      "poliurua",
+      "disidratazione"
+    ]
+  },
+  {
+    "id": "S055",
+    "expectedIdx": 75,
+    "expectedName": "Bartonellosi",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "debolezza_aritmie",
+    "firstSymptom": "debolezza_aritmie",
+    "additionalTokens": [
+      "esempio_debolezza",
+      "linfoadenomegalia",
+      "atassia"
+    ],
+    "absentTokens": [
+      "deperimento",
+      "vomito",
+      "dolore"
+    ],
+    "additionalSurface": [
+      "esempio_debolezza",
+      "linfoadenomegalia",
       "atassia"
     ]
   },
   {
-    "id": "S035",
-    "expectedIdx": 96,
+    "id": "S056",
+    "expectedIdx": 82,
+    "expectedName": "Blastomicosi",
+    "species": "all",
+    "age": "adult",
+    "sex": "male",
+    "firstToken": "iporessia",
+    "firstSymptom": "appetito ridotto",
+    "additionalTokens": [
+      "congiuntivite",
+      "sincope",
+      "zoppia"
+    ],
+    "absentTokens": [
+      "tachipnea",
+      "collasso",
+      "ascite"
+    ],
+    "additionalSurface": [
+      "congiuntivite",
+      "sincope",
+      "zoppa"
+    ]
+  },
+  {
+    "id": "S057",
+    "expectedIdx": 83,
+    "expectedName": "Blefarite",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "pustole",
+    "firstSymptom": "pustole",
+    "additionalTokens": [
+      "congiuntivite",
+      "croste",
+      "prurito"
+    ],
+    "absentTokens": [
+      "ulcere",
+      "sincope",
+      "aggressivita"
+    ],
+    "additionalSurface": [
+      "congiuntivite",
+      "croste",
+      "prurito"
+    ]
+  },
+  {
+    "id": "S058",
+    "expectedIdx": 67,
+    "expectedName": "Blocco atrioventricolare completo (terzo grado)",
+    "species": "all",
+    "age": "senior",
+    "sex": "female",
+    "firstToken": "esercizio_debolezza",
+    "firstSymptom": "esercizio_debolezza",
+    "additionalTokens": [
+      "sincope",
+      "debolezza",
+      "debolezza_sincope"
+    ],
+    "absentTokens": [
+      "nodulo",
+      "aggressivita",
+      "cecita"
+    ],
+    "additionalSurface": [
+      "sincope",
+      "debolezza",
+      "debolezza_sincope"
+    ]
+  },
+  {
+    "id": "S059",
+    "expectedIdx": 68,
+    "expectedName": "Blocco atrioventricolare di primo grado",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "digossina_debolezza",
+    "firstSymptom": "digossina_debolezza",
+    "additionalTokens": [
+      "debolezza",
+      "diarrea",
+      "anoressia"
+    ],
+    "absentTokens": [
+      "disuria",
+      "incontinenza",
+      "epatomegalia"
+    ],
+    "additionalSurface": [
+      "debolezza",
+      "scariche liquide",
+      "anoressia"
+    ]
+  },
+  {
+    "id": "S060",
+    "expectedIdx": 69,
+    "expectedName": "Blocco atrioventricolare di secondo grado – Mobitz tipo I",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "digossina_debolezza",
+    "firstSymptom": "digossina_debolezza",
+    "additionalTokens": [
+      "sincope",
+      "debolezza",
+      "diarrea"
+    ],
+    "absentTokens": [
+      "ematochezia",
+      "iporessia",
+      "ematemesi"
+    ],
+    "additionalSurface": [
+      "sincope",
+      "debolezza",
+      "diarrea"
+    ]
+  },
+  {
+    "id": "S061",
+    "expectedIdx": 70,
+    "expectedName": "Blocco atrioventricolare di secondo grado – Mobitz tipo II",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "debolezza_bradicardia",
+    "firstSymptom": "debolezza_bradicardia",
+    "additionalTokens": [
+      "collasso_debolezza",
+      "sincope",
+      "collasso"
+    ],
+    "absentTokens": [
+      "febbre",
+      "convulsioni",
+      "dispnea"
+    ],
+    "additionalSurface": [
+      "collasso_debolezza",
+      "sincope",
+      "collasso"
+    ]
+  },
+  {
+    "id": "S062",
+    "expectedIdx": 86,
+    "expectedName": "Botulismo",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "sviluppa_debolezza",
+    "firstSymptom": "sviluppa_debolezza",
+    "additionalTokens": [
+      "debolezza_acuta",
+      "salivazione",
+      "atassia"
+    ],
+    "absentTokens": [
+      "letargia",
+      "anoressia",
+      "diarrea"
+    ],
+    "additionalSurface": [
+      "debolezza_acuta",
+      "salivazione",
+      "atassia"
+    ]
+  },
+  {
+    "id": "S063",
+    "expectedIdx": 589,
+    "expectedName": "Bradicardia sinusale",
+    "species": "all",
+    "age": "all",
+    "sex": "female",
+    "firstToken": "debolezza_intolleranza",
+    "firstSymptom": "debolezza_intolleranza",
+    "additionalTokens": [
+      "letargia_debolezza",
+      "sincope",
+      "atassia"
+    ],
+    "absentTokens": [
+      "starnuti",
+      "stranguria",
+      "linfoadenomegalia"
+    ],
+    "additionalSurface": [
+      "letargia_debolezza",
+      "sincope",
+      "atassia"
+    ]
+  },
+  {
+    "id": "S064",
+    "expectedIdx": 91,
     "expectedName": "Bronchiectasie",
     "species": "all",
     "age": "all",
     "sex": "all",
     "firstToken": "tachipnea",
-    "firstSymptom": "tachipnea",
+    "firstSymptom": "respirazione rapida",
     "additionalTokens": [
       "tosse",
       "febbre",
-      "dispnea"
+      "scolo"
     ],
     "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
+      "stomatite",
+      "deperimento",
+      "vomito"
     ],
     "additionalSurface": [
       "tosse",
-      "ipertermia",
-      "dispnea"
+      "piressia",
+      "scolo"
     ]
   },
   {
-    "id": "S036",
-    "expectedIdx": 97,
+    "id": "S065",
+    "expectedIdx": 92,
     "expectedName": "Bronchite cronica",
     "species": "all",
     "age": "young",
@@ -856,70 +1561,74 @@
     "firstToken": "sincope",
     "firstSymptom": "sincope",
     "additionalTokens": [
+      "collasso",
       "tosse",
       "vomito"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "edema",
+      "emorragia",
+      "disidratazione"
     ],
     "additionalSurface": [
+      "collasso",
       "tosse",
       "vomitto"
     ]
   },
   {
-    "id": "S037",
-    "expectedIdx": 98,
+    "id": "S066",
+    "expectedIdx": 93,
     "expectedName": "Brucellosi",
     "species": "dog",
     "age": "young",
     "sex": "all",
-    "firstToken": "atassia",
-    "firstSymptom": "atassia",
+    "firstToken": "debolezza_posteriore",
+    "firstSymptom": "debolezza_posteriore",
     "additionalTokens": [
-      "febbre",
-      "letargia"
+      "discospondilite_debolezza",
+      "ingrossati_dolore",
+      "bilaterale_dolore"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "zoppia",
+      "ascite",
+      "distensione"
     ],
     "additionalSurface": [
-      "febbre",
-      "letargia"
+      "discospondilite_debolezza",
+      "ingrossati_dolore",
+      "bilaterale_dolore"
     ]
   },
   {
-    "id": "S038",
-    "expectedIdx": 100,
+    "id": "S067",
+    "expectedIdx": 95,
     "expectedName": "Campilobatteriosi",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "diarrea",
-    "firstSymptom": "diarrea",
+    "firstToken": "febbre",
+    "firstSymptom": "piressia",
     "additionalTokens": [
-      "febbre",
+      "diarrea",
       "anoressia",
       "vomito"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "epatomegalia",
+      "salivazione",
+      "congiuntivite"
     ],
     "additionalSurface": [
-      "ipertermia",
+      "diarrea",
       "anoressia",
-      "vomitto"
+      "vomitazioni"
     ]
   },
   {
-    "id": "S039",
-    "expectedIdx": 109,
+    "id": "S068",
+    "expectedIdx": 103,
     "expectedName": "Carcinoide e sindrome carcinoide",
     "species": "all",
     "age": "adult",
@@ -928,119 +1637,217 @@
     "firstSymptom": "melena",
     "additionalTokens": [
       "ascite",
-      "anoressia",
-      "vomito"
+      "collasso",
+      "anoressia"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "tosse",
+      "poliuria",
+      "atassia"
     ],
     "additionalSurface": [
       "ascite",
-      "anoressia",
-      "vomito"
+      "collasso",
+      "anoressia"
     ]
   },
   {
-    "id": "S040",
-    "expectedIdx": 666,
+    "id": "S069",
+    "expectedIdx": 634,
     "expectedName": "Carcinoma a cellule di transizione",
     "species": "all",
     "age": "senior",
     "sex": "female",
     "firstToken": "stranguria",
-    "firstSymptom": "stranguria",
+    "firstSymptom": "sforzo a urinare",
     "additionalTokens": [
       "pollachiuria",
-      "disuria",
-      "ematuria"
+      "incontinenza",
+      "disuria"
     ],
     "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
+      "tosse",
+      "poliuria",
+      "atassia"
     ],
     "additionalSurface": [
       "pollachiuria",
-      "dissuria",
-      "ematuria"
+      "incontinenza",
+      "difficolta a urinare"
     ]
   },
   {
-    "id": "S041",
-    "expectedIdx": 634,
+    "id": "S070",
+    "expectedIdx": 605,
+    "expectedName": "Carcinoma a cellule squamose del piano nasale",
+    "species": "all",
+    "age": "senior",
+    "sex": "male",
+    "firstToken": "starnuti",
+    "firstSymptom": "starnuti",
+    "additionalTokens": [
+      "croste"
+    ],
+    "absentTokens": [
+      "ptialismo",
+      "stranguria",
+      "linfoadenomegalia"
+    ],
+    "additionalSurface": [
+      "croste"
+    ]
+  },
+  {
+    "id": "S071",
+    "expectedIdx": 606,
+    "expectedName": "Carcinoma a cellule squamose, lingua",
+    "species": "all",
+    "age": "senior",
+    "sex": "female",
+    "firstToken": "linfoadenomegalia",
+    "firstSymptom": "linfoadenomegalia",
+    "additionalTokens": [
+      "ptialismo",
+      "nodulo",
+      "emorragia"
+    ],
+    "absentTokens": [
+      "deperimento",
+      "vomito",
+      "dolore"
+    ],
+    "additionalSurface": [
+      "ptialismo",
+      "nodulo",
+      "emorragia"
+    ]
+  },
+  {
+    "id": "S072",
+    "expectedIdx": 603,
     "expectedName": "Carcinoma a cellule squamose, orecchio",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "linfoadenomegalia",
-    "firstSymptom": "linfoadenomegalia",
+    "firstToken": "prurito_dolore",
+    "firstSymptom": "prurito_dolore",
     "additionalTokens": [
-      "prurito"
+      "linfoadenomegalia",
+      "prurito",
+      "dolore"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "alopecia",
+      "tremori",
+      "ulcere"
     ],
     "additionalSurface": [
-      "prurito"
+      "linfoadenomegalia",
+      "prurito",
+      "dolore"
     ]
   },
   {
-    "id": "S042",
-    "expectedIdx": 635,
+    "id": "S073",
+    "expectedIdx": 604,
     "expectedName": "Carcinoma a cellule squamose, polmone",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "zoppia",
-    "firstSymptom": "difficolta a camminare",
+    "firstToken": "arti_dolore",
+    "firstSymptom": "arti_dolore",
     "additionalTokens": [
-      "tachipnea",
-      "tosse",
-      "dispnea"
+      "dolore_osteopatia",
+      "zoppia",
+      "tachipnea"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "coma",
+      "inappetenza",
+      "ipertermia"
     ],
     "additionalSurface": [
-      "tachipnea",
-      "tosse",
-      "difficolta respiratoria"
+      "dolore_osteopatia",
+      "zoppia",
+      "respirazione rapida"
     ]
   },
   {
-    "id": "S043",
-    "expectedIdx": 113,
+    "id": "S074",
+    "expectedIdx": 106,
+    "expectedName": "Cardiomiopatia dilatativa – Gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "disidratazione",
+    "firstSymptom": "disidratazione",
+    "additionalTokens": [
+      "convulsioni",
+      "edema"
+    ],
+    "absentTokens": [
+      "polifagia",
+      "pollachiuria",
+      "ptialismo"
+    ],
+    "additionalSurface": [
+      "convulsioni",
+      "edema"
+    ]
+  },
+  {
+    "id": "S075",
+    "expectedIdx": 107,
     "expectedName": "Cardiomiopatia Dilatativa: Cani",
     "species": "dog",
     "age": "senior",
     "sex": "all",
-    "firstToken": "epatomegalia",
-    "firstSymptom": "epatomegalia",
+    "firstToken": "magra_debolezza",
+    "firstSymptom": "magra_debolezza",
     "additionalTokens": [
-      "sincope",
-      "ascite",
-      "distensione"
+      "preclinico_debolezza",
+      "debolezza_letargia",
+      "epatomegalia"
     ],
     "absentTokens": [
-      "ematuria",
-      "disuria",
-      "starnuti"
+      "marcatura",
+      "stomatite",
+      "deperimento"
     ],
     "additionalSurface": [
-      "sincope",
-      "ascite",
-      "distensione"
+      "preclinico_debolezza",
+      "debolezza_letargia",
+      "epatomegalia"
     ]
   },
   {
-    "id": "S044",
-    "expectedIdx": 116,
+    "id": "S076",
+    "expectedIdx": 108,
+    "expectedName": "Cardiomiopatia ipertrofica – Gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "debolezza_prurito",
+    "firstSymptom": "debolezza_prurito",
+    "additionalTokens": [
+      "letargia_debolezza",
+      "prurito",
+      "ascite"
+    ],
+    "absentTokens": [
+      "tosse",
+      "poliuria",
+      "atassia"
+    ],
+    "additionalSurface": [
+      "letargia_debolezza",
+      "prurito",
+      "ascite"
+    ]
+  },
+  {
+    "id": "S077",
+    "expectedIdx": 109,
     "expectedName": "Cardiomiopatia ipertrofica: cani",
     "species": "dog",
     "age": "adult",
@@ -1052,43 +1859,85 @@
       "dispnea"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "ematuria",
-      "disuria"
+      "collasso",
+      "zoppia",
+      "ascite"
     ],
     "additionalSurface": [
       "tosse",
-      "respiro affannoso"
+      "dispnea"
     ]
   },
   {
-    "id": "S045",
-    "expectedIdx": 110,
+    "id": "S078",
+    "expectedIdx": 111,
+    "expectedName": "Cardiomiopatia restrittiva: gatti",
+    "species": "cat",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "disidratazione",
+    "firstSymptom": "disidratato",
+    "additionalTokens": [
+      "anoressia"
+    ],
+    "absentTokens": [
+      "incontinenza",
+      "epatomegalia",
+      "salivazione"
+    ],
+    "additionalSurface": [
+      "anoressia"
+    ]
+  },
+  {
+    "id": "S079",
+    "expectedIdx": 104,
     "expectedName": "Cardiomiopatia, ventricolo destro aritmogeno - Gatti",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
+    "firstToken": "distensione",
+    "firstSymptom": "distensione",
     "additionalTokens": [
-      "distensione",
+      "ascite",
       "tachipnea",
       "dispnea"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "ittero",
+      "ansia",
+      "alopecia"
     ],
     "additionalSurface": [
-      "distensione",
+      "ascite",
       "tachipnea",
       "difficolta respiratoria"
     ]
   },
   {
-    "id": "S046",
-    "expectedIdx": 142,
+    "id": "S080",
+    "expectedIdx": 131,
+    "expectedName": "Carenza del fattore della coagulazione",
+    "species": "all",
+    "age": "young",
+    "sex": "all",
+    "firstToken": "ittero",
+    "firstSymptom": "itterica",
+    "additionalTokens": [
+      "emorragia"
+    ],
+    "absentTokens": [
+      "alopecia",
+      "prurito",
+      "tremori"
+    ],
+    "additionalSurface": [
+      "emorragia"
+    ]
+  },
+  {
+    "id": "S081",
+    "expectedIdx": 133,
     "expectedName": "Carenza di cobalamina",
     "species": "all",
     "age": "all",
@@ -1097,92 +1946,259 @@
     "firstSymptom": "polifagia",
     "additionalTokens": [
       "diarrea",
-      "letargia",
-      "anoressia"
+      "anoressia",
+      "letargia"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "ptialismo",
+      "starnuti",
+      "stranguria"
     ],
     "additionalSurface": [
-      "diarreaa",
-      "letargia",
-      "appetito ridotto"
+      "scariche liquide",
+      "anoressia",
+      "letargia"
     ]
   },
   {
-    "id": "S047",
-    "expectedIdx": 532,
+    "id": "S082",
+    "expectedIdx": 504,
     "expectedName": "Carenza di fosfofruttochinasi",
     "species": "dog",
     "age": "all",
     "sex": "all",
-    "firstToken": "depressione",
-    "firstSymptom": "depressione",
+    "firstToken": "debolezza_concomitante",
+    "firstSymptom": "debolezza_concomitante",
     "additionalTokens": [
-      "febbre",
-      "letargia"
+      "debolezza_mucose",
+      "letargia_debolezza",
+      "depressione"
     ],
     "absentTokens": [
-      "polidipsia",
-      "poliuria",
-      "distensione"
+      "stomatite",
+      "deperimento",
+      "vomito"
     ],
     "additionalSurface": [
-      "ipertermia",
-      "apatia"
+      "debolezza_mucose",
+      "letargia_debolezza",
+      "depressione"
     ]
   },
   {
-    "id": "S048",
-    "expectedIdx": 125,
+    "id": "S083",
+    "expectedIdx": 118,
     "expectedName": "Chemodectoma",
     "species": "all",
     "age": "senior",
     "sex": "male",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
+    "firstToken": "anoressia_debolezza",
+    "firstSymptom": "anoressia_debolezza",
     "additionalTokens": [
-      "edema",
-      "tachipnea",
-      "tosse"
+      "debolezza_collasso",
+      "ascite",
+      "tachipnea"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "dolore",
+      "diarrea",
+      "febbre"
     ],
     "additionalSurface": [
-      "edema",
-      "respirazione rapida",
-      "tosse"
+      "debolezza_collasso",
+      "ascite",
+      "respirazione rapida"
     ]
   },
   {
-    "id": "S049",
-    "expectedIdx": 643,
-    "expectedName": "Cisti subaracnoidea (diverticolo aracnoideo)",
+    "id": "S084",
+    "expectedIdx": 370,
+    "expectedName": "Cheratite ulcerosa",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "atassia",
-    "firstSymptom": "atassia",
+    "firstToken": "ulcere",
+    "firstSymptom": "ulcere",
     "additionalTokens": [
+      "edema",
+      "scolo"
+    ],
+    "absentTokens": [
+      "deperimento",
+      "vomito",
+      "dolore"
+    ],
+    "additionalSurface": [
+      "edema",
+      "scolo"
+    ]
+  },
+  {
+    "id": "S085",
+    "expectedIdx": 369,
+    "expectedName": "Cheratite, non ulcerosa",
+    "species": "all",
+    "age": "adult",
+    "sex": "all",
+    "firstToken": "cecita",
+    "firstSymptom": "cecita",
+    "additionalTokens": [
+      "edema",
+      "scolo"
+    ],
+    "absentTokens": [
+      "ptialismo",
+      "starnuti",
+      "stranguria"
+    ],
+    "additionalSurface": [
+      "edema",
+      "scolo"
+    ]
+  },
+  {
+    "id": "S086",
+    "expectedIdx": 371,
+    "expectedName": "Cheratocongiuntivite secca",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "cecita",
+    "firstSymptom": "cecita",
+    "additionalTokens": [
+      "scolo"
+    ],
+    "absentTokens": [
+      "emorragia",
+      "disidratazione",
+      "tosse"
+    ],
+    "additionalSurface": [
+      "scolo"
+    ]
+  },
+  {
+    "id": "S087",
+    "expectedIdx": 127,
+    "expectedName": "Chilotorace",
+    "species": "all",
+    "age": "young",
+    "sex": "all",
+    "firstToken": "tachipnea",
+    "firstSymptom": "respirazione rapida",
+    "additionalTokens": [
+      "dispnea"
+    ],
+    "absentTokens": [
+      "disuria",
+      "incontinenza",
+      "epatomegalia"
+    ],
+    "additionalSurface": [
+      "difficolta respiratoria"
+    ]
+  },
+  {
+    "id": "S088",
+    "expectedIdx": 161,
+    "expectedName": "Cianosi",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "periferica_debolezza",
+    "firstSymptom": "periferica_debolezza",
+    "additionalTokens": [
+      "debolezza_episodica",
+      "voce_debolezza",
+      "sincope"
+    ],
+    "absentTokens": [
+      "dolore",
+      "letargia",
+      "anoressia"
+    ],
+    "additionalSurface": [
+      "debolezza_episodica",
+      "voce_debolezza",
+      "sincope"
+    ]
+  },
+  {
+    "id": "S089",
+    "expectedIdx": 98,
+    "expectedName": "Cimurro canino",
+    "species": "dog",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "tosse",
+    "firstSymptom": "tosse",
+    "additionalTokens": [
+      "disidratazione",
       "convulsioni"
     ],
     "absentTokens": [
       "depressione",
-      "polidipsia",
-      "poliuria"
+      "scolo",
+      "tachipnea"
     ],
     "additionalSurface": [
+      "disidratato",
       "convulsioni"
     ]
   },
   {
-    "id": "S050",
-    "expectedIdx": 175,
+    "id": "S090",
+    "expectedIdx": 128,
+    "expectedName": "Cirrosi e fibrosi del fegato",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "coma",
+    "firstSymptom": "coma",
+    "additionalTokens": [
+      "ittero",
+      "ascite",
+      "disidratazione"
+    ],
+    "absentTokens": [
+      "ematochezia",
+      "iporessia",
+      "ematemesi"
+    ],
+    "additionalSurface": [
+      "ittero",
+      "ascite",
+      "disidratato"
+    ]
+  },
+  {
+    "id": "S091",
+    "expectedIdx": 612,
+    "expectedName": "Cisti subaracnoidea (diverticolo aracnoideo)",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "aveva_dolore",
+    "firstSymptom": "aveva_dolore",
+    "additionalTokens": [
+      "dolore_potrebbe",
+      "dolore_spinale",
+      "incontinenza"
+    ],
+    "absentTokens": [
+      "febbre",
+      "dispnea",
+      "edema"
+    ],
+    "additionalSurface": [
+      "dolore_potrebbe",
+      "dolore_spinale",
+      "incontinenza"
+    ]
+  },
+  {
+    "id": "S092",
+    "expectedIdx": 163,
     "expectedName": "Citauxzoonosi",
     "species": "cat",
     "age": "all",
@@ -1191,23 +2207,23 @@
     "firstSymptom": "epatomegalia",
     "additionalTokens": [
       "ittero",
-      "disidratazione",
-      "depressione"
+      "depressione",
+      "disidratazione"
     ],
     "absentTokens": [
-      "polidipsia",
-      "poliuria",
-      "distensione"
+      "ansia",
+      "alopecia",
+      "prurito"
     ],
     "additionalSurface": [
       "itterica",
-      "disidratazione",
-      "depressione"
+      "depressione",
+      "disidratazione"
     ]
   },
   {
-    "id": "S051",
-    "expectedIdx": 126,
+    "id": "S093",
+    "expectedIdx": 119,
     "expectedName": "Clamidiosi: gatti",
     "species": "cat",
     "age": "all",
@@ -1215,24 +2231,24 @@
     "firstToken": "starnuti",
     "firstSymptom": "starnuti",
     "additionalTokens": [
+      "congiuntivite",
       "zoppia",
-      "tosse",
-      "dispnea"
+      "tosse"
     ],
     "absentTokens": [
-      "vomito",
-      "diarrea",
-      "convulsioni"
+      "disidratazione",
+      "poliuria",
+      "atassia"
     ],
     "additionalSurface": [
+      "congiuntivite",
       "zoppa",
-      "tosse",
-      "dispnea"
+      "tosse"
     ]
   },
   {
-    "id": "S052",
-    "expectedIdx": 141,
+    "id": "S094",
+    "expectedIdx": 132,
     "expectedName": "Coagulopatia della malattia epatica",
     "species": "all",
     "age": "all",
@@ -1241,94 +2257,142 @@
     "firstSymptom": "ematemesi",
     "additionalTokens": [
       "ematochezia",
-      "ematuria",
-      "melena"
+      "melena",
+      "ematuria"
     ],
     "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
+      "coma",
+      "inappetenza",
+      "ipertermia"
     ],
     "additionalSurface": [
       "ematochezia",
-      "urine con sangue",
-      "melena"
+      "melena",
+      "ematuria"
     ]
   },
   {
-    "id": "S053",
-    "expectedIdx": 143,
+    "id": "S095",
+    "expectedIdx": 134,
     "expectedName": "Coccidioidomicosi",
     "species": "all",
     "age": "adult",
     "sex": "all",
-    "firstToken": "linfoadenomegalia",
-    "firstSymptom": "linfoadenomegalia",
+    "firstToken": "debolezza_zoppia",
+    "firstSymptom": "debolezza_zoppia",
     "additionalTokens": [
-      "zoppia",
-      "tosse",
-      "atassia"
+      "paraparesi_dolore",
+      "linfoadenomegalia",
+      "dolore_alla"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "deperimento",
+      "vomito",
+      "letargia"
     ],
     "additionalSurface": [
-      "zoppia",
-      "tosse",
-      "atassia"
+      "paraparesi_dolore",
+      "linfoadenomegalia",
+      "dolore_alla"
     ]
   },
   {
-    "id": "S054",
-    "expectedIdx": 144,
+    "id": "S096",
+    "expectedIdx": 135,
     "expectedName": "Coccidiosi",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "diarrea",
-    "firstSymptom": "diarrea",
+    "firstToken": "inappetenza",
+    "firstSymptom": "inappetenza",
     "additionalTokens": [
-      "vomito"
+      "ematuria",
+      "disidratazione",
+      "diarrea"
     ],
     "absentTokens": [
-      "anoressia",
-      "letargia",
-      "febbre"
+      "emorragia",
+      "tosse",
+      "poliuria"
     ],
     "additionalSurface": [
-      "emesi"
+      "sangue nelle urine",
+      "disidratato",
+      "scariche liquide"
     ]
   },
   {
-    "id": "S055",
-    "expectedIdx": 146,
+    "id": "S097",
+    "expectedIdx": 122,
+    "expectedName": "Colecistite e coledochite",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "ittero",
+    "firstSymptom": "itterica",
+    "additionalTokens": [
+      "febbre"
+    ],
+    "absentTokens": [
+      "congiuntivite",
+      "polifagia",
+      "pollachiuria"
+    ],
+    "additionalSurface": [
+      "piressia"
+    ]
+  },
+  {
+    "id": "S098",
+    "expectedIdx": 123,
+    "expectedName": "Colelitiasi",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "febbre_dolore",
+    "firstSymptom": "febbre_dolore",
+    "additionalTokens": [
+      "febbre",
+      "dolore"
+    ],
+    "absentTokens": [
+      "circolare",
+      "marcatura",
+      "stomatite"
+    ],
+    "additionalSurface": [
+      "febbre",
+      "dolore"
+    ]
+  },
+  {
+    "id": "S099",
+    "expectedIdx": 137,
     "expectedName": "Colibacillosi",
     "species": "all",
     "age": "adult",
     "sex": "all",
-    "firstToken": "disidratazione",
-    "firstSymptom": "mucose secche",
+    "firstToken": "improvviso_debolezza",
+    "firstSymptom": "improvviso_debolezza",
     "additionalTokens": [
-      "depressione",
-      "diarrea",
-      "febbre"
+      "tachicardia_debolezza",
+      "debolezza_ipotermia",
+      "debolezza_letargia"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "cecita",
+      "ematuria",
+      "melena"
     ],
     "additionalSurface": [
-      "depressione",
-      "diarrea",
-      "ipertermia"
+      "tachicardia_debolezza",
+      "debolezza_ipotermia",
+      "debolezza_letargia"
     ]
   },
   {
-    "id": "S056",
-    "expectedIdx": 147,
+    "id": "S100",
+    "expectedIdx": 138,
     "expectedName": "Colite e proctite",
     "species": "all",
     "age": "adult",
@@ -1340,18 +2404,18 @@
       "vomito"
     ],
     "absentTokens": [
-      "letargia",
-      "febbre",
-      "diarrea"
+      "salivazione",
+      "congiuntivite",
+      "polifagia"
     ],
     "additionalSurface": [
-      "appetito ridotto",
-      "emesi"
+      "anoressia",
+      "vomito"
     ]
   },
   {
-    "id": "S057",
-    "expectedIdx": 665,
+    "id": "S101",
+    "expectedIdx": 633,
     "expectedName": "Collasso tracheale",
     "species": "all",
     "age": "senior",
@@ -1361,22 +2425,22 @@
     "additionalTokens": [
       "sincope",
       "tachipnea",
-      "tosse"
+      "collasso"
     ],
     "absentTokens": [
-      "ematuria",
-      "disuria",
-      "starnuti"
+      "dolore",
+      "letargia",
+      "anoressia"
     ],
     "additionalSurface": [
       "sincope",
       "respirazione rapida",
-      "tosse"
+      "collasso"
     ]
   },
   {
-    "id": "S058",
-    "expectedIdx": 201,
+    "id": "S102",
+    "expectedIdx": 189,
     "expectedName": "Colle diisocianiche",
     "species": "all",
     "age": "all",
@@ -1389,9 +2453,9 @@
       "tosse"
     ],
     "absentTokens": [
-      "letargia",
-      "febbre",
-      "diarrea"
+      "atassia",
+      "polidipsia",
+      "depressione"
     ],
     "additionalSurface": [
       "starnuti",
@@ -1400,1455 +2464,431 @@
     ]
   },
   {
-    "id": "S059",
-    "expectedIdx": 132,
-    "expectedName": "Condrosarcoma, seni nasali e paranasali",
-    "species": "all",
-    "age": "senior",
-    "sex": "all",
-    "firstToken": "starnuti",
-    "firstSymptom": "starnuti",
-    "additionalTokens": [
-      "convulsioni"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "convulsioni"
-    ]
-  },
-  {
-    "id": "S060",
-    "expectedIdx": 133,
-    "expectedName": "Corioretinite",
-    "species": "all",
-    "age": "all",
-    "sex": "male",
-    "firstToken": "edema",
-    "firstSymptom": "edema",
-    "additionalTokens": [
-      "febbre"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "ipertermia"
-    ]
-  },
-  {
-    "id": "S061",
-    "expectedIdx": 169,
-    "expectedName": "Criptococcosi",
-    "species": "all",
-    "age": "adult",
-    "sex": "male",
-    "firstToken": "tosse",
-    "firstSymptom": "tosse",
-    "additionalTokens": [
-      "atassia",
-      "convulsioni",
-      "diarrea"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "atassia",
-      "convulsioni",
-      "diarrea"
-    ]
-  },
-  {
-    "id": "S062",
-    "expectedIdx": 170,
-    "expectedName": "Criptorchidismo",
-    "species": "all",
-    "age": "young",
-    "sex": "female",
-    "firstToken": "zoppia",
-    "firstSymptom": "difficolta a camminare",
-    "additionalTokens": [
-      "alopecia",
-      "vomito"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "alopecia",
-      "vomito"
-    ]
-  },
-  {
-    "id": "S063",
-    "expectedIdx": 178,
-    "expectedName": "Demodicosi",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "alopecia"
-    ]
-  },
-  {
-    "id": "S064",
-    "expectedIdx": 65,
-    "expectedName": "Dermatite atopica",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "alopecia"
-    ]
-  },
-  {
-    "id": "S065",
-    "expectedIdx": 424,
-    "expectedName": "Dermatite da Malassezia",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "alopecia"
-    ]
-  },
-  {
-    "id": "S066",
-    "expectedIdx": 645,
-    "expectedName": "Dermatite necrolitica superficiale",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "alopecia"
-    ]
-  },
-  {
-    "id": "S067",
-    "expectedIdx": 184,
-    "expectedName": "Dermatosi erosive o ulcerative",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia",
-      "febbre",
-      "letargia"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "alopecia",
-      "febbre",
-      "letarggia"
-    ]
-  },
-  {
-    "id": "S068",
-    "expectedIdx": 185,
-    "expectedName": "Dermatosi, esfoliativa",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
-    "additionalTokens": [
-      "alopecia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "alopecia"
-    ]
-  },
-  {
-    "id": "S069",
-    "expectedIdx": 260,
-    "expectedName": "Diarrea dell'intestino crasso sensibile alle fibre",
-    "species": "dog",
-    "age": "senior",
-    "sex": "all",
-    "firstToken": "ematochezia",
-    "firstSymptom": "ematochezia",
-    "additionalTokens": [
-      "prurito",
-      "diarrea",
-      "vomito"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "prurito",
-      "scariche liquide",
-      "vomitto"
-    ]
-  },
-  {
-    "id": "S070",
-    "expectedIdx": 251,
-    "expectedName": "Diarrea infettiva felina",
-    "species": "cat",
-    "age": "all",
-    "sex": "male",
-    "firstToken": "ittero",
-    "firstSymptom": "itterica",
-    "additionalTokens": [
-      "disidratazione",
-      "tachipnea",
-      "diarrea"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "disidratazione",
-      "respirazione rapida",
-      "scariche liquide"
-    ]
-  },
-  {
-    "id": "S071",
-    "expectedIdx": 198,
-    "expectedName": "Diarrea, reattiva agli antibiotici",
-    "species": "dog",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "ematochezia",
-    "firstSymptom": "ematochezia",
-    "additionalTokens": [
-      "diarrea",
-      "anoressia",
-      "vomito"
-    ],
-    "absentTokens": [
-      "letargia",
-      "febbre",
-      "convulsioni"
-    ],
-    "additionalSurface": [
-      "diarreaa",
-      "scarso appetito",
-      "emesi"
-    ]
-  },
-  {
-    "id": "S072",
-    "expectedIdx": 269,
-    "expectedName": "Dilatazione gastrica e sindrome del volvolo",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "distensione",
-    "firstSymptom": "distensione",
-    "additionalTokens": [
-      "tachipnea",
-      "dispnea",
-      "letargia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "tachipnea",
-      "respiro affannoso",
-      "letargia"
-    ]
-  },
-  {
-    "id": "S073",
-    "expectedIdx": 623,
-    "expectedName": "Disbiosi dell'intestino tenue",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "diarrea",
-    "firstSymptom": "diarreaa",
-    "additionalTokens": [
-      "vomito"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "vomito"
-    ]
-  },
-  {
-    "id": "S074",
-    "expectedIdx": 207,
-    "expectedName": "Dischezia ed ematochezia",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "ematochezia",
-    "firstSymptom": "ematochezia",
-    "additionalTokens": [
-      "diarrea"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "diarrea"
-    ]
-  },
-  {
-    "id": "S075",
-    "expectedIdx": 216,
-    "expectedName": "Displasia del gomito",
-    "species": "dog",
-    "age": "young",
-    "sex": "male",
-    "firstToken": "zoppia",
-    "firstSymptom": "zoppia",
-    "additionalTokens": [
-      "distensione"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "distensione"
-    ]
-  },
-  {
-    "id": "S076",
-    "expectedIdx": 75,
-    "expectedName": "Displasia della valvola atrioventricolare",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "sincope",
-    "firstSymptom": "sincope",
-    "additionalTokens": [
-      "ascite",
-      "distensione",
-      "edema"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "ascite",
-      "distensione",
-      "edema"
-    ]
-  },
-  {
-    "id": "S077",
-    "expectedIdx": 375,
-    "expectedName": "Disturbi da immunodeficienza primaria",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "letargia",
-    "firstSymptom": "letarggia",
-    "additionalTokens": [
-      "anoressia"
-    ],
-    "absentTokens": [
-      "vomito",
-      "febbre",
-      "diarrea"
-    ],
-    "additionalSurface": [
-      "appetito ridotto"
-    ]
-  },
-  {
-    "id": "S078",
-    "expectedIdx": 270,
-    "expectedName": "Disturbi della motilità gastrica",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "distensione",
-    "firstSymptom": "distensione",
-    "additionalTokens": [
-      "anoressia",
-      "vomito"
-    ],
-    "absentTokens": [
-      "letargia",
-      "febbre",
-      "diarrea"
-    ],
-    "additionalSurface": [
-      "appetito ridotto",
-      "vomito"
-    ]
-  },
-  {
-    "id": "S079",
-    "expectedIdx": 611,
-    "expectedName": "Disturbi dello sviluppo sessuale",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "poliuria",
-    "firstSymptom": "poliurua",
-    "additionalTokens": [
-      "polidipsia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "polidipsia"
-    ]
-  },
-  {
-    "id": "S080",
-    "expectedIdx": 460,
-    "expectedName": "Disturbi mieloproliferativi",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "linfoadenomegalia",
-    "firstSymptom": "linfoadenomegalia",
-    "additionalTokens": [
-      "atassia",
-      "convulsioni",
-      "letargia"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "atassia",
-      "convulsioni",
-      "letarggia"
-    ]
-  },
-  {
-    "id": "S081",
-    "expectedIdx": 444,
-    "expectedName": "Disturbi ossei metabolici, nutrizionali ed endocrini",
-    "species": "all",
-    "age": "young",
-    "sex": "all",
-    "firstToken": "polifagia",
-    "firstSymptom": "polifagia",
-    "additionalTokens": [
-      "zoppia",
-      "alopecia",
-      "poliuria"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "zoppa",
-      "alopecia",
-      "poliurua"
-    ]
-  },
-  {
-    "id": "S082",
-    "expectedIdx": 229,
-    "expectedName": "Diverticoli esofagei",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "tosse",
-    "firstSymptom": "tosse",
-    "additionalTokens": [
-      "anoressia",
-      "dispnea"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "scarso appetito",
-      "dispnea"
-    ]
-  },
-  {
-    "id": "S083",
-    "expectedIdx": 215,
-    "expectedName": "Ehrlichiosi e anaplasmosi",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "starnuti",
-    "firstSymptom": "starnuti",
-    "additionalTokens": [
-      "zoppia",
-      "edema",
-      "atassia"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "zoppia",
-      "edema",
-      "atassia"
-    ]
-  },
-  {
-    "id": "S084",
-    "expectedIdx": 295,
-    "expectedName": "Emangiosarcoma, Milza e Fegato",
-    "species": "all",
-    "age": "all",
-    "sex": "male",
-    "firstToken": "distensione",
-    "firstSymptom": "distensione",
-    "additionalTokens": [
-      "tachipnea",
-      "tosse",
-      "dispnea"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "tachipnea",
-      "tosse",
-      "respiro affannoso"
-    ]
-  },
-  {
-    "id": "S085",
-    "expectedIdx": 296,
-    "expectedName": "Ematemesi",
-    "species": "all",
-    "age": "all",
-    "sex": "male",
-    "firstToken": "melena",
-    "firstSymptom": "melena",
-    "additionalTokens": [
-      "anoressia",
-      "vomito"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "anoressia",
-      "vomitazioni"
-    ]
-  },
-  {
-    "id": "S086",
-    "expectedIdx": 297,
-    "expectedName": "Ematuria",
-    "species": "all",
-    "age": "all",
-    "sex": "male",
-    "firstToken": "pollachiuria",
-    "firstSymptom": "pollachiuria",
-    "additionalTokens": [
-      "ematuria"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "sangue nelle urine"
-    ]
-  },
-  {
-    "id": "S087",
-    "expectedIdx": 298,
-    "expectedName": "Emoglobinuria e mioglobinuria",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "ittero",
-    "firstSymptom": "itterizia",
-    "additionalTokens": [
-      "convulsioni"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "convulsioni"
-    ]
-  },
-  {
-    "id": "S088",
-    "expectedIdx": 174,
-    "expectedName": "Emopoiesi ciclica",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "diarrea",
-    "firstSymptom": "scariche liquide",
-    "additionalTokens": [
-      "febbre"
-    ],
-    "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
-    ],
-    "additionalSurface": [
-      "piressia"
-    ]
-  },
-  {
-    "id": "S089",
-    "expectedIdx": 299,
-    "expectedName": "Emotorace",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "tachipnea",
-    "firstSymptom": "respirazione rapida",
-    "additionalTokens": [
-      "tosse"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "tosse"
-    ]
-  },
-  {
-    "id": "S090",
-    "expectedIdx": 218,
-    "expectedName": "Encefalite",
-    "species": "all",
-    "age": "all",
-    "sex": "female",
-    "firstToken": "tosse",
-    "firstSymptom": "tosse",
-    "additionalTokens": [
-      "atassia",
-      "convulsioni",
-      "diarrea"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "atassia",
-      "convulsioni",
-      "feci molli"
-    ]
-  },
-  {
-    "id": "S091",
-    "expectedIdx": 560,
-    "expectedName": "Enteropatia con perdita di proteine",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
-    "additionalTokens": [
-      "distensione",
-      "edema",
-      "dispnea"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "distensione",
-      "edema",
-      "difficolta respiratoria"
-    ]
-  },
-  {
-    "id": "S092",
-    "expectedIdx": 376,
-    "expectedName": "Enteropatia immunoproliferativa dei Basenji",
-    "species": "dog",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
-    "additionalTokens": [
-      "alopecia",
-      "edema",
-      "diarrea"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "alopecia",
-      "edema",
-      "diarreaa"
-    ]
-  },
-  {
-    "id": "S093",
-    "expectedIdx": 139,
-    "expectedName": "Enterotossicosi da clostridi",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "ematochezia",
-    "firstSymptom": "ematochezia",
-    "additionalTokens": [
-      "disidratazione",
-      "diarrea",
-      "febbre"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "mucose secche",
-      "feci molli",
-      "piressia"
-    ]
-  },
-  {
-    "id": "S094",
-    "expectedIdx": 310,
-    "expectedName": "Epatite canina infettiva (virale).",
-    "species": "dog",
-    "age": "young",
-    "sex": "all",
-    "firstToken": "epatomegalia",
-    "firstSymptom": "epatomegalia",
-    "additionalTokens": [
-      "edema",
-      "diarrea",
-      "febbre"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "edema",
-      "diarrea",
-      "piressia"
-    ]
-  },
-  {
-    "id": "S095",
-    "expectedIdx": 309,
-    "expectedName": "Epatite granulomatosa",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "epatomegalia",
-    "firstSymptom": "epatomegalia",
-    "additionalTokens": [
-      "ascite",
-      "ittero",
-      "distensione"
-    ],
-    "absentTokens": [
-      "convulsioni",
-      "dispnea",
-      "atassia"
-    ],
-    "additionalSurface": [
-      "ascite",
-      "itterica",
-      "distensione"
-    ]
-  },
-  {
-    "id": "S096",
-    "expectedIdx": 311,
-    "expectedName": "Epatite, suppurativa e ascesso epatico",
-    "species": "all",
-    "age": "all",
-    "sex": "male",
-    "firstToken": "epatomegalia",
-    "firstSymptom": "epatomegalia",
-    "additionalTokens": [
-      "ittero",
-      "disidratazione",
-      "distensione"
-    ],
-    "absentTokens": [
-      "sincope",
-      "ematuria",
-      "disuria"
-    ],
-    "additionalSurface": [
-      "ittero",
-      "disidratato",
-      "distensione"
-    ]
-  },
-  {
-    "id": "S097",
-    "expectedIdx": 161,
-    "expectedName": "Epatopatia associata al rame",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "melena",
-    "firstSymptom": "melena",
-    "additionalTokens": [
-      "ascite",
-      "ittero",
-      "poliuria"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "ascite",
-      "itterizia",
-      "poliuria"
-    ]
-  },
-  {
-    "id": "S098",
-    "expectedIdx": 283,
-    "expectedName": "Epatopatia vacuolare di tipo glicogeno",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "polifagia",
-    "firstSymptom": "polifagia",
-    "additionalTokens": [
-      "epatomegalia",
-      "alopecia",
-      "distensione"
-    ],
-    "absentTokens": [
-      "depressione",
-      "disidratazione",
-      "prurito"
-    ],
-    "additionalSurface": [
-      "epatomegalia",
-      "alopecia",
-      "distensione"
-    ]
-  },
-  {
-    "id": "S099",
-    "expectedIdx": 224,
-    "expectedName": "Epilessia genetica (idiopatica): cani",
-    "species": "dog",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "polifagia",
-    "firstSymptom": "polifagia",
-    "additionalTokens": [
-      "polidipsia",
-      "convulsioni"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "beve molto",
-      "convulsioni"
-    ]
-  },
-  {
-    "id": "S100",
-    "expectedIdx": 228,
-    "expectedName": "Eritrocitosi",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "starnuti",
-    "firstSymptom": "starnuti",
-    "additionalTokens": [
-      "epatomegalia",
-      "disidratazione",
-      "convulsioni"
-    ],
-    "absentTokens": [
-      "vomito",
-      "febbre",
-      "diarrea"
-    ],
-    "additionalSurface": [
-      "epatomegalia",
-      "mucose secche",
-      "convulsioni"
-    ]
-  },
-  {
-    "id": "S101",
-    "expectedIdx": 527,
-    "expectedName": "Ernia diaframmatica peritoneopericardica",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "tosse",
-    "firstSymptom": "tosse",
-    "additionalTokens": [
-      "dispnea",
-      "diarrea",
-      "vomito"
-    ],
-    "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
-    ],
-    "additionalSurface": [
-      "dispnea",
-      "feci molli",
-      "vomitazioni"
-    ]
-  },
-  {
-    "id": "S102",
-    "expectedIdx": 319,
-    "expectedName": "Ernia iatale",
-    "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "anoressia",
-    "firstSymptom": "appetito ridotto",
-    "additionalTokens": [
-      "vomito"
-    ],
-    "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
-    ],
-    "additionalSurface": [
-      "vomito"
-    ]
-  },
-  {
     "id": "S103",
-    "expectedIdx": 172,
-    "expectedName": "Eruzioni cutanee da farmaci",
+    "expectedIdx": 275,
+    "expectedName": "Colpo di calore e ipertermia",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "prurito",
-    "firstSymptom": "prurito",
+    "firstToken": "coma",
+    "firstSymptom": "coma",
     "additionalTokens": [
-      "edema"
+      "melena",
+      "ipertermia",
+      "tachipnea"
     ],
     "absentTokens": [
       "depressione",
-      "polidipsia",
-      "poliuria"
+      "scolo",
+      "zoppia"
     ],
     "additionalSurface": [
-      "edema"
+      "melena",
+      "ipertermia",
+      "tachipnea"
     ]
   },
   {
     "id": "S104",
-    "expectedIdx": 504,
-    "expectedName": "Fallimento ovulatorio",
+    "expectedIdx": 661,
+    "expectedName": "Complessi ventricolari prematuri",
     "species": "all",
     "age": "all",
-    "sex": "female",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
+    "sex": "all",
+    "firstToken": "sincope_debolezza",
+    "firstSymptom": "sincope_debolezza",
     "additionalTokens": [
-      "alopecia",
-      "prurito"
+      "debolezza_inoltre",
+      "sincope",
+      "debolezza"
     ],
     "absentTokens": [
-      "vomito",
-      "anoressia",
-      "letargia"
+      "atassia",
+      "polidipsia",
+      "depressione"
     ],
     "additionalSurface": [
-      "alopecia",
-      "prurito"
+      "debolezza_inoltre",
+      "sincope",
+      "debolezza"
     ]
   },
   {
     "id": "S105",
-    "expectedIdx": 259,
-    "expectedName": "Febbre",
-    "species": "all",
+    "expectedIdx": 405,
+    "expectedName": "Comportamento di marcatura, vagabondaggio e monta: gatti",
+    "species": "cat",
     "age": "all",
     "sex": "all",
-    "firstToken": "disidratazione",
-    "firstSymptom": "disidratato",
+    "firstToken": "marcatura",
+    "firstSymptom": "marcatura",
     "additionalTokens": [
-      "depressione",
-      "edema",
-      "tachipnea"
+      "tremori"
     ],
     "absentTokens": [
-      "polidipsia",
-      "poliuria",
-      "distensione"
+      "nodulo",
+      "aggressivita",
+      "cecita"
     ],
     "additionalSurface": [
-      "depressione",
-      "edema",
-      "tachipnea"
+      "tremori"
     ]
   },
   {
     "id": "S106",
-    "expectedIdx": 594,
-    "expectedName": "Febbre maculosa delle Montagne Rocciose",
-    "species": "all",
+    "expectedIdx": 180,
+    "expectedName": "Comportamento distruttivo: cani",
+    "species": "dog",
     "age": "all",
     "sex": "all",
-    "firstToken": "starnuti",
-    "firstSymptom": "starnuti",
+    "firstToken": "marcatura",
+    "firstSymptom": "marcatura",
     "additionalTokens": [
-      "ematuria",
-      "melena",
-      "depressione"
+      "aggressivita",
+      "ansia"
     ],
     "absentTokens": [
-      "vomito",
-      "diarrea",
-      "tachipnea"
+      "ematuria",
+      "melena",
+      "pallore"
     ],
     "additionalSurface": [
-      "sangue nelle urine",
-      "melena",
-      "depressione"
+      "aggressivita",
+      "ansia"
     ]
   },
   {
     "id": "S107",
-    "expectedIdx": 580,
-    "expectedName": "Febbre Q",
+    "expectedIdx": 585,
+    "expectedName": "Condizioni dell'articolazione della spalla, dei legamenti e dei tendini",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "depressione",
-    "firstSymptom": "depressione",
+    "firstToken": "zoppia",
+    "firstSymptom": "zoppa",
     "additionalTokens": [
-      "atassia",
-      "convulsioni",
-      "febbre"
+      "edema"
     ],
     "absentTokens": [
-      "polidipsia",
-      "poliuria",
-      "distensione"
+      "diarrea",
+      "debolezza",
+      "febbre"
     ],
     "additionalSurface": [
-      "atassia",
-      "convulsioni",
-      "piressia"
+      "edema"
     ]
   },
   {
     "id": "S108",
-    "expectedIdx": 531,
-    "expectedName": "Feocromocitoma",
+    "expectedIdx": 124,
+    "expectedName": "Condrosarcoma, seni nasali e paranasali",
     "species": "all",
     "age": "senior",
     "sex": "all",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
+    "firstToken": "bilaterale_dolore",
+    "firstSymptom": "bilaterale_dolore",
     "additionalTokens": [
-      "disidratazione",
-      "poliuria",
-      "polidipsia"
+      "dolore_alla",
+      "starnuti",
+      "convulsioni"
     ],
     "absentTokens": [
-      "febbre",
-      "convulsioni",
-      "atassia"
+      "dispnea",
+      "edema",
+      "emorragia"
     ],
     "additionalSurface": [
-      "disidratato",
-      "urina molto",
-      "sete aumentata"
+      "dolore_alla",
+      "starnuti",
+      "convulsioni"
     ]
   },
   {
     "id": "S109",
-    "expectedIdx": 263,
-    "expectedName": "Fibrosarcoma, seno nasale e paranasale",
-    "species": "all",
-    "age": "senior",
+    "expectedIdx": 576,
+    "expectedName": "Convulsioni (convulsioni, stato epilettico) - Cani",
+    "species": "dog",
+    "age": "all",
     "sex": "all",
-    "firstToken": "starnuti",
-    "firstSymptom": "starnuti",
+    "firstToken": "salivazione",
+    "firstSymptom": "salivazione",
     "additionalTokens": [
+      "ipertermia",
+      "tremori",
       "convulsioni"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "ittero",
+      "ansia",
+      "alopecia"
     ],
     "additionalSurface": [
+      "ipertermia",
+      "tremori",
       "convulsioni"
     ]
   },
   {
     "id": "S110",
-    "expectedIdx": 289,
-    "expectedName": "Filariosi cardiopolmonare: gatti",
-    "species": "all",
+    "expectedIdx": 575,
+    "expectedName": "Convulsioni (convulsioni, stato epilettico) - Gatti",
+    "species": "cat",
     "age": "all",
-    "sex": "male",
-    "firstToken": "tosse",
-    "firstSymptom": "tosse",
+    "sex": "all",
+    "firstToken": "salivazione",
+    "firstSymptom": "salivazione",
     "additionalTokens": [
-      "dispnea",
-      "vomito"
+      "ipertermia",
+      "tremori",
+      "depressione"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "tosse",
+      "poliuria",
+      "atassia"
     ],
     "additionalSurface": [
-      "difficolta respiratoria",
-      "vomitto"
+      "ipertermia",
+      "tremori",
+      "depressione"
     ]
   },
   {
     "id": "S111",
-    "expectedIdx": 55,
-    "expectedName": "Fistola artero-venosa e malformazione artero-venosa",
+    "expectedIdx": 151,
+    "expectedName": "Coprofagia e Pica",
     "species": "all",
-    "age": "all",
+    "age": "adult",
     "sex": "all",
-    "firstToken": "ascite",
-    "firstSymptom": "ascite",
+    "firstToken": "pallore",
+    "firstSymptom": "pallore",
     "additionalTokens": [
-      "zoppia",
-      "edema",
-      "tachipnea"
+      "debolezza",
+      "debolezza_anemia",
+      "pallore_debolezza"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "edema",
+      "emorragia",
+      "disidratazione"
     ],
     "additionalSurface": [
-      "difficolta a camminare",
-      "edema",
-      "tachipnea"
+      "debolezza",
+      "debolezza_anemia",
+      "pallore_debolezza"
     ]
   },
   {
     "id": "S112",
-    "expectedIdx": 264,
-    "expectedName": "Flatulenza",
+    "expectedIdx": 125,
+    "expectedName": "Corioretinite",
     "species": "all",
     "age": "all",
-    "sex": "all",
-    "firstToken": "distensione",
-    "firstSymptom": "distensione",
+    "sex": "male",
+    "firstToken": "cecita",
+    "firstSymptom": "cecita",
     "additionalTokens": [
-      "tachipnea",
-      "dispnea",
-      "diarrea"
+      "emorragia"
     ],
     "absentTokens": [
-      "anoressia",
-      "letargia",
-      "febbre"
+      "tachipnea",
+      "collasso",
+      "zoppia"
     ],
     "additionalSurface": [
-      "respirazione rapida",
-      "difficolta respiratoria",
-      "diarreaa"
+      "emorragia"
     ]
   },
   {
     "id": "S113",
-    "expectedIdx": 271,
-    "expectedName": "Gastrite cronica",
+    "expectedIdx": 157,
+    "expectedName": "Criptococcosi",
     "species": "all",
-    "age": "all",
-    "sex": "all",
-    "firstToken": "melena",
-    "firstSymptom": "melena",
+    "age": "adult",
+    "sex": "male",
+    "firstToken": "croste",
+    "firstSymptom": "croste",
     "additionalTokens": [
-      "disidratazione",
-      "distensione",
-      "polidipsia"
+      "cecita",
+      "atassia",
+      "tosse"
     ],
     "absentTokens": [
       "depressione",
-      "poliuria",
-      "alopecia"
+      "tachipnea",
+      "collasso"
     ],
     "additionalSurface": [
-      "mucose secche",
-      "distensione",
-      "sete aumentata"
+      "cecita",
+      "atassia",
+      "tosse"
     ]
   },
   {
     "id": "S114",
-    "expectedIdx": 274,
-    "expectedName": "Gastroenterite eosinofila",
+    "expectedIdx": 158,
+    "expectedName": "Criptorchidismo",
     "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "melena",
-    "firstSymptom": "melena",
+    "age": "young",
+    "sex": "female",
+    "firstToken": "pene_dolore",
+    "firstSymptom": "pene_dolore",
     "additionalTokens": [
-      "disidratazione",
-      "diarrea",
-      "anoressia"
+      "marcatura",
+      "alopecia",
+      "zoppia"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "tremori",
+      "ulcere",
+      "sincope"
     ],
     "additionalSurface": [
-      "mucose secche",
-      "diarrea",
-      "appetito ridotto"
+      "marcatura",
+      "alopecia",
+      "zoppa"
     ]
   },
   {
     "id": "S115",
-    "expectedIdx": 273,
-    "expectedName": "Gastroenterite, sindrome da diarrea emorragica acuta",
-    "species": "dog",
-    "age": "adult",
+    "expectedIdx": 10,
+    "expectedName": "Danno renale acuto",
+    "species": "cat",
+    "age": "all",
     "sex": "all",
-    "firstToken": "disidratazione",
-    "firstSymptom": "disidratazione",
+    "firstToken": "poliuria",
+    "firstSymptom": "minzione frequente",
     "additionalTokens": [
-      "diarrea",
-      "febbre",
-      "letargia"
-    ],
-    "absentTokens": [
-      "convulsioni",
-      "dispnea",
-      "atassia"
-    ],
-    "additionalSurface": [
-      "scariche liquide",
-      "ipertermia",
-      "letargia"
-    ]
-  },
-  {
-    "id": "S116",
-    "expectedIdx": 352,
-    "expectedName": "Gastropatia ipertrofica del piloro, cronica",
-    "species": "all",
-    "age": "adult",
-    "sex": "all",
-    "firstToken": "anoressia",
-    "firstSymptom": "appetito ridotto",
-    "additionalTokens": [
+      "disidratazione",
+      "emorragia",
       "vomito"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "ematochezia",
+      "iporessia",
+      "ematemesi"
     ],
     "additionalSurface": [
+      "disidratato",
+      "emorragia",
       "emesi"
     ]
   },
   {
-    "id": "S117",
-    "expectedIdx": 281,
-    "expectedName": "Glicosuria",
-    "species": "all",
-    "age": "adult",
+    "id": "S116",
+    "expectedIdx": 222,
+    "expectedName": "Debolezza/collasso indotto dall'esercizio fisico nei Labrador Retriever",
+    "species": "dog",
+    "age": "all",
     "sex": "all",
-    "firstToken": "poliuria",
-    "firstSymptom": "urina molto",
+    "firstToken": "sospetta_debolezza",
+    "firstSymptom": "sospetta_debolezza",
     "additionalTokens": [
-      "polidipsia"
+      "debolezza_collasso",
+      "ipertermia",
+      "collasso"
     ],
     "absentTokens": [
-      "epatomegalia",
-      "sincope",
-      "ematuria"
+      "ittero",
+      "ansia",
+      "alopecia"
     ],
     "additionalSurface": [
-      "sete aumentata"
+      "debolezza_collasso",
+      "ipertermia",
+      "collasso"
+    ]
+  },
+  {
+    "id": "S117",
+    "expectedIdx": 559,
+    "expectedName": "Degenerazione retinica",
+    "species": "all",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "cecita",
+    "firstSymptom": "cecita",
+    "additionalTokens": [
+      "aggressivita"
+    ],
+    "absentTokens": [
+      "poliuria",
+      "atassia",
+      "polidipsia"
+    ],
+    "additionalSurface": [
+      "aggressivita"
     ]
   },
   {
     "id": "S118",
-    "expectedIdx": 279,
-    "expectedName": "Glomerulonefrite",
+    "expectedIdx": 166,
+    "expectedName": "Demodicosi",
     "species": "all",
-    "age": "adult",
-    "sex": "male",
-    "firstToken": "poliuria",
-    "firstSymptom": "poliurua",
+    "age": "all",
+    "sex": "all",
+    "firstToken": "croste",
+    "firstSymptom": "croste",
     "additionalTokens": [
-      "polidipsia",
-      "edema",
-      "dispnea"
+      "prurito",
+      "alopecia"
     ],
     "absentTokens": [
-      "anoressia",
-      "diarrea",
-      "convulsioni"
+      "marcatura",
+      "stomatite",
+      "deperimento"
     ],
     "additionalSurface": [
-      "polidipsia",
-      "edema",
-      "dispnea"
+      "prurito",
+      "alopecia"
     ]
   },
   {
     "id": "S119",
-    "expectedIdx": 280,
-    "expectedName": "Glucagonoma",
+    "expectedIdx": 190,
+    "expectedName": "Dente/Denti scoloriti",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "poliuria",
-    "firstSymptom": "poliuria",
+    "firstToken": "dolore_emorragia",
+    "firstSymptom": "dolore_emorragia",
     "additionalTokens": [
-      "polidipsia",
-      "diarrea",
-      "letargia"
+      "emorragia",
+      "dolore"
     ],
     "absentTokens": [
-      "depressione",
-      "distensione",
-      "alopecia"
+      "alopecia",
+      "prurito",
+      "tremori"
     ],
     "additionalSurface": [
-      "beve molto",
-      "scariche liquide",
-      "letarggia"
+      "emorragia",
+      "dolore"
     ]
   },
   {
     "id": "S120",
-    "expectedIdx": 373,
-    "expectedName": "Ileo",
+    "expectedIdx": 62,
+    "expectedName": "Dermatite atopica",
     "species": "all",
     "age": "all",
     "sex": "all",
-    "firstToken": "distensione",
-    "firstSymptom": "distensione",
+    "firstToken": "congiuntivite",
+    "firstSymptom": "congiuntivite",
     "additionalTokens": [
-      "tosse",
-      "diarrea",
-      "letargia"
+      "croste",
+      "prurito",
+      "ulcere"
     ],
     "absentTokens": [
-      "depressione",
-      "polidipsia",
-      "poliuria"
+      "ematuria",
+      "melena",
+      "pallore"
     ],
     "additionalSurface": [
-      "tosse",
-      "diarreaa",
-      "letargia"
+      "croste",
+      "prurito",
+      "ulcere"
     ]
   }
 ]

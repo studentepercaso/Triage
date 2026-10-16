@@ -794,11 +794,18 @@ const SYMPTOM_PHRASE_ALIASES = [
   [/\bcalo ponderale\b/g, "perdita_peso"],
   [/\bperdita di peso\b/g, "perdita_peso"],
   [/\bperde peso\b/g, "perdita_peso"],
+  [/\bdanno renale acuto\b/g, "danno_renale_acuto"],
+  [/\binsufficienza renale acuta\b/g, "danno_renale_acuto"],
+  [/\bmalattia del disco intervertebrale\b/g, "malattia_del_disco_intervertebrale"],
+  [/\bmalattia mixomatosa della valvola mitrale\b/g, "malattia_mixomatosa_della_valvola_mitrale"],
+  [/\binfezione del tratto urinario inferiore\b/g, "infezione_del_tratto_urinario_inferiore"],
+  [/\binfezione del tratto urinario\b/g, "infezione_del_tratto_urinario_inferiore"],
+  [/\binfezione urinaria\b/g, "infezione_del_tratto_urinario_inferiore"],
   [/\blesioni cutanee\b/g, "lesioni_cutanee"],
   [/\blesioni circolari\b/g, "lesioni_circolari"],
   [/\binfezioni ricorrenti\b/g, "infezioni_ricorrenti"],
-  [/\bappetito ridotto\b/g, "anoressia"],
-  [/\bscarso appetito\b/g, "anoressia"],
+  [/\bappetito ridotto\b/g, "iporessia"],
+  [/\bscarso appetito\b/g, "iporessia"],
   [/\bnon mangia\b/g, "anoressia"],
   [/\bfeci molli\b/g, "diarrea"],
   [/\bfeci liquide\b/g, "diarrea"],
@@ -812,35 +819,35 @@ const SYMPTOM_PHRASE_ALIASES = [
   [/\bminzione frequente\b/g, "poliuria"],
   [/\brespiro rapido\b/g, "tachipnea"],
   [/\brespirazione rapida\b/g, "tachipnea"],
-  [/\bdeperimento\b/g, "letargia"],
+  [/\bdeperimento\b/g, "deperimento"],
   [/\bdifficolta respiratoria\b/g, "dispnea"],
   [/\brespiro affannoso\b/g, "dispnea"],
-  [/\brespiro rumoroso\b/g, "dispnea"],
-  [/\btachipnea\b/g, "respirazione"],
+  [/\brespiro rumoroso\b/g, "respiro_rumoroso"],
+  [/\btachipnea\b/g, "tachipnea"],
   [/\bsangue nelle urine\b/g, "ematuria"],
   [/\burine con sangue\b/g, "ematuria"],
-  [/\bdifficolta a urinare\b/g, "stranguria disuria urina"],
-  [/\bsforzo a urinare\b/g, "stranguria disuria urina"],
-  [/\bstarnuti\b/g, "starnuti rinite"],
-  [/\brinosinusite\b/g, "starnuti rinite"],
-  [/\brinite\b/g, "starnuti rinite"],
-  [/\bscolo nasale\b/g, "starnuti rinite"],
-  [/\bulcere orali\b/g, "stomatite"],
-  [/\bcongiuntivite\b/g, "congiuntiva"],
+  [/\bdifficolta a urinare\b/g, "disuria"],
+  [/\bsforzo a urinare\b/g, "stranguria"],
+  [/\bstarnuti\b/g, "starnuti"],
+  [/\brinosinusite\b/g, "rinosinusite"],
+  [/\brinite\b/g, "rinite"],
+  [/\bscolo nasale\b/g, "scolo_nasale"],
+  [/\bulcere orali\b/g, "ulcere_orali"],
+  [/\bcongiuntivite\b/g, "congiuntivite"],
   [/\bpallore mucose\b/g, "pallore"],
-  [/\bmucose\s+secche\b/g, "disidratazione"],
-  [/\bmucose\s+asciutte\b/g, "disidratazione"],
-  [/\bsecchezza\s+delle\s+mucose\b/g, "disidratazione"],
-  [/\bcongiuntiva\b/g, "congiuntivite"],
-  [/\bdisuria\b/g, "disuria urina"],
-  [/\bstranguria\b/g, "stranguria urina"],
-  [/\bpollachiuria\b/g, "pollachiuria urina"],
-  [/\bematuria\b/g, "ematuria urina"],
+  [/\bmucose\s+secche\b/g, "mucose_secche"],
+  [/\bmucose\s+asciutte\b/g, "mucose_asciutte"],
+  [/\bsecchezza\s+delle\s+mucose\b/g, "secchezza_mucose"],
+  [/\bcongiuntiva\b/g, "congiuntiva"],
+  [/\bdisuria\b/g, "disuria"],
+  [/\bstranguria\b/g, "stranguria"],
+  [/\bpollachiuria\b/g, "pollachiuria"],
+  [/\bematuria\b/g, "ematuria"],
 ];
 
 const SYMPTOM_TOKEN_ALIASES = new Map([
-  ["iporessia", "anoressia"],
-  ["iporexia", "anoressia"],
+  ["iporessia", "iporessia"],
+  ["iporexia", "iporessia"],
   ["anoressico", "anoressia"],
   ["anoressica", "anoressia"],
   ["anoressici", "anoressia"],
@@ -870,7 +877,7 @@ const SYMPTOM_TOKEN_ALIASES = new Map([
   ["poliurici", "poliuria"],
   ["poliuriche", "poliuria"],
   ["ipersalivazione", "ptialismo"],
-  ["ptialismo", "salivazione"],
+  ["ptialismo", "ptialismo"],
   ["polidipsico", "polidipsia"],
   ["polidipsica", "polidipsia"],
   ["polidipsici", "polidipsia"],
@@ -886,22 +893,22 @@ const SYMPTOM_TOKEN_ALIASES = new Map([
   ["dispnoico", "dispnea"],
   ["dispnoica", "dispnea"],
   ["dispnea", "dispnea"],
-  ["depressione", "letargia"],
-  ["inappetenza", "anoressia"],
+  ["depressione", "depressione"],
+  ["inappetenza", "inappetenza"],
   ["atassiche", "atassia"],
   ["atassici", "atassia"],
   ["atassico", "atassia"],
-  ["pallore", "mucose"],
-  ["ascite", "versamento"],
-  ["salivazione", "saliva"],
-  ["congiuntiviti", "congiuntiva"],
-  ["congiuntivite", "congiuntiva"],
+  ["pallore", "pallore"],
+  ["ascite", "ascite"],
+  ["salivazione", "salivazione"],
+  ["congiuntiviti", "congiuntivite"],
+  ["congiuntivite", "congiuntivite"],
   ["stomatiti", "stomatite"],
-  ["ulcere", "stomatite"],
-  ["pustole", "foruncolosi"],
-  ["croste", "squame"],
+  ["ulcere", "ulcere"],
+  ["pustole", "pustole"],
+  ["croste", "croste"],
   ["circolari", "circolare"],
-  ["mucosita", "mucose"],
+  ["mucosita", "mucosita"],
   ["pruriginoso", "prurito"],
   ["pruriginosa", "prurito"],
   ["pruriginosi", "prurito"],
@@ -913,23 +920,23 @@ const SYMPTOM_TOKEN_ALIASES = new Map([
   ["itterica", "ittero"],
   ["itterizia", "ittero"],
   ["piressia", "febbre"],
-  ["ipertermia", "febbre"],
+  ["ipertermia", "ipertermia"],
   ["disidratato", "disidratazione"],
   ["disidratata", "disidratazione"],
   ["disidratati", "disidratazione"],
   ["disidratate", "disidratazione"],
-  ["deperimento", "letargia"],
+  ["deperimento", "deperimento"],
   // abbreviazioni cliniche ricorrenti
   ["ckd", "malattia_renale_cronica"],
   ["crf", "malattia_renale_cronica"],
-  ["aki", "insufficienza_renale_acuta"],
-  ["arf", "insufficienza_renale_acuta"],
+  ["aki", "danno_renale_acuto"],
+  ["arf", "danno_renale_acuto"],
   ["imha", "anemia_immunomediata"],
-  ["ivdd", "disco_intervertebrale"],
+  ["ivdd", "malattia_del_disco_intervertebrale"],
   ["hcm", "cardiomiopatia_ipertrofica"],
   ["dcm", "cardiomiopatia_dilatativa"],
-  ["mmvd", "valvola_mitrale"],
-  ["uti", "infezione_urinaria"],
+  ["mmvd", "malattia_mixomatosa_della_valvola_mitrale"],
+  ["uti", "infezione_del_tratto_urinario_inferiore"],
   // typo frequenti
   ["letarggia", "letargia"],
   ["vomitto", "vomito"],
@@ -1000,7 +1007,13 @@ const SYMPTOM_NEGATION_CUES = new Set([
 ]);
 
 const SYMPTOM_NEGATION_BOUNDARIES = new Set([
+  "clinicalboundary",
   "ma",
+  "con",
+  "mentre",
+  "presenza",
+  "presente",
+  "presenti",
   "pero",
   "pero",
   "tuttavia",
@@ -1009,16 +1022,110 @@ const SYMPTOM_NEGATION_BOUNDARIES = new Set([
   "oppure",
 ]);
 
+// Parole che descrivono polarita, intensita o tempo: sono metadati del sintomo,
+// non sintomi autonomi e non devono entrare nel ranking.
+const CLINICAL_INPUT_METADATA_TOKENS = new Set([
+  ...SYMPTOM_NEGATION_CUES,
+  ...SYMPTOM_NEGATION_BOUNDARIES,
+  "e",
+  "o",
+  "ed",
+  "oppure",
+  "presente",
+  "presenti",
+  "positivo",
+  "positiva",
+  "negativo",
+  "negativa",
+  "acuto",
+  "acuta",
+  "acuti",
+  "acute",
+  "subacuto",
+  "subacuta",
+  "cronico",
+  "cronica",
+  "cronici",
+  "croniche",
+  "persistente",
+  "persistenti",
+  "ricorrente",
+  "ricorrenti",
+  "grave",
+  "gravi",
+  "severo",
+  "severa",
+  "severi",
+  "severe",
+  "marcato",
+  "marcata",
+  "intenso",
+  "intensa",
+  "profondo",
+  "profonda",
+  "moderato",
+  "moderata",
+  "medio",
+  "media",
+  "lieve",
+  "lievi",
+  "modesto",
+  "modesta",
+  "oggi",
+  "ieri",
+  "ora",
+  "ore",
+  "giorno",
+  "giorni",
+  "settimana",
+  "settimane",
+  "mese",
+  "mesi",
+  "anno",
+  "anni",
+  "da",
+  "di",
+  "dal",
+  "dalla",
+  "nelle",
+  "ultime",
+  "rilevato",
+  "rilevata",
+  "rilevati",
+  "rilevate",
+  "osservato",
+  "osservata",
+  "osservati",
+  "osservate",
+  "evidenziato",
+  "evidenziata",
+  "evidenziati",
+  "evidenziate",
+  "riferito",
+  "riferita",
+  "riferiti",
+  "riferite",
+]);
+
+const CLINICAL_RED_FLAG_CONTEXT_TOKENS = new Set([
+  "acuto",
+  "acuta",
+  "acuti",
+  "acute",
+  "improvviso",
+  "improvvisa",
+]);
+
 const CLINICAL_SEVERITY_HINTS = Object.freeze([
-  { level: "severe", re: /\bgrave|gravi|severo|severa|severi|severe|marcato|marcata|intenso|intensa|profondo|profonda\b/ },
-  { level: "moderate", re: /\bmoderato|moderata|moderati|moderate|medio|media\b/ },
-  { level: "mild", re: /\blieve|lievi|mild|modesto|modesta\b/ },
+  { level: "severe", re: /\b(?:grave|gravi|severo|severa|severi|severe|marcato|marcata|intenso|intensa|profondo|profonda)\b/ },
+  { level: "moderate", re: /\b(?:moderato|moderata|moderati|moderate|medio|media)\b/ },
+  { level: "mild", re: /\b(?:lieve|lievi|mild|modesto|modesta)\b/ },
 ]);
 
 const CLINICAL_DURATION_HINTS = Object.freeze([
-  { bucket: "acute", re: /\bacut|improvvis|sudden|oggi|ieri|ore|ora|<\s*48h\b/ },
-  { bucket: "subacute", re: /\bsubacut|giorni|1-2 settimane|7-14 giorni\b/ },
-  { bucket: "chronic", re: /\bcronic|da mesi|da settimane|persisten|ricorrent|recurrent\b/ },
+  { bucket: "acute", re: /\b(?:acut\w*|improvvis\w*|sudden|oggi|ieri|ora|ore|48\s*h)\b/ },
+  { bucket: "subacute", re: /\b(?:subacut\w*|giorni|1\s*2\s*settimane|7\s*14\s*giorni)\b/ },
+  { bucket: "chronic", re: /\b(?:cronic\w*|da\s+(?:\d+\s+)?mesi|da\s+(?:\d+\s+)?settimane|persisten\w*|ricorrent\w*|recurrent)\b/ },
 ]);
 
 const HEADER_SIGNATURE_TOKENS_IT = ["classe", "principio", "genere", "specie", "nomi", "comuni", "clinico", "panoramica", "trattamento", "segni"];
@@ -1072,7 +1179,6 @@ const BAYES_PROFILE_PRIOR = Object.freeze({
   chronicMatchBoost: 0.09,
   acuteMatchBoost: 0.07,
   durationMismatchPenalty: -0.08,
-  examCoverageBoost: 0.05,
 });
 
 const BAYES_DECISION_EPS = 1e-6;
@@ -1097,8 +1203,25 @@ const PREVALENCE_PERCENT_RX = /(\d+(?:[.,]\d+)?)\s*%/g;
 const SYMPTOM_CANONICAL_SINGLE_TOKENS = new Set(
   [...SYMPTOM_TOKEN_ALIASES.values()]
     .map((x) => (x ?? "").toString().trim())
-    .filter((x) => x && !x.includes(" "))
+    .filter((x) => x && !x.includes(" ") && !x.includes("_"))
 );
+
+const SYMPTOM_CANONICAL_COMPOUND_TOKENS = new Set(
+  [...SYMPTOM_TOKEN_ALIASES.values()]
+    .map((x) => (x ?? "").toString().trim())
+    .filter((x) => x.includes("_"))
+);
+
+const CONTROLLED_DIAGNOSTIC_COMPOUND_TOKENS = new Set([
+  "malattia_renale_cronica",
+  "danno_renale_acuto",
+  "anemia_immunomediata",
+  "malattia_del_disco_intervertebrale",
+  "cardiomiopatia_ipertrofica",
+  "cardiomiopatia_dilatativa",
+  "malattia_mixomatosa_della_valvola_mitrale",
+  "infezione_del_tratto_urinario_inferiore",
+]);
 
 const TRIAGE_STRONG_SINGLE_TOKENS = new Set([
   "vomito",
@@ -1125,6 +1248,7 @@ const TRIAGE_STRONG_SINGLE_TOKENS = new Set([
   "pollachiuria",
   "disidratazione",
   "convulsioni",
+  "coma",
   "atassia",
   "sincope",
   "ascite",
@@ -1369,6 +1493,13 @@ function normalizeForSearch(text) {
     .trim();
 }
 
+function containsNormalizedTerm(haystack, needle) {
+  const hay = normalizeForSearch((haystack ?? "").toString().replaceAll("_", " "));
+  const term = normalizeForSearch((needle ?? "").toString().replaceAll("_", " "));
+  if (!hay || !term) return false;
+  return ` ${hay} `.includes(` ${term} `);
+}
+
 function firstNonBlankValue(values) {
   for (const value of values) {
     if (value === null || value === undefined) continue;
@@ -1379,7 +1510,18 @@ function firstNonBlankValue(values) {
 }
 
 function normalizeSymptomText(text) {
-  let t = normalizeForSearch(text);
+  // Normalizzazione dedicata ai sintomi: conserva gli underscore dei concetti
+  // canonici, quindi una seconda normalizzazione produce lo stesso risultato.
+  let t = stripInvisibleFormattingChars(text)
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, "")
+    .replace(/\bpu\s*\/\s*pd\b/g, "poliuria polidipsia")
+    .replace(/\bpoliuria\s*\/\s*polidipsia\b/g, "poliuria polidipsia")
+    .replace(/\bpolidipsia\s*\/\s*poliuria\b/g, "poliuria polidipsia")
+    .replace(/[^a-z0-9_\s]/gi, " ")
+    .replace(/\s+/g, " ")
+    .trim();
   if (!t) return "";
   for (const [rx, repl] of SYMPTOM_PHRASE_ALIASES) {
     t = t.replace(rx, ` ${repl} `);
@@ -1429,47 +1571,112 @@ function detectClinicalDuration(normText) {
   return "unknown";
 }
 
-function extractNegatedTokens(normText) {
+function expandClinicalInputShorthand(rawText) {
+  let text = stripInvisibleFormattingChars(rawText).toString();
+  if (!text.trim()) return "";
+
+  // Notazioni polarizzate accettate solo quando il segno e' esplicito.
+  // "v/d" da solo resta intenzionalmente non interpretato (fail-safe).
+  text = text.replace(/\bno\s+v\s*\/\s*d\b/gi, " senza vomito e diarrea clinicalboundary ");
+  text = text.replace(/(^|[\s,;])v\s*-(?=$|[\s,;])/gi, "$1 senza vomito clinicalboundary ");
+  text = text.replace(/(^|[\s,;])v\s*\+(?=$|[\s,;])/gi, "$1 clinicalboundary vomito clinicalboundary ");
+  text = text.replace(/(^|[\s,;])d\s*-(?=$|[\s,;])/gi, "$1 senza diarrea clinicalboundary ");
+  text = text.replace(/(^|[\s,;])d\s*\+(?=$|[\s,;])/gi, "$1 clinicalboundary diarrea clinicalboundary ");
+
+  // La punteggiatura forte chiude lo scope di una negazione.
+  return text.replace(/[;,.:]+/g, " clinicalboundary ");
+}
+
+function postposedNegationEnd(words, symptomIndex) {
+  let cursor = symptomIndex + 1;
+  while (cursor < words.length && CLINICAL_RED_FLAG_CONTEXT_TOKENS.has(words[cursor])) cursor += 1;
+  const next = words[cursor] ?? "";
+  if (/^assent(?:e|i)$/.test(next)) return cursor;
+  const outcome = words[cursor + 1] ?? "";
+  if (next === "non" && /^(?:present|rilevat|osservat|evidenziat|riferit)(?:e|o|a|i)?$/.test(outcome)) {
+    return cursor + 1;
+  }
+  return -1;
+}
+
+function extractPolarizedSymptomTokens(normText) {
   const src = normalizeSymptomText(normText);
-  if (!src) return [];
+  if (!src) return { presentTokens: [], presentMatchTokens: [], negatedTokens: [], presentSurfaceText: "" };
 
   const words = src.split(" ").map((x) => x.trim()).filter(Boolean);
-  const out = new Set();
-  for (let i = 0; i < words.length; i++) {
-    const w = words[i];
-    if (!SYMPTOM_NEGATION_CUES.has(w)) continue;
+  const presentWords = [];
+  const negatedWords = [];
+  const presentSurfaceWords = [];
+  let negatedScope = false;
 
-    let captured = 0;
-    for (let j = i + 1; j < words.length && captured < 4; j++) {
-      const cand = canonicalizeSymptomToken(words[j]);
-      if (!cand) continue;
-      if (SYMPTOM_NEGATION_BOUNDARIES.has(cand)) break;
-      if (SYMPTOM_NEGATION_CUES.has(cand)) break;
-      if (cand.length < 3 || cand.length > 28) continue;
-      if (!isMatchableSymptomToken(cand)) continue;
-      out.add(cand);
-      captured += 1;
+  for (let i = 0; i < words.length; i++) {
+    const word = words[i];
+    if (SYMPTOM_NEGATION_BOUNDARIES.has(word)) {
+      negatedScope = false;
+      continue;
     }
+    if (SYMPTOM_NEGATION_CUES.has(word)) {
+      negatedScope = true;
+      continue;
+    }
+
+    const canonical = canonicalizeSymptomToken(word);
+    const negativeEnd = postposedNegationEnd(words, i);
+    if (negativeEnd >= 0) {
+      if (canonical && isMatchableSymptomToken(canonical)) negatedWords.push(word);
+      i = negativeEnd;
+      negatedScope = false;
+      continue;
+    }
+
+    if (negatedScope) {
+      if (canonical && isMatchableSymptomToken(canonical)) negatedWords.push(word);
+      continue;
+    }
+
+    // La superficie positiva serve anche alle red flag multi-parola: conserva
+    // le parole del segmento (incluse quelle generiche o connettive) dopo aver
+    // rimosso gli scope negati. Il matching clinico resta invece conservativo.
+    const isMetadata = CLINICAL_INPUT_METADATA_TOKENS.has(word) || /\d/.test(word);
+    if (!isMetadata || CLINICAL_RED_FLAG_CONTEXT_TOKENS.has(word) || word === "di") {
+      presentSurfaceWords.push(word);
+    }
+    if (isMetadata) continue;
+    if (!canonical || !isMatchableSymptomToken(canonical)) continue;
+    presentWords.push(word);
   }
-  return [...out];
+
+  const negatedTokens = buildSymptomMatchTokens(negatedWords.join(" "));
+  const negatedSet = new Set(negatedTokens);
+  const presentTokens = extractQueryTokens(presentWords.join(" ")).filter((token) => !negatedSet.has(token));
+  const presentMatchTokens = buildSymptomMatchTokens(presentWords.join(" ")).filter((token) => !negatedSet.has(token));
+  return {
+    presentTokens,
+    presentMatchTokens,
+    negatedTokens,
+    presentSurfaceText: presentSurfaceWords.join(" ").replaceAll("_", " "),
+  };
+}
+
+function extractNegatedTokens(normText) {
+  return extractPolarizedSymptomTokens(normText).negatedTokens;
 }
 
 function parseClinicalSymptomInput(rawText) {
-  const normalizedText = normalizeSymptomText(rawText);
+  const expandedText = expandClinicalInputShorthand(rawText);
+  const normalizedText = normalizeSymptomText(expandedText);
   const severity = detectClinicalSeverity(normalizedText);
   const duration = detectClinicalDuration(normalizedText);
-  const negatedTokens = extractNegatedTokens(normalizedText);
-  const extracted = extractQueryTokens(normalizedText);
-  const matchTokens = buildSymptomMatchTokens(normalizedText);
-  const presentTokens = extracted.filter((token) => !negatedTokens.includes(token));
-  const presentMatchTokens = presentTokens.filter((token) => isMatchableSymptomToken(token));
+  const { presentTokens, presentMatchTokens, negatedTokens, presentSurfaceText } = extractPolarizedSymptomTokens(normalizedText);
 
   return {
     normalizedText,
     presentTokens,
     presentMatchTokens,
-    matchTokens,
+    // Alias retrocompatibile: non deve mai reintrodurre i token negati.
+    matchTokens: presentMatchTokens,
     negatedTokens,
+    presentSurfaceText,
     severity,
     duration,
     severityFactor: CLINICAL_INPUT_SEVERITY_FACTOR[severity] ?? 1.0,
@@ -1506,7 +1713,7 @@ function boundedLevenshtein(a, b, maxDist) {
   return prev[t.length];
 }
 
-function fuzzySymptomTokenSuggestions(token, maxDist = 1) {
+function fuzzySymptomTokenCandidates(token, maxDist = 1) {
   const src = (token ?? "").toString().trim();
   if (!src || src.length < FUZZY_TOKEN_MIN_LEN || src.includes("_")) return [];
   const df = state.symptomDf ?? new Map();
@@ -1526,7 +1733,28 @@ function fuzzySymptomTokenSuggestions(token, maxDist = 1) {
   }
 
   out.sort((a, b) => a.dist - b.dist || b.freq - a.freq || a.token.localeCompare(b.token));
-  return out.slice(0, FUZZY_TOKEN_MAX_SUGGESTIONS).map((x) => x.token);
+  return out.slice(0, FUZZY_TOKEN_MAX_SUGGESTIONS);
+}
+
+function fuzzySymptomTokenSuggestions(token, maxDist = 1) {
+  return fuzzySymptomTokenCandidates(token, maxDist).map((item) => item.token);
+}
+
+function resolveUnambiguousFuzzySymptomToken(token) {
+  const src = (token ?? "").toString().trim();
+  if (!src || src.includes("_")) return src;
+  const df = state.symptomDf ?? new Map();
+  if (!df.size || df.has(src) || src.length < FUZZY_TOKEN_MIN_LEN) return src;
+
+  const maxDist = src.length >= 8 ? 2 : 1;
+  const ranked = fuzzySymptomTokenCandidates(src, maxDist);
+  if (!ranked.length) return src;
+  const bestDistance = ranked[0].dist;
+  const bestClinical = ranked.filter(
+    (item) => item.dist === bestDistance && isActionableQuestionToken(item.token)
+  );
+  // Una sola alternativa clinica al miglior edit-distance; altrimenti fail-safe.
+  return bestClinical.length === 1 ? bestClinical[0].token : src;
 }
 
 function prettyToken(token) {
@@ -1590,6 +1818,7 @@ const CLINICAL_QUESTION_MAP = new Map([
   ["periuria", "Urina fuori dalla lettiera/in posti inappropriati?"],
   // Neurologico
   ["convulsioni", "Ci sono state convulsioni?"],
+  ["coma", "Il paziente presenta coma o grave alterazione dello stato di coscienza?"],
   ["atassia", "C'e' incoordinazione nei movimenti (atassia)?"],
   ["paresi", "C'e' debolezza degli arti (paresi)?"],
   ["paralisi", "C'e' paralisi di uno o piu' arti?"],
@@ -1973,6 +2202,14 @@ function compactQuestionTokenFromPhrase(phraseNorm) {
   return `${a}_${b}`;
 }
 
+function isValidSymptomTokenShape(token) {
+  const value = (token ?? "").toString().trim();
+  if (!value || value.length < 3 || value.length > 80 || /\d/.test(value)) return false;
+  const parts = value.split("_").filter(Boolean);
+  if (!parts.length || parts.some((part) => part.length < 2 || part.length > 28)) return false;
+  return parts.length === 1 || !parts.some((part) => /^(?:di|da|con|senza|per)$/.test(part));
+}
+
 function extractQueryTokens(normText) {
   const src = normalizeSymptomText(normText);
   if (!src) return [];
@@ -1980,68 +2217,31 @@ function extractQueryTokens(normText) {
     .split(" ")
     .map((x) => x.trim())
     .filter(Boolean)
-    .filter((t) => t.length >= 3 && t.length <= 24)
-    .filter((t) => !/\d/.test(t))
+    .filter((t) => isValidSymptomTokenShape(t))
     .filter((t) => !SYMPTOM_TOKEN_STOPWORDS.has(t));
 
-  const toks = [];
-  for (const tok of toksRaw) {
-    const canon = canonicalizeSymptomToken(tok);
-    if (canon && canon.length >= 3 && canon.length <= 24) toks.push(canon);
-  }
-
-  // dedupe, preserve order
   const seen = new Set();
   const out = [];
-  for (const t of toks) {
-    if (isGenericTriageToken(t)) continue;
-    if (seen.has(t)) continue;
-    seen.add(t);
-    out.push(t);
+  for (const rawToken of toksRaw) {
+    const canonical = canonicalizeSymptomToken(rawToken);
+    if (!isValidSymptomTokenShape(canonical)) continue;
+    if (!canonical.includes("_") && isGenericTriageToken(canonical)) continue;
+    const resolved = resolveUnambiguousFuzzySymptomToken(canonical);
+    if (!isValidSymptomTokenShape(resolved) || seen.has(resolved)) continue;
+    seen.add(resolved);
+    out.push(resolved);
   }
 
-  // correzione typo leggera per token non presenti nel vocabolario sintomi
-  const withFuzzy = [];
-  const df = state.symptomDf ?? new Map();
-  const pushUnique = (token) => {
-    if (!token || seen.has(token)) return;
-    seen.add(token);
-    withFuzzy.push(token);
-  };
-
-  // Ripartiamo da zero: se un token non esiste nel vocabolario ma ha correzioni fuzzy,
-  // preferiamo le correzioni al token originale.
-  seen.clear();
-  for (const t of out) {
-    if (df.has(t)) {
-      pushUnique(t);
-      continue;
-    }
-    const maxDist = t.length >= 8 ? 2 : 1;
-    const suggestions = fuzzySymptomTokenSuggestions(t, maxDist);
-    if (suggestions.length) {
-      for (const s of suggestions) pushUnique(s);
-    } else {
-      pushUnique(t);
-    }
-  }
-
-  return withFuzzy.slice(0, 12);
+  return out.slice(0, 12);
 }
 
 function isMatchableSymptomToken(token) {
   const t = (token ?? "").toString().trim();
-  if (!t || t.length < 3 || t.length > 32) return false;
+  if (!isValidSymptomTokenShape(t)) return false;
   if (SYMPTOM_TOKEN_STOPWORDS.has(t)) return false;
   if (t.includes("_")) {
     const parts = t.split("_").filter(Boolean);
-    if (parts.length !== 2) return false;
-    if (parts.some((part) => !part || part.length < 3 || part.length > 24)) return false;
-    const [a, b] = parts;
-    if (SYMPTOM_TOKEN_STOPWORDS.has(a) || SYMPTOM_TOKEN_STOPWORDS.has(b)) {
-      if (!SYMPTOM_BIGRAM_ANCHORS.has(a) && !SYMPTOM_BIGRAM_ANCHORS.has(b)) return false;
-    }
-    return true;
+    return parts.length >= 2;
   }
 
   if (isGenericTriageToken(t)) {
@@ -2061,9 +2261,9 @@ function buildSymptomMatchTokens(normText) {
   const { tokens: tokenSetTokens } = buildSymptomTokenSet(normalized);
 
   const sources = [...queryTokens, ...(tokenSetTokens ?? [])];
-  for (const token of sources) {
-    if (!isMatchableSymptomToken(token)) continue;
-    if (seen.has(token)) continue;
+  for (const sourceToken of sources) {
+    const token = resolveUnambiguousFuzzySymptomToken(sourceToken);
+    if (!isMatchableSymptomToken(token) || seen.has(token)) continue;
     seen.add(token);
     out.push(token);
     if (out.length >= 14) break;
@@ -2106,15 +2306,14 @@ function buildSymptomTokenSet(symptomsSearch) {
     .split(" ")
     .map((x) => x.trim())
     .filter(Boolean)
-    .filter((t) => t.length >= 3 && t.length <= 24)
-    .filter((t) => !/\d/.test(t))
+    .filter((t) => isValidSymptomTokenShape(t))
     .filter((t) => !SYMPTOM_TOKEN_STOPWORDS.has(t));
 
   const base = [];
   for (const t of baseRaw) {
     const canon = canonicalizeSymptomToken(t);
     if (!canon) continue;
-    if (canon.length < 3 || canon.length > 24) continue;
+    if (!isValidSymptomTokenShape(canon)) continue;
     if (SYMPTOM_TOKEN_STOPWORDS.has(canon)) continue;
     base.push(canon);
   }
@@ -2124,10 +2323,11 @@ function buildSymptomTokenSet(symptomsSearch) {
     const a = base[i];
     const b = base[i + 1];
     if (!a || !b) continue;
+    if (a.includes("_") || b.includes("_")) continue;
     if (a === b) continue;
     if (!SYMPTOM_BIGRAM_ANCHORS.has(a) && !SYMPTOM_BIGRAM_ANCHORS.has(b)) continue;
     const bi = `${a}_${b}`;
-    if (bi.length > 30) continue;
+    if (bi.length > 64) continue;
     bigrams.push(bi);
   }
 
@@ -3368,6 +3568,45 @@ function formatSectionHtml(text, query, sectionName = "") {
     .join("");
 }
 
+function safeExternalSourceUrl(value) {
+  const raw = (value ?? "").toString().trim();
+  if (!raw) return "";
+  try {
+    const parsed = new URL(raw);
+    return parsed.protocol === "https:" || parsed.protocol === "http:" ? parsed.href : "";
+  } catch {
+    return "";
+  }
+}
+
+function formatExternalSourcesHtml(entry, query) {
+  const references = Array.isArray(entry?.raw?.fonti_esterne) ? entry.raw.fonti_esterne : [];
+  if (!references.length) return "";
+  const catalog = new Map((state.db?.fonti_catalogo ?? []).map((source) => [source?.id, source]));
+
+  const rows = references.map((reference) => {
+    const canonical = catalog.get(reference?.fonte_id) || {};
+    const title = canonical.titolo || reference?.titolo || reference?.fonte_id || "Fonte senza titolo";
+    const url =
+      safeExternalSourceUrl(canonical.canonical_url) ||
+      safeExternalSourceUrl(reference?.url) ||
+      safeExternalSourceUrl(canonical.url);
+    const metadata = [];
+    const year = canonical.anno || reference?.anno;
+    const category = canonical.categoria || reference?.categoria;
+    const pages = Array.isArray(reference?.pagine) ? reference.pagine.filter((page) => page !== "") : [];
+    if (year) metadata.push(String(year));
+    if (category) metadata.push(String(category));
+    if (pages.length) metadata.push(`pagine ${pages.join(", ")}`);
+    const titleHtml = url
+      ? `<a href="${escapeHtml(url)}" target="_blank" rel="noopener noreferrer">${highlight(title, query)}<span class="sr-only"> (apre in una nuova scheda)</span></a>`
+      : `<span>${highlight(title, query)}</span>`;
+    return `<li>${titleHtml}${metadata.length ? `<div class="external-source__meta">${escapeHtml(metadata.join(" · "))}</div>` : ""}</li>`;
+  });
+
+  return `<p class="external-sources__notice">Riferimenti associati alla voce; non equivalgono a citazioni puntuali di ogni affermazione.</p><ul class="external-sources">${rows.join("")}</ul>`;
+}
+
 // ── Cross-link: trasforma nomi di voci in link navigabili ──
 const CROSSLINK_SECTION_KEYS = new Set([
   "VEDERE_ANCHE", "SEE_ALSO", "DIAGNOSI_DIFFERENZIALE", "DIFFERENTIAL DIAGNOSIS",
@@ -3757,14 +3996,14 @@ function hasTokenInSection(entry, sectionKey, tokenNorm) {
   const sec = normalizeForSearch(entry?.sections?.[sectionKey] ?? "");
   if (!sec || !tokenNorm) return false;
   const txt = tokenNorm.includes("_") ? tokenNorm.replaceAll("_", " ") : tokenNorm;
-  return sec.includes(txt);
+  return containsNormalizedTerm(sec, txt);
 }
 
 function detectProfileDuration(symptomsSearch, fullSearch) {
   const blob = `${symptomsSearch ?? ""} ${fullSearch ?? ""}`.trim();
   if (!blob) return "unknown";
-  const acute = /\bacut|improvvis|sudden|recent|nelle ultime ore\b/.test(blob);
-  const chronic = /\bcronic|persisten|ricorrent|da settimane|da mesi\b/.test(blob);
+  const acute = /\b(?:acut\w*|improvvis\w*|sudden|recent\w*|nelle\s+ultime\s+ore)\b/.test(blob);
+  const chronic = /\b(?:cronic\w*|persisten\w*|ricorrent\w*|da\s+settimane|da\s+mesi)\b/.test(blob);
   if (acute && !chronic) return "acute";
   if (chronic && !acute) return "chronic";
   if (acute && chronic) return "mixed";
@@ -4030,6 +4269,11 @@ function sexFilterLabel(sexFilter) {
   return "tutti";
 }
 
+function matchesControlledDiagnosticName(entry, token) {
+  if (!CONTROLLED_DIAGNOSTIC_COMPOUND_TOKENS.has(token)) return false;
+  return containsNormalizedTerm(entry?.nameSearch ?? "", prettyToken(token));
+}
+
 function hasSymptom(entry, symptomNorm, opts = {}) {
   const q = (symptomNorm ?? "").trim();
   if (!q) return false;
@@ -4043,7 +4287,7 @@ function hasSymptom(entry, symptomNorm, opts = {}) {
   const addCandidate = (value) => {
     const normalized = normalizeSymptomText(value ?? "");
     if (!normalized || normalized.length < 3) return;
-    if (normalized.length > 35) return;
+    if (normalized.length > 80) return;
     symptomCandidates.add(normalized);
     const canonical = canonicalizeSymptomToken(normalized);
     if (canonical) symptomCandidates.add(canonical);
@@ -4054,38 +4298,27 @@ function hasSymptom(entry, symptomNorm, opts = {}) {
   addCandidate(qNorm);
   addCandidate(qText);
 
-  if (q.includes("_")) {
-    const parts = q.split("_").map((x) => x.trim()).filter(Boolean);
-    if (parts.length === 2) {
-      addCandidate(parts[0]);
-      addCandidate(parts[1]);
-    }
-  }
-  if (q.includes(" ")) {
-    const words = q.split(/\s+/).filter(Boolean);
-    for (const w of words) addCandidate(w);
-  }
-
   for (const candidate of symptomCandidates) {
-    if (symptomsSearch.includes(candidate)) return true;
-    if (allowNameMatch && entry.nameSearch.includes(candidate)) return true;
-    if (symptomTokenSet.has(candidate)) return true;
-    if (candidate.includes("_")) {
-      const [a, b] = candidate.split("_").filter(Boolean);
-      if (a && b && symptomTokenSet.has(a) && symptomTokenSet.has(b)) return true;
-      const spaced = candidate.replaceAll("_", " ");
-      if (symptomsSearch.includes(spaced) || (allowNameMatch && entry.nameSearch.includes(spaced)) || symptomTokenSet.has(spaced))
-        return true;
+    if (CONTROLLED_DIAGNOSTIC_COMPOUND_TOKENS.has(candidate)) {
+      if (allowNameMatch && matchesControlledDiagnosticName(entry, candidate)) return true;
+      continue;
     }
-    const words = candidate.includes(" ") ? candidate.split(/\s+/).filter(Boolean) : [];
-    if (words.length >= 2 && words.every((w) => symptomTokenSet.has(w))) return true;
+    if (symptomTokenSet.has(candidate)) return true;
+    const spaced = candidate.replaceAll("_", " ");
+    if (containsNormalizedTerm(symptomsSearch, spaced)) return true;
+    if (allowNameMatch && containsNormalizedTerm(entry.nameSearch, spaced)) return true;
+
+    // Un token composto controllato rappresenta un singolo concetto: richiede
+    // il token o la frase contigua. Lo split in parole sparse produrrebbe falsi
+    // positivi (es. danno + renale + acuto citati in punti diversi). Le query
+    // multi-sintomo esplicite sono gia separate a monte e restano in AND.
   }
 
-  if (!strict && entry.fullSearch.includes(qText)) return true;
   if (!strict && qNorm.length >= FUZZY_TOKEN_MIN_LEN && !qNorm.includes(" ") && state.symptomDf) {
-    for (const sugg of fuzzySymptomTokenSuggestions(qNorm, qNorm.length >= 8 ? 2 : 1)) {
-      if (symptomTokenSet.has(sugg) || symptomsSearch.includes(sugg) || entry.nameSearch.includes(sugg)) return true;
-      if (entry.fullSearch.includes(sugg)) return true;
+    const sugg = resolveUnambiguousFuzzySymptomToken(qNorm);
+    if (sugg && sugg !== qNorm) {
+      if (symptomTokenSet.has(sugg) || containsNormalizedTerm(symptomsSearch, sugg)) return true;
+      if (allowNameMatch && containsNormalizedTerm(entry.nameSearch, sugg)) return true;
     }
   }
   return false;
@@ -4102,7 +4335,7 @@ function hasSymptomPhraseForQuestion(entry, phraseNorm) {
   const phraseNorms = entry?.symptomPhraseNorms;
   if (Array.isArray(phraseNorms) && phraseNorms.includes(norm)) return true;
   const symptomsSearch = entry?.symptomsSearch ?? "";
-  return !!symptomsSearch && symptomsSearch.includes(norm);
+  return !!symptomsSearch && containsNormalizedTerm(symptomsSearch, norm);
 }
 
 function hasInteractiveQuestion(entry, question) {
@@ -4116,25 +4349,26 @@ function matchesInitialSymptom(entry, symptomNorm, queryTokens) {
   const q = (symptomNorm ?? "").toString().trim();
   const tokens = Array.isArray(queryTokens) ? queryTokens : [];
   if (!q && !tokens.length) return false;
-  const symptomsSearch = entry.symptomsSearch ?? "";
-  const normalizedQ = normalizeSymptomText(q);
-
-  if (normalizedQ && hasSymptom(entry, normalizedQ, { strict: false })) return true;
-  if (q && symptomsSearch.includes(q)) return true;
   if (!tokens.length) return false;
-  const set = entry.symptomTokenSet;
-  if (!set) return false;
 
-  // Se troviamo un bigramma esatto, consideriamolo match forte.
-  for (let i = 0; i < tokens.length - 1; i++) {
-    const bi = `${tokens[i]}_${tokens[i + 1]}`;
-    if (set.has(bi)) return true;
-  }
+  // I sintomi esplicitamente inseriti sono congiuntivi: ogni token clinico
+  // presente deve essere supportato dalla scheda. Nessun fallback al testo
+  // bibliografico o a sottostringhe.
+  return tokens.every((token) => {
+    if (CONTROLLED_DIAGNOSTIC_COMPOUND_TOKENS.has(token)) {
+      return matchesControlledDiagnosticName(entry, token);
+    }
+    return hasSymptom(entry, token, {
+      strict: false,
+      allowNameMatch: SYMPTOM_CANONICAL_COMPOUND_TOKENS.has(token),
+    });
+  });
+}
 
-  let hits = 0;
-  for (const t of tokens) if (set.has(t)) hits += 1;
-  const needed = tokens.length >= 3 ? 2 : tokens.length;
-  return hits >= needed;
+function filterInitialTriageCandidates(entries, queryTokens) {
+  const tokens = Array.isArray(queryTokens) ? queryTokens.filter(Boolean) : [];
+  if (!tokens.length) return [...(entries ?? [])];
+  return (entries ?? []).filter((entry) => matchesInitialSymptom(entry, tokens.join(" "), tokens));
 }
 
 function entropyFromWeights(weights) {
@@ -4435,6 +4669,35 @@ function detectFormat(db) {
   return "unknown";
 }
 
+function isExternalSourceSectionKey(key) {
+  return (key ?? "")
+    .toString()
+    .trim()
+    .toUpperCase()
+    .replace(/[\s-]+/g, "_") === "FONTI_ESTERNE";
+}
+
+function stripExternalSourcesFromFullText(value) {
+  const lines = stripInvisibleFormattingChars(value).split(/\r?\n/);
+  const kept = [];
+  let skipping = false;
+  for (const line of lines) {
+    const markerMatch = /\[FONTI[\s_-]+ESTERNE\]/i.exec(line);
+    if (markerMatch?.index != null) {
+      const before = line.slice(0, markerMatch.index).trimEnd();
+      if (before) kept.push(before);
+      skipping = true;
+      continue;
+    }
+    const sectionHeader = line.match(/^\s*\[([A-Z0-9_ -]+)\]\s*$/i);
+    if (skipping && sectionHeader && !isExternalSourceSectionKey(sectionHeader[1])) {
+      skipping = false;
+    }
+    if (!skipping) kept.push(line);
+  }
+  return kept.join("\n").trim();
+}
+
 function normalizeEntries(db) {
   const format = detectFormat(db);
   const rawEntries =
@@ -4466,7 +4729,11 @@ function normalizeEntries(db) {
       Object.entries(rawSections).map(([k, v]) => [k, typeof v === "string" ? stripInvisibleFormattingChars(v) : v])
     );
     const fullText = stripInvisibleFormattingChars(e.testo_completo ?? e.full_text ?? e.fullText ?? "");
-    const updatesText = getUpdatesText(sections, fullText);
+    const clinicalSections = Object.fromEntries(
+      Object.entries(sections).filter(([key]) => !isExternalSourceSectionKey(key))
+    );
+    const clinicalFullText = stripExternalSourcesFromFullText(fullText);
+    const updatesText = getUpdatesText(clinicalSections, clinicalFullText);
     const hasUpdates = !!updatesText;
     const signsText = getFirstSectionValue(sections, SIGNS_SECTION_KEYS);
     const historyText = getFirstSectionValue(sections, HISTORY_SECTION_KEYS);
@@ -4478,7 +4745,7 @@ function normalizeEntries(db) {
     const differentialSearch = normalizeSymptomText(differentialText);
     const { tokens: differentialTokens, tokenSet: differentialTokenSet } = buildSymptomTokenSet(differentialSearch);
     if (symptomTokens.length <= 2) {
-      const continuationHints = collectContinuationSymptomHints(name, fullText);
+      const continuationHints = collectContinuationSymptomHints(name, clinicalFullText);
       if (continuationHints.length) {
         const nextSet = new Set([...symptomTokenSet, ...continuationHints]);
         symptomTokenSet = nextSet;
@@ -4486,7 +4753,7 @@ function normalizeEntries(db) {
         if (symptomsSearch) {
           symptomsSearch = normalizeSymptomText(`${symptomsText}\n${continuationHints.join(" ")}`);
         } else {
-          symptomsSearch = normalizeSymptomText(fullText);
+          symptomsSearch = normalizeSymptomText(clinicalFullText);
         }
       }
     }
@@ -4497,9 +4764,9 @@ function normalizeEntries(db) {
     const examPhraseNorms = examPhrasesRaw.map((x) => normalizeForSearch(x)).filter(Boolean);
     const symptomPhraseLabels = new Map(symptomPhrasesRaw.map((x) => [normalizeForSearch(x), x]));
     const examPhraseLabels = new Map(examPhrasesRaw.map((x) => [normalizeForSearch(x), x]));
-    const species = detectSpecies(name, sections, fullText);
-    const ageProfile = detectAgeProfile(name, sections, fullText);
-    const sexProfile = detectSexProfile(name, sections, fullText);
+    const species = detectSpecies(name, clinicalSections, clinicalFullText);
+    const ageProfile = detectAgeProfile(name, clinicalSections, clinicalFullText);
+    const sexProfile = detectSexProfile(name, clinicalSections, clinicalFullText);
 
     const sectionKeys = Object.keys(sections ?? {});
     const defaultSection = hasUpdates
@@ -4522,6 +4789,7 @@ function normalizeEntries(db) {
       kind,
       sections,
       fullText,
+      clinicalFullText,
       nameDisplay: displayEntryName(name),
       signsText,
       historyText,
@@ -4549,12 +4817,12 @@ function normalizeEntries(db) {
       examSearch: normalizeForSearch(examText),
       nameSearch: normalizeForSearch(name + " " + (nameOriginal || "")),
       signsSearch: normalizeForSearch(signsText),
-      fullSearch: normalizeForSearch(fullText),
+      fullSearch: normalizeForSearch(clinicalFullText),
       updatesSearch: normalizeForSearch(updatesText),
       sectionsSearch: Object.fromEntries(
         Object.entries(sections ?? {}).map(([k, v]) => [k, normalizeForSearch(v)])
       ),
-      sectionsConcatSearch: normalizeForSearch(Object.values(sections ?? {}).join("\n")),
+      sectionsConcatSearch: normalizeForSearch(Object.values(clinicalSections).join("\n")),
       fallbackSnippet: clampSnippet(snippetSource ?? ""),
     };
   })
@@ -4618,11 +4886,21 @@ function ensureResultsDelegation(list) {
   // Un solo listener delegato sul contenitore invece di N listener per riga.
   if (list.__delegated) return;
   list.__delegated = true;
-  list.addEventListener("click", (e) => {
-    const row = e.target.closest(".result");
+  const activateRow = (row, options = {}) => {
     if (!row || row.dataset.idx == null) return;
     const idx = Number(row.dataset.idx);
-    if (Number.isFinite(idx)) selectEntry(idx);
+    if (Number.isFinite(idx)) selectEntry(idx, options);
+  };
+  list.addEventListener("click", (e) => {
+    const row = e.target.closest(".result");
+    activateRow(row, { focusResult: true, revealDetail: true });
+  });
+  list.addEventListener("keydown", (e) => {
+    if (e.key !== "Enter" && e.key !== " ") return;
+    const row = e.target.closest(".result[data-idx]");
+    if (!row) return;
+    e.preventDefault();
+    activateRow(row, { focusResult: true, revealDetail: true });
   });
 }
 
@@ -4632,7 +4910,9 @@ function renderResults(results) {
   ensureResultsDelegation(list);
 
   if (!results.length) {
-    list.innerHTML = `<div class="result"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare query o modalità</div></div>`;
+    list.innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare query o modalità</div></div>`;
+    $("queryInput")?.removeAttribute("aria-activedescendant");
+    $("queryInput")?.setAttribute("aria-expanded", "false");
     return;
   }
 
@@ -4656,7 +4936,7 @@ function renderResults(results) {
     }
 
     parts.push(
-      `<div class="result result--enter${activeCls}" data-idx="${entry.idx}" style="--stagger:${stagger}ms">` +
+      `<div class="result result--enter${activeCls}" id="result-option-${entry.idx}" role="option" tabindex="0" aria-selected="${state.activeIndex === entry.idx}" data-idx="${entry.idx}" style="--stagger:${stagger}ms">` +
         `<div class="result__title">${highlight(displayName || "N/D", state.query)}</div>` +
         `<div class="result__meta">${metaBits.join(" ")}</div>` +
         `<div class="result__snippet">${highlight(snippet || "", state.query)}</div>` +
@@ -4664,6 +4944,15 @@ function renderResults(results) {
     );
   });
   list.innerHTML = parts.join("");
+  const queryInput = $("queryInput");
+  if (queryInput) {
+    queryInput.setAttribute("aria-expanded", "true");
+    if (state.activeIndex != null && results.some((r) => r.entry.idx === state.activeIndex)) {
+      queryInput.setAttribute("aria-activedescendant", `result-option-${state.activeIndex}`);
+    } else {
+      queryInput.removeAttribute("aria-activedescendant");
+    }
+  }
 }
 
 function renderDetail(entry, queryLower) {
@@ -4720,6 +5009,9 @@ function renderDetail(entry, queryLower) {
   let renderedSectionCount = 0;
   for (const [name, content] of sectionEntries) {
     let sectionHtml = formatSectionHtml((content ?? "").toString(), query, name);
+    if (sectionNameNormalized(name) === "FONTI_ESTERNE") {
+      sectionHtml = formatExternalSourcesHtml(entry, query) || sectionHtml;
+    }
     if (!sectionHtml) continue;
     // Cross-link: trasforma nomi di voci in link navigabili
     sectionHtml = linkifyCrossReferences(sectionHtml, name);
@@ -4928,31 +5220,20 @@ function undoInteractiveStep() {
   refreshInteractiveFlow();
 }
 
-function filterByManualSymptomCandidates(entries, symptomRaw, includeTokens = [], excludedTokens = []) {
+function filterByManualSymptomCandidates(entries, symptomRaw, includeTokens = [], _excludedTokens = []) {
   const norm = normalizeSymptomText(symptomRaw);
   if (!norm) return { candidates: entries, applied: false };
 
-  const tokens = Array.isArray(includeTokens) && includeTokens.length ? includeTokens : extractQueryTokens(norm);
+  const tokens = Array.isArray(includeTokens) ? includeTokens : extractQueryTokens(norm);
   if (!tokens.length) return { candidates: entries, applied: false };
 
-  const negTokens = Array.isArray(excludedTokens) ? excludedTokens : [];
-  const hasAnyToken = (entry, tokenSet, threshold = 1) => {
-    let hits = 0;
-    for (const token of tokenSet) {
-      if (!token) continue;
-      if (hasSymptom(entry, token, { strict: false })) {
-        hits += 1;
-        if (hits >= threshold) return true;
-      }
-    }
-    return false;
-  };
+  const hasAllTokens = (entry, tokenSet) =>
+    tokenSet.every(
+      (token) => !!token && hasSymptom(entry, token, { strict: false, allowNameMatch: false })
+    );
 
-  const requiredHits = tokens.length >= 3 ? 2 : 1;
   const yesMatches = entries.filter((entry) => {
-    const presentOk = hasAnyToken(entry, tokens, requiredHits);
-    const negOk = !negTokens.length || negTokens.every((t) => !hasSymptom(entry, t, { strict: false }));
-    return presentOk && negOk;
+    return hasAllTokens(entry, tokens);
   });
   if (!yesMatches.length || yesMatches.length >= entries.length) return { candidates: entries, applied: false };
   if (yesMatches.length < TRIAGE_MANUAL_SYMPTOM_FILTER_MIN_MATCHES) return { candidates: entries, applied: false, reason: "tooFewMatches", matchCount: yesMatches.length };
@@ -4964,6 +5245,94 @@ function filterByManualSymptomCandidates(entries, symptomRaw, includeTokens = []
   if (ratio > TRIAGE_MANUAL_SYMPTOM_FILTER_MAX_RATIO) return { candidates: entries, applied: false, reason: "weakCoverage", matchCount: yesMatches.length, ratio };
 
   return { candidates: yesMatches, applied: true };
+}
+
+function resolveManualSymptomCandidates(entries, manualFilter, answerKind) {
+  if (answerKind === "yes" && manualFilter?.applied) return manualFilter.candidates;
+  // Un segno assente, incluso quello espresso in una frase mista, modifica il
+  // ranking ma non esclude diagnosi sulla sola base di una mancata menzione.
+  return entries;
+}
+
+function ensureInteractiveSymptomEvidence(interactive) {
+  if (!(interactive.presentNorms instanceof Set)) interactive.presentNorms = new Set();
+  if (!(interactive.absentNorms instanceof Set)) interactive.absentNorms = new Set();
+  if (!(interactive.asked instanceof Set)) interactive.asked = new Set();
+  if (!(interactive.tokenWeightByNorm instanceof Map)) interactive.tokenWeightByNorm = new Map();
+  if (!Array.isArray(interactive.present)) interactive.present = [];
+  if (!Array.isArray(interactive.absent)) interactive.absent = [];
+}
+
+function evidenceLabelMatchesToken(value, token) {
+  const stripped = (value ?? "")
+    .toString()
+    .replace(/^\s*(?:non|senza|assenza\s+di)\s+/i, "")
+    .trim();
+  const normalized = normalizeSymptomText(stripped);
+  if (!normalized) return false;
+  return normalized === token || normalized.replace(/\s+/g, "_") === token;
+}
+
+function setInteractiveSymptomPolarity(interactive, token, polarity, label, weight = 1) {
+  const norm = canonicalizeSymptomToken(token);
+  if (!norm || !isMatchableSymptomToken(norm)) return false;
+  ensureInteractiveSymptomEvidence(interactive);
+  const pretty = label || prettyToken(norm);
+
+  if (polarity === "present") {
+    interactive.absentNorms.delete(norm);
+    interactive.absent = interactive.absent.filter((item) => !evidenceLabelMatchesToken(item, norm));
+    interactive.presentNorms.add(norm);
+    if (!interactive.present.some((item) => evidenceLabelMatchesToken(item, norm))) {
+      interactive.present.push(pretty);
+    }
+  } else if (polarity === "absent") {
+    interactive.presentNorms.delete(norm);
+    interactive.present = interactive.present.filter((item) => !evidenceLabelMatchesToken(item, norm));
+    if (Array.isArray(interactive.firstSymptomTokens)) {
+      interactive.firstSymptomTokens = interactive.firstSymptomTokens.filter((item) => item !== norm);
+    }
+    interactive.absentNorms.add(norm);
+    if (!interactive.absent.some((item) => evidenceLabelMatchesToken(item, norm))) {
+      interactive.absent.push(`non ${pretty}`);
+    }
+  } else {
+    return false;
+  }
+
+  interactive.asked.add(norm);
+  interactive.asked.add(`token:${norm}`);
+  interactive.tokenWeightByNorm.set(norm, Math.max(0.4, Math.min(1.8, Number(weight) || 1)));
+  return true;
+}
+
+function recordManualSymptomEvidence(interactive, parsed, answerKind, weight = 1) {
+  if (!interactive || !parsed || !["yes", "no"].includes(answerKind)) return false;
+  const positive = (parsed.presentMatchTokens ?? []).filter(isMatchableSymptomToken).slice(0, 12);
+  const negative = (parsed.negatedTokens ?? []).filter(isMatchableSymptomToken).slice(0, 8);
+  let recorded = false;
+
+  for (const token of positive) {
+    recorded = setInteractiveSymptomPolarity(
+      interactive,
+      token,
+      answerKind === "yes" ? "present" : "absent",
+      prettyToken(token),
+      weight
+    ) || recorded;
+  }
+  if (answerKind === "yes") {
+    for (const token of negative) {
+      recorded = setInteractiveSymptomPolarity(
+        interactive,
+        token,
+        "absent",
+        prettyToken(token),
+        Math.max(0.62, weight * 0.9)
+      ) || recorded;
+    }
+  }
+  return recorded;
 }
 
 function applyManualSymptom(answerKind) {
@@ -4984,7 +5353,7 @@ function applyManualSymptom(answerKind) {
     $("triageStatus").textContent = "Il sintomo è troppo corto. Usa almeno 3 caratteri.";
     return;
   }
-  const usefulManualTokens = (parsed.matchTokens ?? parsed.presentMatchTokens ?? []).filter(isMatchableSymptomToken).slice(0, 12);
+  const usefulManualTokens = (parsed.presentMatchTokens ?? []).filter(isMatchableSymptomToken).slice(0, 12);
   const usefulNegTokens = (parsed.negatedTokens ?? []).filter((x) => isMatchableSymptomToken(x)).slice(0, 8);
   if (!usefulManualTokens.length && !usefulNegTokens.length) {
     $("triageStatus").textContent =
@@ -4995,7 +5364,6 @@ function applyManualSymptom(answerKind) {
   const currentEntries = getInteractiveEntries();
   const manualFilter = filterByManualSymptomCandidates(currentEntries, raw, usefulManualTokens, usefulNegTokens);
   const yesMatches = manualFilter.candidates;
-  const noMatches = currentEntries.filter((entry) => !yesMatches.includes(entry));
   const localWeight = Math.max(0.65, Math.min(1.6, (parsed.severityFactor ?? 1) * (parsed.durationFactor ?? 1)));
 
   if (answerKind === "yes") {
@@ -5004,21 +5372,8 @@ function applyManualSymptom(answerKind) {
       return;
     }
     pushInteractiveSnapshot();
-    if (manualFilter.applied) {
-      it.candidateIdxs = yesMatches.map((x) => x.idx);
-    }
-    it.present.push(raw);
-    for (const t of usefulManualTokens) {
-      it.presentNorms.add(t);
-      it.asked.add(t);
-      it.tokenWeightByNorm.set(t, localWeight);
-    }
-    for (const t of usefulNegTokens) {
-      it.absentNorms.add(t);
-      it.absent.push(`non ${prettyToken(t)}`);
-      it.asked.add(t);
-      it.tokenWeightByNorm.set(t, Math.max(0.62, localWeight * 0.9));
-    }
+    it.candidateIdxs = resolveManualSymptomCandidates(currentEntries, manualFilter, "yes").map((x) => x.idx);
+    recordManualSymptomEvidence(it, parsed, "yes", localWeight);
     if (!manualFilter.applied) {
       const reason = manualFilter.reason === "tooFewMatches" ? "poche corrispondenze" : "copertura ridotta";
       $("triageStatus").textContent = `Sintomo non affidabile per filtrare (${reason}), applicato al punteggio.`;
@@ -5026,24 +5381,10 @@ function applyManualSymptom(answerKind) {
       $("triageStatus").textContent = "";
     }
   } else if (answerKind === "no") {
-    if (!manualFilter.applied && !it.candidateIdxs.length) {
-      $("triageStatus").textContent = `Tutti i candidati contengono "${raw}".`;
-      return;
-    }
     pushInteractiveSnapshot();
-    if (manualFilter.applied) it.candidateIdxs = noMatches.map((x) => x.idx);
-    it.absent.push(raw);
-    for (const t of usefulManualTokens) {
-      it.absentNorms.add(t);
-      it.asked.add(t);
-      it.tokenWeightByNorm.set(t, localWeight);
-    }
-    if (!manualFilter.applied) {
-      const reason = manualFilter.reason === "tooFewMatches" ? "poche corrispondenze" : "copertura ridotta";
-      $("triageStatus").textContent = `Sintomo non affidabile per filtrare (${reason}), applicato al punteggio.`;
-    } else {
-      $("triageStatus").textContent = "";
-    }
+    it.candidateIdxs = resolveManualSymptomCandidates(currentEntries, manualFilter, "no").map((x) => x.idx);
+    recordManualSymptomEvidence(it, parsed, "no", localWeight);
+    $("triageStatus").textContent = `Assenza di "${raw}" registrata nel punteggio; nessun candidato escluso.`;
   } else {
     return;
   }
@@ -5074,8 +5415,8 @@ function symptomMatchDetails(entry, symptomNorm) {
   if (!q) return { any: false, inSymptoms: false, inName: false, inToken: false };
   const qText = q.includes("_") ? prettyToken(q) : q;
   const symptomsSearch = entry.symptomsSearch ?? "";
-  const inSymptoms = symptomsSearch.includes(qText);
-  const inName = entry.nameSearch.includes(qText);
+  const inSymptoms = containsNormalizedTerm(symptomsSearch, qText);
+  const inName = containsNormalizedTerm(entry.nameSearch, qText);
   const set = entry.symptomTokenSet;
   const inToken = !!set && (set.has(q) || (!qText.includes(" ") && set.has(qText)));
   return { any: inSymptoms || inName || inToken, inSymptoms, inName, inToken };
@@ -5096,6 +5437,15 @@ function symptomBackgroundProbability(symptomNorm) {
 
 function symptomLikelihoodGivenPathology(entry, symptomNorm) {
   const profile = entry.pathologyProfile ?? {};
+  if (CONTROLLED_DIAGNOSTIC_COMPOUND_TOKENS.has(symptomNorm)) {
+    const expectedName = normalizeForSearch(prettyToken(symptomNorm));
+    const entryName = normalizeForSearch(entry.name ?? "");
+    if (expectedName && (entryName === expectedName || entryName.startsWith(`${expectedName} `))) {
+      return BAYES_PROFILE_PRIOR.cardinal;
+    }
+    if (matchesControlledDiagnosticName(entry, symptomNorm)) return BAYES_PROFILE_PRIOR.tokenOnly;
+    return BAYES_PROFILE_PRIOR.missing;
+  }
   const evidence = profile.symptomLikelihoodByNorm?.[symptomNorm];
   if (evidence && Number.isFinite(evidence.likelihood)) {
     return clampNumber(evidence.likelihood, BAYES_PROFILE_PRIOR.tokenOnly, 0.92);
@@ -5103,6 +5453,14 @@ function symptomLikelihoodGivenPathology(entry, symptomNorm) {
   const cardinal = new Set(profile.cardinalSymptoms ?? []);
   const secondary = new Set(profile.secondarySymptoms ?? []);
   const differential = new Set(profile.differentialSymptoms ?? []);
+
+  if (SYMPTOM_CANONICAL_COMPOUND_TOKENS.has(symptomNorm)) {
+    const expectedName = normalizeForSearch(prettyToken(symptomNorm));
+    const exactName = normalizeForSearch(entry.name ?? "");
+    if (expectedName && (exactName === expectedName || exactName.startsWith(`${expectedName} `))) {
+      return BAYES_PROFILE_PRIOR.cardinal;
+    }
+  }
 
   if (cardinal.has(symptomNorm)) return BAYES_PROFILE_PRIOR.cardinal;
   if (secondary.has(symptomNorm)) return BAYES_PROFILE_PRIOR.secondary;
@@ -5233,7 +5591,6 @@ function computeInteractiveBayesLogScore(entry) {
   logScore = addDurationLogBias(entry, logScore);
   logScore += computePresentSymptomCoverageBias(entry, present);
   logScore += clampNumber(entry.pathologyProfile?.prevalenceBias ?? 0, BAYES_PROFILE_PRIOR.prevalenceBiasMin, BAYES_PROFILE_PRIOR.prevalenceBiasMax);
-  logScore += BAYES_PROFILE_PRIOR.examCoverageBoost * Math.min(1, (entry.pathologyProfile?.discriminatingExams ?? []).length / 7);
   return logScore;
 }
 
@@ -5341,6 +5698,8 @@ function computeConfidenceFromProbability(probabilityPct) {
 function stopInteractive(message = "Inserisci specie, età, sesso e un sintomo principale, poi premi Avvia.", resetInput = false) {
   const hadActive = !!state.interactive?.active;
   setTriageActiveChrome(false);
+  const symptomInput = $("triageSymptom");
+  if (symptomInput) delete symptomInput.dataset.redFlag;
   const finalCaseId = hadActive ? ensureTriageFeedbackCaseId(false) : "";
   const finalSnapshot = hadActive ? collectTriageSnapshot() : null;
   const finalTopCandidates = hadActive ? getTopCandidatesSnapshot(5) : [];
@@ -5411,6 +5770,7 @@ function stopInteractive(message = "Inserisci specie, età, sesso e un sintomo p
   if (t) t.textContent = "-";
   $("triageStatus").textContent = message;
   $("triageSummaryMeta").textContent = "Inserisci un sintomo, poi rispondi alle domande";
+  renderTriageRedFlags([]);
 
   if (hadActive && finalCaseId && state.activePatientId) {
     void persistCurrentTriageCase("stopped", {
@@ -5429,6 +5789,9 @@ function renderInteractiveResults(entries) {
   state.interactive.logScoreByIdx = scored.rawByIdx;
 
   state.lastResults = results;
+  if (results.length && !results.some((r) => r.entry.idx === state.activeIndex)) {
+    state.activeIndex = results[0].entry.idx;
+  }
   renderResults(results);
   renderTriageRedFlags(results);
 
@@ -5443,8 +5806,6 @@ function renderInteractiveResults(entries) {
     return;
   }
 
-  const stillPresent = results.some((r) => r.entry.idx === state.activeIndex);
-  if (!stillPresent) state.activeIndex = results[0].entry.idx;
   const selected = state.entryByIdx.get(state.activeIndex);
   renderDetail(selected, "");
   $("copyMdBtn").disabled = !selected;
@@ -5542,51 +5903,35 @@ function renderExamSuggestions(entries, results) {
   const rows = [];
 
   if (discriminative.length) {
-    rows.push(`<li class="triage-exams__sectionTitle">Esami discriminanti (priorita alta)</li>`);
+    rows.push(`<li class="triage-exams__sectionTitle">Esami citati nei candidati (supporto documentale)</li>`);
     for (const item of discriminative) {
-      const pos = formatBranchLabel(item.yesTopRows, item.yesTop, item.yesMassPct);
-      const neg = formatBranchLabel(item.noTopRows, item.noTop, item.noMassPct);
       const encodedNorm = encodeURIComponent(item.norm || "");
       const encodedLabel = encodeURIComponent(item.label || "");
       rows.push(`<li class="triage-exams__item triage-exams__item--discriminative">
-        <div class="triage-exams__head"><strong>${escapeHtml(item.label)}</strong> <span class="badge">split ${(item.split * 100).toFixed(0)}%</span></div>
-        <div class="triage-exams__why">Presente in ${item.count}/${Math.max(topCount, 1)} candidati top; divide i rami in ${item.yesCount} vs ${item.noCount}.</div>
+        <div class="triage-exams__head"><strong>${escapeHtml(item.label)}</strong> <span class="badge">testo non strutturato</span></div>
+        <div class="triage-exams__why">Menzionato in ${item.count}/${Math.max(topCount, 1)} candidati top. La menzione non predice l'esito e non esclude candidati.</div>
         <div class="triage-exams__focus">
-          <div class="triage-exams__blockTitle">Cosa cercare</div>
+          <div class="triage-exams__blockTitle">Reperti estratti da verificare</div>
           ${formatFindingList(item.focusFindings, "Reperto specifico non estratto dal testo dei candidati top.")}
         </div>
-        <div class="triage-exams__grid">
-          <div class="triage-exams__branch triage-exams__branch--yes">
-            <div class="triage-exams__branchTitle">Se POSITIVO</div>
-            <div class="triage-exams__branchLead"><strong>Favorisce:</strong> ${pos}</div>
-            <div class="triage-exams__branchSub">Reperti attesi</div>
-            ${formatFindingList(item.yesFindings, "Presenza dei reperti attesi nel ramo positivo.", "yes")}
-          </div>
-          <div class="triage-exams__branch triage-exams__branch--no">
-            <div class="triage-exams__branchTitle">Se NEGATIVO</div>
-            <div class="triage-exams__branchLead"><strong>Favorisce:</strong> ${neg}</div>
-            <div class="triage-exams__branchSub">Come interpretarlo</div>
-            ${formatFindingList(item.noFindings, "Assenza dei reperti sopra o esame non coerente con il ramo positivo.", "no")}
-          </div>
-        </div>
         <div class="triage-exams__actions">
-          <button class="btn btn--primary triage-exams__action triage-exams__action--yes" type="button" data-exam-norm="${encodedNorm}" data-exam-outcome="yes" data-exam-label="${encodedLabel}">Applica POSITIVO</button>
-          <button class="btn btn--ghost triage-exams__action triage-exams__action--no" type="button" data-exam-norm="${encodedNorm}" data-exam-outcome="no" data-exam-label="${encodedLabel}">Applica NEGATIVO</button>
+          <button class="btn btn--primary triage-exams__action triage-exams__action--yes" type="button" data-exam-norm="${encodedNorm}" data-exam-outcome="yes" data-exam-label="${encodedLabel}">Registra POSITIVO</button>
+          <button class="btn btn--ghost triage-exams__action triage-exams__action--no" type="button" data-exam-norm="${encodedNorm}" data-exam-outcome="no" data-exam-label="${encodedLabel}">Registra NEGATIVO</button>
         </div>
       </li>`);
     }
   } else {
     rows.push(
-      `<li class="triage-exams__notice">Nessun esame realmente discriminante nei candidati correnti. Sotto trovi esami di supporto (utili, ma meno selettivi).</li>`
+      `<li class="triage-exams__notice">Nessun esame con reperti strutturati nei candidati correnti. Le menzioni sotto sono solo riferimenti documentali.</li>`
     );
   }
 
   if (broad.length) {
-    rows.push(`<li class="triage-exams__sectionTitle">Esami di supporto (meno discriminanti)</li>`);
+    rows.push(`<li class="triage-exams__sectionTitle">Altri esami menzionati</li>`);
     for (const item of broad) {
       rows.push(`<li class="triage-exams__item triage-exams__item--support">
         <div class="triage-exams__head"><strong>${escapeHtml(item.label)}</strong> <span class="badge">supporto</span></div>
-        <div class="triage-exams__muted">Ricorre in ${item.count} candidati, ma non separa bene positivo/negativo nel top corrente.</div>
+        <div class="triage-exams__muted">Ricorre in ${item.count} candidati; non viene usato per inferire l'esito o scartare diagnosi.</div>
       </li>`);
     }
   }
@@ -5625,7 +5970,10 @@ function refreshInteractiveFlow() {
     return;
   }
 
-  const presentTxt = [state.interactive.firstSymptom, ...state.interactive.present].filter(Boolean);
+  const firstPresentTxt = [...new Set(
+    (state.interactive.firstSymptomTokens ?? []).map((token) => prettyToken(token)).filter(Boolean)
+  )];
+  const presentTxt = [...firstPresentTxt, ...state.interactive.present].filter(Boolean);
   const absentTxt = [...state.interactive.absent].filter(Boolean);
   const stepCount = Array.isArray(state.interactive.history) ? state.interactive.history.length : 0;
 
@@ -5657,15 +6005,13 @@ function refreshInteractiveFlow() {
     $("triageQuestionText").textContent = formatted.lead
       ? `[${formatted.lead}] ${formatted.text}`
       : formatted.text;
-    const yesCount = entries.filter((entry) => hasInteractiveQuestion(entry, nextQ)).length;
-    const noCount = total - yesCount;
-    $("triageYesBtn").textContent = `Si (${yesCount})`;
-    $("triageNoBtn").textContent = `No (${noCount})`;
+    const mentionedCount = entries.filter((entry) => hasInteractiveQuestion(entry, nextQ)).length;
+    $("triageYesBtn").textContent = "Si";
+    $("triageNoBtn").textContent = "No";
     const hint = $("triageSplitHint");
     if (hint) {
       hint.hidden = false;
-      const infoGainLabel = Number.isFinite(nextQ.infoGain) ? `IG ${(nextQ.infoGain ?? 0).toFixed(2)} | ` : "";
-      hint.textContent = `${infoGainLabel}Se Si: ${yesCount} candidati | Se No: ${noCount} candidati`;
+      hint.textContent = `Segno menzionato in ${mentionedCount}/${total} schede. La risposta aggiorna il ranking senza escludere candidati.`;
     }
   } else {
     setQuestionVisible(false);
@@ -5696,8 +6042,8 @@ function refreshInteractiveFlow() {
 
 function setTriageActiveChrome(active) {
   // UI pulita: a triage avviato togli il rumore (chip emergenze + dettagli aperti).
-  const chips = $("emergencyChips");
-  if (chips) chips.hidden = !!active;
+  const shortcuts = document.querySelector(".emergency-shortcuts");
+  if (shortcuts) shortcuts.hidden = !!active;
   const adv = $("triageAdvanced");
   if (active && adv) adv.open = false;
   const hero = document.querySelector(".triage-hero");
@@ -5715,7 +6061,7 @@ function startInteractive() {
   const symptom = ($("triageSymptom").value ?? "").trim();
   const parsed = parseClinicalSymptomInput(symptom);
   const symptomNorm = parsed.normalizedText;
-  const firstTokens = (parsed.matchTokens ?? parsed.presentMatchTokens ?? []).filter((t) => isMatchableSymptomToken(t)).slice(0, 10);
+  const firstTokens = (parsed.presentMatchTokens ?? []).filter((t) => isMatchableSymptomToken(t)).slice(0, 10);
   const firstNegTokens = (parsed.negatedTokens ?? []).filter((t) => isMatchableSymptomToken(t)).slice(0, 8);
 
   if (!symptomNorm) {
@@ -5751,11 +6097,7 @@ function startInteractive() {
   }
   candidates = deduped;
   if (firstTokens.length) {
-    const queryNorm = firstTokens.join(" ");
-    candidates = candidates.filter((entry) => matchesInitialSymptom(entry, queryNorm, firstTokens));
-  }
-  if (firstNegTokens.length) {
-    candidates = candidates.filter((entry) => firstNegTokens.every((t) => !hasSymptomForQuestion(entry, t)));
+    candidates = filterInitialTriageCandidates(candidates, firstTokens);
   }
   if (!candidates.length) {
     stopInteractive(`Nessuna voce trovata per "${symptom}" con i filtri selezionati.`, false);
@@ -5805,53 +6147,74 @@ function startInteractive() {
   } else {
     setTriagePatientStatus("Triage avviato. Apri la scheda «Vuoi salvare il paziente?» per anagrafica e follow-up.", "success");
   }
-  showTriageSavePatientCard(true);
+  showTriageSavePatientCard(!patient);
   setTriageActiveChrome(true);
   refreshInteractiveFlow();
+}
+
+function recordInteractiveSymptomOutcome(interactive, question, answerKind) {
+  if (!interactive || !question?.norm) return false;
+  const norm = question.norm;
+  const label = question.label || prettyToken(norm);
+  if (!(interactive.presentNorms instanceof Set)) interactive.presentNorms = new Set();
+  if (!(interactive.absentNorms instanceof Set)) interactive.absentNorms = new Set();
+  if (!(interactive.asked instanceof Set)) interactive.asked = new Set();
+  if (!(interactive.tokenWeightByNorm instanceof Map)) interactive.tokenWeightByNorm = new Map();
+  if (!Array.isArray(interactive.present)) interactive.present = [];
+  if (!Array.isArray(interactive.absent)) interactive.absent = [];
+
+  if (answerKind === "yes") {
+    interactive.absentNorms.delete(norm);
+    interactive.presentNorms.add(norm);
+    interactive.absent = interactive.absent.filter((item) => normalizeSymptomText(item) !== normalizeSymptomText(label));
+    if (!interactive.present.some((item) => normalizeSymptomText(item) === normalizeSymptomText(label))) {
+      interactive.present.push(label);
+    }
+    interactive.tokenWeightByNorm.set(norm, 1.0);
+  } else if (answerKind === "no") {
+    interactive.presentNorms.delete(norm);
+    interactive.absentNorms.add(norm);
+    interactive.present = interactive.present.filter((item) => normalizeSymptomText(item) !== normalizeSymptomText(label));
+    if (!interactive.absent.some((item) => normalizeSymptomText(item) === normalizeSymptomText(label))) {
+      interactive.absent.push(label);
+    }
+    interactive.tokenWeightByNorm.set(norm, 1.0);
+  }
+
+  if (question.kind === "phrase") interactive.asked.add(`phrase:${norm}`);
+  else {
+    interactive.asked.add(norm);
+    interactive.asked.add(`token:${norm}`);
+  }
+  return true;
 }
 
 function applyInteractiveAnswer(answerKind) {
   if (!state.interactive.active) return;
   const q = state.interactive.currentQuestion;
   if (!q) return;
-
-  const currentEntries = getInteractiveEntries();
-  const yesMatches = currentEntries.filter((entry) => hasInteractiveQuestion(entry, q));
-  const noMatches = currentEntries.filter((entry) => !hasInteractiveQuestion(entry, q));
-
-  if (answerKind === "yes") {
-    if (yesMatches.length) {
-      pushInteractiveSnapshot();
-      state.interactive.candidateIdxs = yesMatches.map((x) => x.idx);
-      state.interactive.present.push(q.label);
-      state.interactive.presentNorms.add(q.norm);
-      state.interactive.tokenWeightByNorm.set(q.norm, 1.0);
-    } else {
-      $("triageStatus").textContent = `Nessun candidato con "${q.label}". Risposta ignorata.`;
-      return;
-    }
-  } else if (answerKind === "no") {
-    if (noMatches.length) {
-      pushInteractiveSnapshot();
-      state.interactive.candidateIdxs = noMatches.map((x) => x.idx);
-      state.interactive.absent.push(q.label);
-      state.interactive.absentNorms.add(q.norm);
-      state.interactive.tokenWeightByNorm.set(q.norm, 1.0);
-    } else {
-      $("triageStatus").textContent = `Tutti i candidati contengono "${q.label}". Risposta ignorata.`;
-      return;
-    }
-  } else if (answerKind === "skip") {
-    pushInteractiveSnapshot();
-  }
-
-  if (q.kind === "phrase") {
-    state.interactive.asked.add(`phrase:${q.norm}`);
-  } else {
-    state.interactive.asked.add(q.norm);
-    state.interactive.asked.add(`token:${q.norm}`);
-  }
+  const candidateCount = (state.interactive.candidateIdxs ?? []).length;
+  pushInteractiveSnapshot();
+  recordInteractiveSymptomOutcome(state.interactive, q, answerKind);
   refreshInteractiveFlow();
+  const outcome = answerKind === "yes" ? "presente" : answerKind === "no" ? "assente" : "saltato";
+  $("triageStatus").textContent = `Segno "${q.label}" registrato come ${outcome}; nessun candidato escluso (${candidateCount}).`;
+}
+
+function recordInteractiveExamOutcome(interactive, examNorm, examLabel, answerKind) {
+  if (!interactive) return false;
+  const norm = (examNorm ?? "").toString().trim();
+  if (!norm) return false;
+  if (!(interactive.asked instanceof Set)) interactive.asked = new Set();
+  const askedKey = `exam:${norm}`;
+  if (interactive.asked.has(askedKey)) return false;
+  if (!Array.isArray(interactive.present)) interactive.present = [];
+  if (!Array.isArray(interactive.absent)) interactive.absent = [];
+  const label = examLabel || prettyToken(norm);
+  interactive.asked.add(askedKey);
+  if (answerKind === "no") interactive.absent.push(`Esame: ${label} negativo`);
+  else interactive.present.push(`Esame: ${label} positivo`);
+  return true;
 }
 
 function applyInteractiveExamAnswer(examNorm, examLabel, answerKind) {
@@ -5861,42 +6224,21 @@ function applyInteractiveExamAnswer(examNorm, examLabel, answerKind) {
   }
 
   const it = state.interactive;
-  const currentEntries = getInteractiveEntries();
   const norm = (examNorm ?? "").toString().trim();
   if (!norm) return;
-  if (it.asked.has(norm)) {
+  if (it.asked.has(`exam:${norm}`)) {
     $("triageStatus").textContent = "Hai già applicato questo esame nel triage corrente.";
     return;
   }
 
-  const yesMatches = [];
-  const noMatches = [];
-  for (const entry of currentEntries) {
-    if (hasExamPhrase(entry, norm)) yesMatches.push(entry);
-    else noMatches.push(entry);
-  }
-
-  const isPositive = answerKind !== "no";
-  const selected = isPositive ? yesMatches : noMatches;
-  if (!selected.length) {
-    const outcome = isPositive ? "positivo" : "negativo";
-    $("triageStatus").textContent = `Nessun candidato con esito ${outcome} per "${examLabel || norm}".`;
-    return;
-  }
-
   const label = examLabel || prettyToken(norm);
+  const candidateCount = (it.candidateIdxs ?? []).length;
   pushInteractiveSnapshot();
-  it.candidateIdxs = selected.map((x) => x.idx);
-  it.asked.add(norm);
-  if (isPositive) {
-    it.present.push(`Esame: ${label} positivo`);
-  } else {
-    it.absent.push(`Esame: ${label} negativo`);
-  }
+  recordInteractiveExamOutcome(it, norm, label, answerKind);
 
   refreshInteractiveFlow();
-  const outcomeLabel = isPositive ? "positivo" : "negativo";
-  $("triageStatus").textContent = `Applicato esito ${outcomeLabel} per "${label}": ${selected.length}/${currentEntries.length} candidati coerenti.`;
+  const outcomeLabel = answerKind === "no" ? "negativo" : "positivo";
+  $("triageStatus").textContent = `Esito ${outcomeLabel} per "${label}" registrato a scopo documentale; nessun candidato escluso (${candidateCount}).`;
 }
 
 function toMarkdown(entry) {
@@ -5921,13 +6263,27 @@ async function copyToClipboard(text) {
   await navigator.clipboard.writeText(text);
 }
 
-function selectEntry(idx) {
+function selectEntry(idx, options = {}) {
   ensurePathologyProfiles();
   state.activeIndex = idx;
   const entry = state.normalized.find((e) => e.idx === idx);
   renderResults(state.lastResults ?? []);
   renderDetail(entry, (state.query ?? "").trim().toLowerCase());
   $("copyMdBtn").disabled = !entry;
+
+  if (options.focusResult || options.revealDetail) {
+    setTimeout(() => {
+      const mobile = window.matchMedia?.("(max-width: 900px)")?.matches === true;
+      const reducedMotion = window.matchMedia?.("(prefers-reduced-motion: reduce)")?.matches === true;
+      if (options.revealDetail && mobile) {
+        const panel = document.querySelector(".panel-detail");
+        panel?.scrollIntoView({ behavior: reducedMotion ? "auto" : "smooth", block: "start" });
+        $("detailTitle")?.focus({ preventScroll: true });
+      } else if (options.focusResult) {
+        $("resultsList")?.querySelector(`[data-idx="${idx}"]`)?.focus({ preventScroll: true });
+      }
+    }, 0);
+  }
 }
 
 function getSectionKeyForSearch(sectionUiValue) {
@@ -6065,12 +6421,13 @@ function loadLocalJsonArray(key) {
 }
 
 function saveLocalJsonArray(key, items, maxRecords = 5000) {
-  if (!localStoreEnabled()) return;
+  if (!localStoreEnabled()) return false;
   const safe = Array.isArray(items) ? items.slice(-Math.max(1, maxRecords)) : [];
   try {
     localStorage.setItem(key, JSON.stringify(safe));
+    return true;
   } catch {
-    // ignore storage errors
+    return false;
   }
 }
 
@@ -6087,7 +6444,7 @@ function loadPatientsLocal() {
 }
 
 function savePatientsLocal(items) {
-  saveLocalJsonArray(TRIAGE_PATIENTS_LOCAL_KEY, items, TRIAGE_LOCAL_PATIENTS_MAX);
+  return saveLocalJsonArray(TRIAGE_PATIENTS_LOCAL_KEY, items, TRIAGE_LOCAL_PATIENTS_MAX);
 }
 
 function loadCasesLocal() {
@@ -6095,7 +6452,7 @@ function loadCasesLocal() {
 }
 
 function saveCasesLocal(items) {
-  saveLocalJsonArray(TRIAGE_CASES_LOCAL_KEY, items, TRIAGE_LOCAL_CASES_MAX);
+  return saveLocalJsonArray(TRIAGE_CASES_LOCAL_KEY, items, TRIAGE_LOCAL_CASES_MAX);
 }
 
 function mergePatientRecordLocal(patientPayload) {
@@ -6113,7 +6470,9 @@ function mergePatientRecordLocal(patientPayload) {
   };
   if (idx >= 0) items[idx] = next;
   else items.push(next);
-  savePatientsLocal(sortByRecentIso(items));
+  if (!savePatientsLocal(sortByRecentIso(items))) {
+    throw new Error("Spazio locale non disponibile: il paziente non è stato salvato sul dispositivo.");
+  }
   return next;
 }
 
@@ -6176,7 +6535,9 @@ function mergeCaseRecordLocal(casePayload, nowIso = nowIsoString()) {
 
   if (idx >= 0) items[idx] = next;
   else items.push(next);
-  saveCasesLocal(sortByRecentIso(items));
+  if (!saveCasesLocal(sortByRecentIso(items))) {
+    throw new Error("Spazio locale non disponibile: il caso non è stato salvato sul dispositivo.");
+  }
   return next;
 }
 
@@ -6224,7 +6585,7 @@ function markCaseFeedbackLocal(caseId, feedbackTime = nowIsoString()) {
     next_feedback_due_at: isoPlusDaysClient(feedbackTime, intervalDays),
   };
   items[idx] = next;
-  saveCasesLocal(sortByRecentIso(items));
+  if (!saveCasesLocal(sortByRecentIso(items))) return null;
   return next;
 }
 
@@ -6242,8 +6603,9 @@ function saveTriageFeedbackItemsLocal(items) {
   const safe = Array.isArray(items) ? items.slice(-TRIAGE_FEEDBACK_MAX) : [];
   try {
     localStorage.setItem(TRIAGE_FEEDBACK_KEY, JSON.stringify(safe));
+    return true;
   } catch {
-    // ignore quota/storage errors
+    return false;
   }
 }
 
@@ -6446,7 +6808,11 @@ function renderActivePatientInfo() {
   const base = patient
     ? `${patient.name} (${patientSpeciesLabel(patient.species)}${patient.breed ? `, ${patient.breed}` : ""})`
     : "Nessun paziente selezionato";
-  if (hint) hint.textContent = patient ? `Paziente attivo: ${base}` : "";
+  if (hint) {
+    hint.textContent = patient
+      ? `Paziente attivo: ${base}. Specie, età, sesso, razza e peso sono riportati nel triage.`
+      : "Nessun paziente selezionato: il triage non verrà associato a una scheda.";
+  }
   if (summary) summary.textContent = patient ? base : "Nessun paziente selezionato";
 }
 
@@ -6501,6 +6867,29 @@ function ageValueForPatientForm(ageFromServer) {
     "tutte": "",
   };
   return labelToValue[a] || "";
+}
+
+function triageSizeFromWeight(weightKg) {
+  const kg = Number(String(weightKg ?? "").replace(",", "."));
+  if (!Number.isFinite(kg) || kg <= 0) return "all";
+  if (kg < 5) return "toy";
+  if (kg < 10) return "small";
+  if (kg < 25) return "medium";
+  if (kg < 45) return "large";
+  return "giant";
+}
+
+function syncPatientToTriageSignalment(patient) {
+  if (!patient) return;
+  const species = (patient.species ?? "").toString().toLowerCase();
+  const age = ageValueForPatientForm(patient.age);
+  const sex = sexValueForPatientForm(patient.sex);
+  if ($("triageSpecies")) $("triageSpecies").value = ["dog", "cat"].includes(species) ? species : "all";
+  if ($("triageAge")) $("triageAge").value = age || "all";
+  if ($("triageSex")) $("triageSex").value = sex || "all";
+  if ($("triageBreed")) $("triageBreed").value = (patient.breed ?? "").toString();
+  if ($("triageWeight")) $("triageWeight").value = (patient.weight_kg ?? "").toString();
+  if ($("triageSize")) $("triageSize").value = triageSizeFromWeight(patient.weight_kg);
 }
 
 function populatePatientForm(patient) {
@@ -6605,7 +6994,13 @@ async function upsertPatientOnServer(patientPayload) {
     }
     const payload = await res.json();
     const item = payload?.item || null;
-    if (item) mergePatientRecordLocal(item);
+    if (item) {
+      try {
+        mergePatientRecordLocal(item);
+      } catch (storageErr) {
+        console.warn("Paziente salvato sul server, ma non nella cache locale:", storageErr?.message || storageErr);
+      }
+    }
     return item;
   } catch (err) {
     // NON mascherare il fallimento: distingui errore server (app) da rete (offline)
@@ -6694,7 +7089,13 @@ async function upsertPatientCaseOnServer(casePayload) {
     }
     const payload = await res.json();
     const item = payload?.item || null;
-    if (item) mergeCaseRecordLocal(item, item.updated_at || nowIsoString());
+    if (item) {
+      try {
+        mergeCaseRecordLocal(item, item.updated_at || nowIsoString());
+      } catch (storageErr) {
+        console.warn("Caso salvato sul server, ma non nella cache locale:", storageErr?.message || storageErr);
+      }
+    }
     return item;
   } catch (err) {
     // NON mascherare il fallimento: distingui errore server (app) da rete (offline)
@@ -6854,11 +7255,18 @@ async function refreshPatientsAndDashboard(opts = {}) {
 
     let desired = (state.activePatientId || readLocalValue(TRIAGE_ACTIVE_PATIENT_KEY) || "").trim();
     if (desired && !getPatientById(desired)) desired = "";
-    if (!desired && state.patients.length) desired = (state.patients[0]?.patient_id ?? "").toString().trim();
     setActivePatientId(desired, true);
 
     renderPatientSelect();
-    if (syncForm) populatePatientForm(getActivePatient());
+    if (syncForm) {
+      const patient = getActivePatient();
+      if (patient) {
+        populatePatientForm(patient);
+        syncPatientToTriageSignalment(patient);
+      } else {
+        clearPatientForm();
+      }
+    }
     await refreshPatientCases({ silent: true });
     if (!silent) setTriagePatientStatus("Pazienti e dashboard aggiornati.", "success");
   } catch (err) {
@@ -6905,9 +7313,19 @@ async function persistCurrentTriageCase(reason = "update", override = {}) {
   if (!payload) return null;
   try {
     const item = await upsertPatientCaseOnServer(payload);
-    if (item?.case_id) {
+    if (item?.case_id && state.activePatientId === payload.patient_id) {
       setActiveCaseId(item.case_id, true);
-      await refreshPatientCases({ silent: true });
+      if (item.pending_sync) {
+        const current = Array.isArray(state.patientCases) ? state.patientCases : [];
+        const idx = current.findIndex((entry) => entry?.case_id === item.case_id);
+        if (idx >= 0) current[idx] = item;
+        else current.unshift(item);
+        state.patientCases = current;
+        renderPatientDashboard();
+        setTriagePatientStatus("Caso salvato solo sul dispositivo: sincronizzazione in attesa.", "warn");
+      } else {
+        await refreshPatientCases({ silent: true });
+      }
     }
     return item;
   } catch (err) {
@@ -7204,7 +7622,8 @@ function setClosureStatus(message, tone = "info") {
   const el = $("triageCloseStatus");
   if (!el) return;
   el.textContent = message || "";
-  el.className = "triage-feedback__status" + (tone ? ` triage-feedback__status--${tone}` : "");
+  el.className = "triage-feedback__status";
+  el.dataset.tone = tone === "ok" ? "success" : tone;
 }
 
 function weightBucketFromKg(value) {
@@ -7340,10 +7759,13 @@ function saveClosureLocal(record) {
     const arr = JSON.parse(localStorage.getItem(TRIAGE_CLOSURES_LOCAL_KEY) || "[]");
     arr.push({ ...record, _local_saved_at: new Date().toISOString() });
     localStorage.setItem(TRIAGE_CLOSURES_LOCAL_KEY, JSON.stringify(arr.slice(-2000)));
+    return true;
   } catch {
-    // ignore
+    return false;
   }
 }
+
+let closureSubmissionPending = false;
 
 async function submitCaseClosure() {
   const record = buildCaseClosureRecord();
@@ -7360,15 +7782,27 @@ async function submitCaseClosure() {
     return;
   }
 
-  // offline / mobile: nessun server -> coda locale
-  if (!APP_RUNTIME.useServerApi) {
-    saveClosureLocal(record);
-    setClosureStatus("Caso chiuso e salvato in locale (modalita offline).", "ok");
-    resetClosureForm();
-    void renderTriageStats();
-    return;
+  if (closureSubmissionPending) return;
+  closureSubmissionPending = true;
+  const submitBtn = $("triageCloseCaseBtn");
+  if (submitBtn) {
+    submitBtn.disabled = true;
+    submitBtn.setAttribute("aria-busy", "true");
   }
+
   try {
+    // offline / mobile: nessun server -> coda locale
+    if (!APP_RUNTIME.useServerApi) {
+      if (!saveClosureLocal(record)) {
+        setClosureStatus("Spazio locale non disponibile: il caso non è stato chiuso.", "warn");
+        return;
+      }
+      setClosureStatus("Caso chiuso e salvato in locale (modalità offline).", "ok");
+      resetClosureForm();
+      void renderTriageStats();
+      return;
+    }
+
     const res = await fetch(TRIAGE_CLOSURES_API, {
       method: "POST",
       headers: { "Content-Type": "application/json" },
@@ -7389,8 +7823,18 @@ async function submitCaseClosure() {
     void renderTriageStats();
   } catch (err) {
     // non perdere il dato: salvataggio locale di emergenza, marcato per il flush al ritorno online
-    saveClosureLocal({ ...record, pending_sync: true });
-    setClosureStatus(`Server non raggiungibile: caso salvato in locale (${err && err.message}).`, "warn");
+    const savedLocally = saveClosureLocal({ ...record, pending_sync: true });
+    if (savedLocally) {
+      setClosureStatus(`Server non raggiungibile: caso salvato in locale (${err && err.message}).`, "warn");
+    } else {
+      setClosureStatus(`Salvataggio non riuscito: server e spazio locale non disponibili (${err && err.message}).`, "warn");
+    }
+  } finally {
+    closureSubmissionPending = false;
+    if (submitBtn) {
+      submitBtn.disabled = false;
+      submitBtn.removeAttribute("aria-busy");
+    }
   }
 }
 
@@ -7410,37 +7854,46 @@ function resetClosureForm() {
 // ─── Ranking clinico: red flag (urgenza) sull'output triage ─────────────────
 
 const TRIAGE_RED_FLAGS = [
-  { re: /dispnea|distress respirator|difficolt[aà] respir|cianosi/i, label: "distress respiratorio" },
-  { re: /collass|sincope|svenim/i, label: "collasso/sincope" },
-  { re: /convuls|stato epilettic|crisi epilett/i, label: "convulsioni" },
-  { re: /emorrag|sanguinam|epistassi|ematochezia|melena|ematemesi/i, label: "emorragia" },
+  { re: /\b(?:dispnea|distress respiratorio|difficolta respiratoria|cianosi)\b/i, label: "distress respiratorio" },
+  { re: /\b(?:collasso|sincope|svenimento)\b/i, label: "collasso/sincope" },
+  { re: /\b(?:coma|incoscienza|stupor)\b/i, label: "alterazione grave dello stato di coscienza" },
+  { re: /\b(?:convulsioni|stato epilettico|crisi epilettica)\b/i, label: "convulsioni" },
+  { re: /\b(?:emorragia|sanguinamento|epistassi|ematochezia|melena|ematemesi)\b/i, label: "emorragia" },
   { re: /\bshock\b/i, label: "shock" },
-  { re: /dilatazione gastric|volvolo|\bgdv\b|distensione addomin/i, label: "addome acuto/GDV" },
-  { re: /anuria|ostruzione uretral|blocco urinario|globo vescical/i, label: "ostruzione urinaria" },
-  { re: /distocia|parto/i, label: "emergenza ostetrica" },
-  { re: /trauma|politrauma|investimento/i, label: "trauma" },
-  { re: /tossicos|avvelenam|intossicaz/i, label: "intossicazione" },
-  { re: /ittero/i, label: "ittero" },
-  { re: /colpo di calore|ipertermia|ipotermia/i, label: "alterazione termica" },
+  { re: /\b(?:dilatazione gastrica|volvolo|gdv|distensione addominale)\b/i, label: "addome acuto/GDV" },
+  { re: /\b(?:anuria|ostruzione uretrale|blocco urinario|globo vescicale)\b/i, label: "ostruzione urinaria" },
+  { re: /\b(?:distocia|parto)\b/i, label: "emergenza ostetrica" },
+  { re: /\b(?:trauma|politrauma|investimento)\b/i, label: "trauma" },
+  { re: /\b(?:tossicosi|avvelenamento|intossicazione)\b/i, label: "intossicazione" },
+  { re: /\bittero\b/i, label: "ittero" },
+  { re: /\b(?:colpo di calore|ipertermia|ipotermia)\b/i, label: "alterazione termica" },
+  { re: /\b(?:paralisi|paresi acuta|paraplegia)\b/i, label: "paralisi acuta" },
 ];
 
-function detectTriageRedFlags(results) {
+function detectTriageRedFlags(_results) {
   const it = state.interactive || {};
-  const hay = [it.firstSymptom || "", ...(Array.isArray(it.present) ? it.present : [])].join(" ").toLowerCase();
-  const labels = [];
+  const parsedInitial = parseClinicalSymptomInput(it.firstSymptom || "");
+  const presentParts = [parsedInitial.presentSurfaceText || ""];
+  for (const item of Array.isArray(it.present) ? it.present : []) {
+    if (/^Esame:/i.test((item ?? "").toString())) continue;
+    const parsed = parseClinicalSymptomInput(item);
+    if (parsed.presentSurfaceText) presentParts.push(parsed.presentSurfaceText);
+  }
+  const hay = presentParts.join(" ").toLowerCase();
+  const explicit = ($("triageSymptom")?.dataset?.redFlag ?? "").trim();
+  const labels = explicit ? [explicit] : [];
   for (const f of TRIAGE_RED_FLAGS) {
     if (f.re.test(hay)) labels.push(f.label);
   }
-  const emergency = (results || []).slice(0, 10).some((r) => (r?.entry?.name || "").includes("[EM]"));
-  return { labels: [...new Set(labels)], emergency };
+  const uniqueLabels = [...new Set(labels)];
+  return { labels: uniqueLabels, emergency: uniqueLabels.length > 0 };
 }
 
 function renderTriageRedFlags(results) {
   const el = $("triageRedFlags");
   if (!el) return;
-  const { labels, emergency } = detectTriageRedFlags(results);
+  const { labels } = detectTriageRedFlags(results);
   const items = [...labels];
-  if (emergency) items.push("emergenza tra i candidati");
   if (!items.length) {
     el.hidden = true;
     el.innerHTML = "";
@@ -7448,11 +7901,9 @@ function renderTriageRedFlags(results) {
   }
   el.hidden = false;
   el.innerHTML =
-    '<div style="border:1px solid #c0392b;background:#fdecea;color:#7b241c;border-radius:8px;padding:8px 10px;margin:6px 0;font-size:.9rem">' +
     "<strong>⚠ Red flag</strong>: " +
     items.map(escapeHtml).join(", ") +
-    ". Valuta stabilizzazione e priorità d'urgenza prima del percorso diagnostico." +
-    "</div>";
+    ". Valuta stabilizzazione e priorità d'urgenza prima del percorso diagnostico.";
 }
 
 // ─── Dashboard statistiche casi (accuratezza top1/5/10) ─────────────────────
@@ -7491,14 +7942,29 @@ function pctSafe(n, d) {
   return d > 0 ? Math.round((100 * n) / d) : 0;
 }
 
+function summarizeTriageClosureStats(closuresInput, casesInput) {
+  const closures = Array.isArray(closuresInput) ? closuresInput : [];
+  const cases = Array.isArray(casesInput) ? casesInput : [];
+  const linkedClosures = closures.filter((closure) =>
+    typeof closure?.case_id === "string" && closure.case_id.trim()
+  );
+  const closedIds = new Set(linkedClosures.map((closure) => closure.case_id.trim()));
+  return {
+    closedIds,
+    nClosed: closedIds.size,
+    nMetricClosures: closures.length,
+    nLegacyUnlinked: closures.length - linkedClosures.length,
+    nPending: cases.filter((item) => !closedIds.has(item?.case_id)).length,
+  };
+}
+
 async function renderTriageStats() {
   const body = $("triageStatsBody");
   if (!body) return;
   body.innerHTML = '<div class="empty"><div class="empty__text">Calcolo…</div></div>';
   const [closures, cases] = await Promise.all([fetchClosuresForStats(), fetchAllCasesForStats()]);
-  const nClosed = closures.length;
-  const closedIds = new Set(closures.map((c) => c.case_id));
-  const nPending = cases.filter((c) => !closedIds.has(c.case_id)).length;
+  const { nClosed, nMetricClosures, nLegacyUnlinked, nPending } =
+    summarizeTriageClosureStats(closures, cases);
   const t1 = closures.filter((c) => c.triage_hit_top1).length;
   const t5 = closures.filter((c) => c.triage_hit_top5).length;
   const t10 = closures.filter((c) => c.triage_hit_top10).length;
@@ -7510,21 +7976,22 @@ async function renderTriageStats() {
   });
   const qline = Object.entries(byQ).map(([k, v]) => `${escapeHtml(k)}: ${v}`).join(" · ") || "—";
 
-  if (!nClosed) {
+  if (!nMetricClosures) {
     body.innerHTML = `<div class="empty"><div class="empty__text">Nessun caso chiuso.${cases.length ? ` ${cases.length} casi salvati in attesa di chiusura.` : ""}</div></div>`;
     return;
   }
   body.innerHTML =
     `<div class="triage-stats">` +
-    `<div>Casi chiusi: <strong>${nClosed}</strong> · In attesa: <strong>${nPending}</strong></div>` +
-    `<div style="margin-top:6px">Accuratezza triage (su ${nClosed} chiusi):</div>` +
+    `<div>Casi chiusi collegati: <strong>${nClosed}</strong> · In attesa: <strong>${nPending}</strong></div>` +
+    (nLegacyUnlinked ? `<div class="note">Chiusure legacy non collegate a un caso: ${nLegacyUnlinked}. Restano nelle sole metriche storiche.</div>` : "") +
+    `<div style="margin-top:6px">Accuratezza triage (su ${nMetricClosures} chiusure registrate):</div>` +
     `<ul style="margin:4px 0 0 1rem">` +
-    `<li>top-1: <strong>${pctSafe(t1, nClosed)}%</strong> (${t1}/${nClosed})</li>` +
-    `<li>top-5: <strong>${pctSafe(t5, nClosed)}%</strong> (${t5}/${nClosed})</li>` +
-    `<li>top-10: <strong>${pctSafe(t10, nClosed)}%</strong> (${t10}/${nClosed})</li>` +
+    `<li>top-1: <strong>${pctSafe(t1, nMetricClosures)}%</strong> (${t1}/${nMetricClosures})</li>` +
+    `<li>top-5: <strong>${pctSafe(t5, nMetricClosures)}%</strong> (${t5}/${nMetricClosures})</li>` +
+    `<li>top-10: <strong>${pctSafe(t10, nMetricClosures)}%</strong> (${t10}/${nMetricClosures})</li>` +
     `</ul>` +
     `<div class="note" style="margin-top:6px">Qualità conferma: ${qline}</div>` +
-    (nClosed < 20 ? `<div class="note">Campione ridotto (&lt;20): metriche solo indicative.</div>` : "") +
+    (nMetricClosures < 20 ? `<div class="note">Campione ridotto (&lt;20): metriche solo indicative.</div>` : "") +
     `</div>`;
 }
 
@@ -7751,7 +8218,10 @@ function validateTriageFeedback(form) {
   return "";
 }
 
+let triageFeedbackSubmissionPending = false;
+
 async function saveTriageFeedback(source = "manual") {
+  if (triageFeedbackSubmissionPending) return;
   const form = collectTriageFeedbackForm();
   if (isQuestionRelatedIssueType(form.issue_type) && !form.triage_question_text) {
     form.triage_question_text = currentQuestionLabel();
@@ -7765,38 +8235,61 @@ async function saveTriageFeedback(source = "manual") {
     return;
   }
 
-  const items = loadTriageFeedbackItemsLocal();
-  const record = {
-    feedback_id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
-    created_at: nowIsoString(),
-    source,
-    ...form,
-    triage_snapshot: collectTriageSnapshot(),
-  };
-  items.push(record);
-  saveTriageFeedbackItemsLocal(items);
+  triageFeedbackSubmissionPending = true;
+  const saveBtn = $("triageFbSaveBtn");
+  if (saveBtn) {
+    saveBtn.disabled = true;
+    saveBtn.setAttribute("aria-busy", "true");
+  }
 
-  let savedOnServer = false;
   try {
-    await postTriageFeedbackToServer(record);
-    triageFeedbackServerOnline = true;
-    savedOnServer = true;
-  } catch (err) {
-    triageFeedbackServerOnline = false;
-  }
+    const items = loadTriageFeedbackItemsLocal();
+    const record = {
+      feedback_id: `fb-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`,
+      created_at: nowIsoString(),
+      source,
+      ...form,
+      triage_snapshot: collectTriageSnapshot(),
+    };
+    items.push(record);
+    const savedLocally = saveTriageFeedbackItemsLocal(items);
 
-  markCaseFeedbackLocal(form.case_id, record.created_at);
+    let savedOnServer = false;
+    try {
+      const serverResult = await postTriageFeedbackToServer(record);
+      savedOnServer = serverResult?.ok === true && serverResult?.offline !== true;
+      triageFeedbackServerOnline = savedOnServer;
+    } catch (err) {
+      triageFeedbackServerOnline = false;
+    }
 
-  await refreshTriageFeedbackCounter();
-  await refreshPatientCases({ silent: true });
-  if (savedOnServer) {
-    setTriageFeedbackStatus("Feedback salvato su server (e anche in cache locale).", "success");
-  } else {
-    setTriageFeedbackStatus("Server feedback non raggiungibile: salvato solo in locale.", "warn");
+    if (!savedOnServer && !savedLocally) {
+      setTriageFeedbackStatus("Feedback non salvato: server e spazio locale non disponibili.", "warn");
+      updateTriageFeedbackFlow({ persistDraft: true });
+      return;
+    }
+
+    markCaseFeedbackLocal(form.case_id, record.created_at);
+
+    await refreshTriageFeedbackCounter();
+    await refreshPatientCases({ silent: true });
+    if (savedOnServer && savedLocally) {
+      setTriageFeedbackStatus("Feedback salvato su server e nella cache locale.", "success");
+    } else if (savedOnServer) {
+      setTriageFeedbackStatus("Feedback salvato sul server; cache locale non disponibile.", "success");
+    } else {
+      setTriageFeedbackStatus("Server feedback non raggiungibile: salvato solo in locale.", "warn");
+    }
+    resetTriageFeedbackForm({ keepVet: true, keepCaseId: true, keepContext: true });
+    clearTriageFeedbackDraft();
+    updateTriageFeedbackFlow({ persistDraft: true });
+  } finally {
+    triageFeedbackSubmissionPending = false;
+    if (saveBtn) {
+      saveBtn.removeAttribute("aria-busy");
+      updateTriageFeedbackFlow({ persistDraft: false });
+    }
   }
-  resetTriageFeedbackForm({ keepVet: true, keepCaseId: true, keepContext: true });
-  clearTriageFeedbackDraft();
-  updateTriageFeedbackFlow({ persistDraft: true });
 }
 
 async function exportTriageFeedback() {
@@ -7875,16 +8368,26 @@ function scoreMatch(hayNorm, needleNorm) {
   const needle = (needleNorm ?? "").toString();
   if (!hay || !needle) return 0;
   if (hay === needle) return 140;
-  if (hay.startsWith(needle)) return 120;
-  const idx = hay.indexOf(needle);
-  if (idx === -1) return 0;
-  return Math.max(10, 100 - Math.min(90, Math.floor(idx / 2)));
+  const paddedHay = ` ${hay} `;
+  const exactNeedle = ` ${needle} `;
+  const idx = paddedHay.indexOf(exactNeedle);
+  if (idx >= 0) return idx === 0 ? 120 : Math.max(20, 105 - Math.min(80, Math.floor(idx / 2)));
+
+  // Autocompletamento solo dall'inizio di una parola: "coma" puo' trovare
+  // "comatoso", ma non "carcinoma" o "raccomandato".
+  if (needle.length < 4) return 0;
+  const escapedNeedle = needle.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  const prefixMatch = new RegExp(`(?:^|\\s)${escapedNeedle}`).exec(hay);
+  if (!prefixMatch) return 0;
+  const prefixIndex = prefixMatch.index + (prefixMatch[0].startsWith(" ") ? 1 : 0);
+  if (prefixIndex < 0) return 0;
+  return Math.max(10, 95 - Math.min(85, Math.floor(prefixIndex / 2)));
 }
 
 // Bonus per nome corto e specifico: premia voci dove il nome è centrato sulla query
 function nameSpecificityBonus(nameNorm, queryNorm) {
   if (!nameNorm || !queryNorm) return 0;
-  if (!nameNorm.includes(queryNorm)) return 0;
+  if (!scoreMatch(nameNorm, queryNorm)) return 0;
   // Rapporto lunghezza query / lunghezza nome: 1.0 = match esatto, 0.1 = query piccola nel nome lungo
   const ratio = queryNorm.length / Math.max(nameNorm.length, 1);
   // Bonus fino a 60 punti per nomi molto specifici
@@ -8005,7 +8508,7 @@ function runSearch(opts = {}) {
     state.lastQueryNorm = "";
     renderResults([]);
     $("resultsCount").textContent = "0";
-    $("resultsList").innerHTML = `<div class="result"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Suggerimenti qui sopra, oppure premi Invio.</div></div>`;
+    $("resultsList").innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Suggerimenti qui sopra, oppure premi Invio.</div></div>`;
     $("detailTitle").textContent = "Seleziona un risultato";
     $("detailSubtitle").textContent = "-";
     $("detailBody").innerHTML = `<div class="empty"><div class="empty__title">Pronto</div><div class="empty__text">Scrivi nella barra di ricerca per iniziare.</div></div>`;
@@ -8072,7 +8575,7 @@ function runSearch(opts = {}) {
         ok = fullScore > 0;
         score = fullScore;
         if (ok) {
-          snippet = contextSnippet(localizeSearchText(e.fullText), qLower, 240);
+          snippet = contextSnippet(localizeSearchText(e.clinicalFullText || e.fullText), qLower, 240);
           hitLabel = "Testo";
           snippetSection = "FULL_TEXT";
         }
@@ -8097,7 +8600,7 @@ function runSearch(opts = {}) {
           nameScore > 0 ||
           updatesScore > 0 ||
           fullScore > 0 ||
-          (e.sectionsConcatSearch ?? "").includes(qNorm);
+          scoreMatch(e.sectionsConcatSearch ?? "", qNorm) > 0;
         if (ok) {
           const nameBonus = nameSpecificityBonus(e.nameSearch, qNorm);
           score = nameScore * 3 + nameBonus + updatesScore * 2 + fullScore;
@@ -8110,7 +8613,7 @@ function runSearch(opts = {}) {
             hitLabel = "Aggiornamenti";
             snippetSection = "AGGIORNAMENTI";
           } else {
-            snippet = contextSnippet(localizeSearchText(e.fullText), qLower, 240);
+            snippet = contextSnippet(localizeSearchText(e.clinicalFullText || e.fullText), qLower, 240);
             hitLabel = "Testo";
             snippetSection = "FULL_TEXT";
           }
@@ -8187,11 +8690,13 @@ function runSearch(opts = {}) {
   }
 
   if (!limited.length) {
-    $("resultsList").innerHTML = `<div class="result"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare filtro (Opzioni) o usa una parola piu corta</div></div>`;
+    $("resultsList").innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Nessun risultato</div><div class="result__meta">Prova a cambiare filtro (Opzioni) o usa una parola più corta</div></div>`;
+    $("queryInput")?.removeAttribute("aria-activedescendant");
   } else if (fallbackNote) {
     const list = $("resultsList");
     const note = document.createElement("div");
     note.className = "result";
+    note.setAttribute("role", "status");
     note.innerHTML = `<div class="result__meta">${escapeHtml(fallbackNote)}</div>`;
     list.prepend(note);
   }
@@ -8207,6 +8712,9 @@ function runSearch(opts = {}) {
 }
 
 async function loadDatabase(url) {
+  // Gli indici derivati appartengono al dataset corrente: un reload deve ricostruirli.
+  __pathologyProfilesBuilt = false;
+  state._crossLinkIndex = null;
   showLoading("Caricamento database...", "Parsing JSON e preparazione ricerca.");
   try {
     const res = await fetch(url, { cache: "no-store" });
@@ -8237,7 +8745,9 @@ async function loadDatabase(url) {
     const updatesCount = normalized.filter((x) => x.hasUpdates).length;
     setResultsSummary(`Voci: ${normalized.length} | Con aggiornamenti: ${updatesCount}`);
     $("resultsCount").textContent = "0";
-    $("resultsList").innerHTML = `<div class="result"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Digita nella barra di ricerca: i risultati si aggiornano automaticamente.</div></div>`;
+    $("resultsList").innerHTML = `<div class="result result--empty" role="status"><div class="result__title">Inizia a scrivere</div><div class="result__meta">Digita nella barra di ricerca: i risultati si aggiornano automaticamente.</div></div>`;
+    $("queryInput")?.removeAttribute("aria-activedescendant");
+    $("queryInput")?.setAttribute("aria-expanded", "false");
     $("detailTitle").textContent = "Seleziona un risultato";
     $("detailSubtitle").textContent = "-";
     $("detailBody").innerHTML = `<div class="empty"><div class="empty__title">Pronto</div><div class="empty__text">Scrivi per cercare, oppure apri \"Opzioni\" per cambiare filtri.</div></div>`;
@@ -8271,6 +8781,14 @@ function updateFiltersSummary() {
   $("filtersSummaryMeta").textContent = parts.join(" | ") || "-";
 }
 
+function syncTypeChips(type = state.type || "all") {
+  document.querySelectorAll("#typeChips .type-chip").forEach((chip) => {
+    const active = chip.dataset.type === type;
+    chip.classList.toggle("type-chip--active", active);
+    chip.setAttribute("aria-pressed", String(active));
+  });
+}
+
 function syncUiToState() {
   state.datasetUrl = DEFAULT_DATASET_URL;
   if ($("datasetDisplay") && DEFAULT_DATASET_LABEL) $("datasetDisplay").textContent = DEFAULT_DATASET_LABEL;
@@ -8281,6 +8799,7 @@ function syncUiToState() {
   state.limit = parseInt($("limitSelect").value, 10) || 50;
   state.section = $("sectionSelect").value;
   $("sectionField").hidden = state.mode !== "section";
+  syncTypeChips(state.type);
   updateFiltersSummary();
 }
 
@@ -8291,6 +8810,7 @@ function resetFiltersToDefault() {
   $("autoSearchToggle").checked = true;
   $("queryInput").value = "";
   if ($("sectionSelect").options.length) $("sectionSelect").selectedIndex = 0;
+  syncTypeChips(DEFAULT_TYPE);
 }
 
 function installHandlers() {
@@ -8384,15 +8904,18 @@ function installHandlers() {
   if (patientSelect) {
     patientSelect.addEventListener("change", () => {
       const pid = (patientSelect.value ?? "").toString().trim();
+      const previousPatientId = state.activePatientId;
+      if (state.interactive?.active && pid !== previousPatientId) {
+        stopInteractive("Paziente cambiato: verifica il segnalamento e riavvia il triage.", false);
+      }
       setActivePatientId(pid, true);
       const patient = getActivePatient();
       if (patient) {
         populatePatientForm(patient);
-        if ($("triageSpecies")?.value === "all" && (patient.species === "dog" || patient.species === "cat")) {
-          $("triageSpecies").value = patient.species;
-        }
+        syncPatientToTriageSignalment(patient);
         setTriagePatientStatus(`Paziente attivo: ${patient.name}.`, "success");
       } else {
+        setActiveCaseId("", true);
         clearPatientForm();
         setTriagePatientStatus("Nessun paziente attivo.", "warn");
       }
@@ -8411,6 +8934,7 @@ function installHandlers() {
   const patientSaveBtn = $("triagePatientSaveBtn");
   if (patientSaveBtn) {
     patientSaveBtn.addEventListener("click", async () => {
+      if (patientSaveBtn.disabled) return;
       const selectedId = (($("triagePatientSelect")?.value ?? state.activePatientId) || "").toString().trim();
       const payload = collectPatientForm(selectedId);
       if (!payload.name) {
@@ -8418,25 +8942,41 @@ function installHandlers() {
         $("triagePatientName")?.focus();
         return;
       }
+      patientSaveBtn.disabled = true;
+      patientSaveBtn.setAttribute("aria-busy", "true");
+      setTriagePatientStatus("Salvataggio paziente in corso…", "info");
       try {
         const saved = await upsertPatientOnServer(payload);
         if (saved?.patient_id) {
           setActivePatientId(saved.patient_id, true);
           populatePatientForm(saved);
+          syncPatientToTriageSignalment(saved);
           const list = state.patients ?? [];
           const idx = list.findIndex((p) => (p?.patient_id ?? "").toString() === (saved.patient_id ?? "").toString());
           if (idx >= 0) list[idx] = saved;
           else list.unshift(saved);
           state.patients = list;
           renderPatientSelect();
-          await refreshPatientCases({ silent: true });
-          setTriagePatientStatus(`Paziente salvato: ${saved.name ?? "OK"}.`, "success");
-          void refreshPatientsAndDashboard({ silent: true, syncForm: false });
+          if (saved.pending_sync) {
+            state.patientCases = [];
+            state.duePatientCases = [];
+            renderPatientDashboard();
+            setTriagePatientStatus(`Paziente salvato solo sul dispositivo: sincronizzazione in attesa.`, "warn");
+          } else {
+            await refreshPatientCases({ silent: true });
+            setTriagePatientStatus(`Paziente salvato: ${saved.name ?? "OK"}.`, "success");
+            void refreshPatientsAndDashboard({ silent: true, syncForm: false });
+          }
+          showTriageSavePatientCard(false);
+          if (state.interactive?.active) void persistCurrentTriageCase("patient-linked");
         } else {
           setTriagePatientStatus("Paziente salvato, ma risposta server non valida.", "warn");
         }
       } catch (err) {
         setTriagePatientStatus(`Errore salvataggio paziente: ${err?.message || err}`, "warn");
+      } finally {
+        patientSaveBtn.disabled = false;
+        patientSaveBtn.removeAttribute("aria-busy");
       }
     });
   }
@@ -8444,6 +8984,9 @@ function installHandlers() {
   const patientNewBtn = $("triagePatientNewBtn");
   if (patientNewBtn) {
     patientNewBtn.addEventListener("click", () => {
+      if (state.interactive?.active) {
+        stopInteractive("Nuovo paziente: compila la scheda, verifica il segnalamento e riavvia il triage.", false);
+      }
       setActivePatientId("", true);
       setActiveCaseId("", true);
       clearPatientForm();
@@ -8654,14 +9197,58 @@ function installHandlers() {
   });
 
   const aboutModal = $("aboutModal");
+  const aboutDialog = aboutModal?.querySelector("[role='dialog']");
+  let aboutReturnFocus = null;
+
+  const closeAboutModal = () => {
+    if (!aboutModal || aboutModal.hidden) return;
+    aboutModal.hidden = true;
+    const target = aboutReturnFocus;
+    aboutReturnFocus = null;
+    if (target?.isConnected) target.focus();
+  };
+
   $("aboutBtn").addEventListener("click", () => {
+    aboutReturnFocus = document.activeElement;
     aboutModal.hidden = false;
+    setTimeout(() => {
+      const closeBtn = aboutModal.querySelector("button[data-close]");
+      (closeBtn || aboutDialog)?.focus();
+    }, 0);
   });
   aboutModal.addEventListener("click", (e) => {
     const target = e.target;
-    if (target?.dataset?.close) aboutModal.hidden = true;
+    if (target?.dataset?.close) closeAboutModal();
   });
   document.addEventListener("keydown", (e) => {
+    if (!aboutModal.hidden) {
+      if (e.key === "Escape") {
+        e.preventDefault();
+        closeAboutModal();
+        return;
+      }
+      if (e.key === "Tab") {
+        const focusable = [...aboutModal.querySelectorAll(
+          'button:not([disabled]), a[href], input:not([disabled]), select:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])'
+        )].filter((el) => !el.hidden && el.getClientRects().length > 0);
+        if (!focusable.length) {
+          e.preventDefault();
+          aboutDialog?.focus();
+          return;
+        }
+        const first = focusable[0];
+        const last = focusable[focusable.length - 1];
+        if (e.shiftKey && document.activeElement === first) {
+          e.preventDefault();
+          last.focus();
+        } else if (!e.shiftKey && document.activeElement === last) {
+          e.preventDefault();
+          first.focus();
+        }
+      }
+      return;
+    }
+
     const tag = (e.target?.tagName || "").toLowerCase();
     const typingContext = tag === "input" || tag === "textarea" || e.target?.isContentEditable;
     const slashShortcut = e.key === "/" && !typingContext;
@@ -8669,12 +9256,11 @@ function installHandlers() {
 
     if (slashShortcut || commandShortcut) {
       e.preventDefault();
+      if ($("panelSearch")?.hidden) $("tabBtnSearch")?.click();
       $("queryInput").focus();
       $("queryInput").select();
       return;
     }
-
-    if (e.key === "Escape") aboutModal.hidden = true;
   });
 }
 
@@ -8765,4 +9351,8 @@ main().catch((e) => {
   const tabTriage = document.getElementById("tabBtnTriage");
   if (tabSearch) tabSearch.addEventListener("click", moveToSearch);
   if (tabTriage) tabTriage.addEventListener("click", moveToTriage);
+  document.addEventListener("vetapp:tabchange", (event) => {
+    if (event?.detail?.tab === "triage") moveToTriage();
+    else if (event?.detail?.tab === "search") moveToSearch();
+  });
 })();

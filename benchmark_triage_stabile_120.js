@@ -15,16 +15,19 @@ const SURFACE_FORMS = Object.freeze({
   vomito: ["vomito", "emesi", "vomitazioni", "vomitto"],
   diarrea: ["diarrea", "feci molli", "scariche liquide", "diarreaa"],
   letargia: ["letargia", "abbattimento", "apatia", "letarggia"],
-  febbre: ["febbre", "piressia", "ipertermia"],
-  polidipsia: ["polidipsia", "beve molto", "sete aumentata", "polidpsia"],
+  febbre: ["febbre", "piressia"],
+  ipertermia: ["ipertermia"],
+  polidipsia: ["polidipsia", "beve molto", "aumentata sete", "polidpsia"],
   poliuria: ["poliuria", "urina molto", "minzione frequente", "poliurua"],
   dispnea: ["dispnea", "respiro affannoso", "difficolta respiratoria"],
   ematuria: ["ematuria", "sangue nelle urine", "urine con sangue"],
   disuria: ["disuria", "difficolta a urinare", "dissuria"],
   stranguria: ["stranguria", "sforzo a urinare", "stranguriaa"],
-  zoppia: ["zoppia", "zoppa", "difficolta a camminare"],
-  anoressia: ["anoressia", "appetito ridotto", "scarso appetito"],
-  disidratazione: ["disidratazione", "disidratato", "mucose secche"],
+  zoppia: ["zoppia", "zoppa"],
+  anoressia: ["anoressia"],
+  iporessia: ["iporessia", "appetito ridotto", "scarso appetito"],
+  disidratazione: ["disidratazione", "disidratato"],
+  mucose_secche: ["mucose secche"],
   ittero: ["ittero", "itterizia", "itterica"],
   tachipnea: ["tachipnea", "respirazione rapida"],
 });
@@ -67,8 +70,14 @@ globalThis.__triageBenchHarness = {
   isTriageExcludedEntry,
   pickNextQuestion,
   scoreInteractiveEntries,
+  filterInitialTriageCandidates,
+  filterByManualSymptomCandidates,
+  resolveManualSymptomCandidates,
+  recordInteractiveSymptomOutcome,
+  recordManualSymptomEvidence,
   isActionableQuestionToken,
-  isGenericTriageToken
+  isGenericTriageToken,
+  isMatchableSymptomToken
 };
 `;
 
@@ -101,6 +110,21 @@ function computeSymptomDf(normalized) {
     }
   }
   return df;
+}
+
+function assertSurfaceFormsRoundTrip(h) {
+  const mismatches = [];
+  for (const [expected, surfaces] of Object.entries(SURFACE_FORMS)) {
+    for (const surface of surfaces) {
+      const tokens = h.parseClinicalSymptomInput(surface).presentMatchTokens ?? [];
+      if (!tokens.includes(expected)) {
+        mismatches.push(`${expected}:${surface}->[${tokens.join(",")}]`);
+      }
+    }
+  }
+  if (mismatches.length) {
+    throw new Error(`SURFACE_FORMS non allineato al parser: ${mismatches.join(" | ")}`);
+  }
 }
 
 function pickSurfaceForm(token, seed) {
@@ -222,8 +246,8 @@ function median(values) {
 
 function simulateCase(h, normalized, oneCase) {
   const parsed = h.parseClinicalSymptomInput(oneCase.firstSymptom);
-  const firstTokens = uniq(parsed.presentTokens ?? []).filter((t) => !h.isGenericTriageToken(t));
-  const firstNegTokens = uniq(parsed.negatedTokens ?? []).filter((t) => !h.isGenericTriageToken(t));
+  const firstTokens = uniq(parsed.presentMatchTokens ?? []).filter((t) => h.isMatchableSymptomToken(t));
+  const firstNegTokens = uniq(parsed.negatedTokens ?? []).filter((t) => h.isMatchableSymptomToken(t));
   if (!firstTokens.length && !firstNegTokens.length) return null;
 
   let candidates = normalized.filter(
@@ -234,12 +258,10 @@ function simulateCase(h, normalized, oneCase) {
       h.sexMatch(entry, oneCase.sex)
   );
   if (firstTokens.length) {
-    candidates = candidates.filter((entry) => h.matchesInitialSymptom(entry, firstTokens.join(" "), firstTokens));
-  }
-  if (firstNegTokens.length) {
-    candidates = candidates.filter((entry) => firstNegTokens.every((token) => !h.hasSymptom(entry, token, { strict: true })));
+    candidates = h.filterInitialTriageCandidates(candidates, firstTokens);
   }
   if (!candidates.length) return null;
+  const initialCount = candidates.length;
 
   const expectedPresent = new Set([oneCase.firstToken, ...(oneCase.additionalTokens ?? [])].filter(Boolean));
   const expectedAbsent = new Set([...(oneCase.absentTokens ?? [])].filter(Boolean));
@@ -285,23 +307,12 @@ function simulateCase(h, normalized, oneCase) {
     if (!q) break;
 
     const before = candidates.length;
-    const yesMatches = candidates.filter((entry) => h.hasSymptom(entry, q.norm, { strict: true }));
-    const noMatches = candidates.filter((entry) => !h.hasSymptom(entry, q.norm, { strict: true }));
     let answer = "skip";
 
-    if (expectedPresent.has(q.norm) && yesMatches.length) {
-      candidates = yesMatches;
-      h.state.interactive.presentNorms.add(q.norm);
-      h.state.interactive.tokenWeightByNorm.set(q.norm, 1.0);
-      answer = "yes";
-    } else if (expectedAbsent.has(q.norm) && noMatches.length) {
-      candidates = noMatches;
-      h.state.interactive.absentNorms.add(q.norm);
-      h.state.interactive.tokenWeightByNorm.set(q.norm, 1.0);
-      answer = "no";
-    }
+    if (expectedPresent.has(q.norm)) answer = "yes";
+    else if (expectedAbsent.has(q.norm)) answer = "no";
 
-    h.state.interactive.asked.add(q.norm);
+    h.recordInteractiveSymptomOutcome(h.state.interactive, q, answer);
     questions += 1;
     if (!h.isActionableQuestionToken(q.norm)) genericQuestions += 1;
     if ((q.infoGain ?? 0) > 0) positiveIgQuestions += 1;
@@ -319,12 +330,14 @@ function simulateCase(h, normalized, oneCase) {
   for (const token of oneCase.additionalTokens ?? []) {
     if (!token || candidates.length <= 1) continue;
     const before = candidates.length;
-    const yesMatches = candidates.filter((entry) => h.matchesInitialSymptom(entry, token, [token]));
-    if (yesMatches.length && yesMatches.length < before) {
-      candidates = yesMatches;
-      h.state.interactive.presentNorms.add(token);
-      h.state.interactive.tokenWeightByNorm.set(token, 1.0);
-    }
+    const manualParsed = h.parseClinicalSymptomInput(token);
+    const positive = (manualParsed.presentMatchTokens ?? []).filter((item) => h.isMatchableSymptomToken(item));
+    const negative = (manualParsed.negatedTokens ?? []).filter((item) => h.isMatchableSymptomToken(item));
+    const selected = h.filterByManualSymptomCandidates(candidates, token, positive, negative);
+    candidates = h.resolveManualSymptomCandidates(candidates, selected, "yes");
+    h.recordManualSymptomEvidence(h.state.interactive, manualParsed, "yes", 1.0);
+    h.state.interactive.candidateIdxs = candidates.map((entry) => entry.idx);
+    if (candidates.length > before) monotonic = false;
   }
 
   const finalScore = h.scoreInteractiveEntries(candidates);
@@ -332,7 +345,6 @@ function simulateCase(h, normalized, oneCase) {
   const top3 = finalResults.slice(0, 3);
   const top1Hit = top3[0]?.entry?.idx === oneCase.expectedIdx;
   const top3Hit = top3.some((item) => item.entry?.idx === oneCase.expectedIdx);
-  const initialCount = h.state.interactive.candidateIdxs.length;
   const finalCount = candidates.length;
 
   return {
@@ -360,14 +372,16 @@ function escapeMd(s) {
 
 function buildReport(dbPath, casesPath, metrics, rows) {
   const lines = [];
-  lines.push("# REPORT BENCHMARK TRIAGE STABILE (>=100 CASI)");
+  lines.push("# REPORT REGRESSIONE SINTETICA TRIAGE STABILE (>=100 CASI)");
+  lines.push("");
+  lines.push("> **Limite di validita:** casi, segni e diagnosi attesa sono derivati dallo stesso database e dagli stessi profili usati dal motore. I segni assenti indicano solo che non sono menzionati nella scheda. Questo benchmark rileva regressioni interne, ma non misura accuratezza diagnostica o validita clinica indipendente.");
   lines.push("");
   lines.push(`- Data: ${new Date().toISOString()}`);
   lines.push(`- DB: \`${path.basename(dbPath)}\``);
   lines.push(`- Casi benchmark: \`${path.basename(casesPath)}\``);
   lines.push(`- Casi valutati: **${metrics.total}**`);
-  lines.push(`- Top-1 accuracy: **${metrics.top1.toFixed(1)}%**`);
-  lines.push(`- Top-3 accuracy: **${metrics.top3.toFixed(1)}%**`);
+  lines.push(`- Recupero atteso sintetico Top-1: **${metrics.top1.toFixed(1)}%**`);
+  lines.push(`- Recupero atteso sintetico Top-3: **${metrics.top3.toFixed(1)}%**`);
   lines.push(`- Riduzione media candidati: **${metrics.reductionAvg.toFixed(1)}%**`);
   lines.push(`- Riduzione mediana candidati: **${metrics.reductionMedian.toFixed(1)}%**`);
   lines.push(`- Domande medie per caso: **${metrics.avgQuestions.toFixed(2)}**`);
@@ -422,6 +436,7 @@ function main() {
   harness.state.entryByIdx = new Map(normalized.map((entry) => [entry.idx, entry]));
   harness.state.symptomN = normalized.length;
   harness.state.symptomDf = computeSymptomDf(normalized);
+  assertSurfaceFormsRoundTrip(harness);
 
   const stableCases = buildStableCases(harness, normalized, args.target);
   if (stableCases.length < 100) {
@@ -469,7 +484,7 @@ function main() {
 
   console.log(`[bench120] cases generated: ${stableCases.length}, evaluated: ${rows.length}`);
   console.log(
-    `[bench120] top1=${top1.toFixed(1)}% top3=${top3.toFixed(1)}% reductionAvg=${reductionAvg.toFixed(1)}% genericQ=${genericRate.toFixed(2)}% ig>0=${positiveIgRate.toFixed(2)}%`
+    `[bench120] syntheticTop1=${top1.toFixed(1)}% syntheticTop3=${top3.toFixed(1)}% reductionAvg=${reductionAvg.toFixed(1)}% genericQ=${genericRate.toFixed(2)}% ig>0=${positiveIgRate.toFixed(2)}%`
   );
   console.log(`[bench120] report: ${args.report}`);
 }

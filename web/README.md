@@ -21,8 +21,18 @@ Poi apri:
 Nota server:
 
 - `start_web.ps1` avvia `web/server.py` (non piu `python -m http.server`).
+- Il server e' **solo locale**: accetta esclusivamente `localhost`/loopback e
+  rifiuta bind non-loopback come `0.0.0.0`. Non e' un backend di produzione.
+- Gli asset statici sono in allowlist (`/web/` + dataset attivo); root del repo,
+  directory, backup e file di persistenza non vengono serviti.
+- Le API verificano `Host` e, se presente, `Origin` sulla stessa origine
+  loopback. I `POST` richiedono un oggetto `application/json` valido con corpo
+  massimo di 1 MiB.
 - Feedback e chiusure caso salvati su server locale (`triage_feedback_server.json`, `triage_case_closures_server.json`).
 - API: `/api/triage-feedback`, `/api/patients`, `/api/patient-cases`, `/api/case-closures`.
+
+Per il confine di sicurezza e l'architettura necessaria a una versione remota,
+vedi `DEPLOY_ONLINE.md`.
 
 ## Cosa c'e di nuovo
 
@@ -37,10 +47,15 @@ Nota server:
   - integrazione inline (`[AGGIORNAMENTI_UE_INLINE]`)
 - Triage guidato (beta) aggiornato:
   - ontologia sintomi (sinonimi, abbreviazioni, typo, negazioni, severita, durata)
+  - i sintomi iniziali positivi devono coesistere (semantica AND); le negazioni
+    contribuiscono al ranking, senza eliminare in modo irreversibile i candidati
   - profili patologia strutturati (sintomi cardinali/secondari + esami discriminanti)
   - scoring probabilistico Bayes (log-likelihood, probabilita calibrate, prior clinico euristico da incidenza/prevalenza)
-  - domanda successiva con information gain
-  - output differenziali (top-5/top-10) + esami utili a discriminare i candidati
+  - domanda successiva con information gain, usata come supporto documentale:
+    le risposte non eliminano diagnosi dal set corrente
+  - output differenziali (top-5/top-10) + esami documentali utili a confrontare
+    i candidati; anche l'esito annotato di un esame modifica il ranking senza
+    operare un hard-prune
   - chiusura caso strutturata e statistiche di accuratezza (vedi sopra)
   - segnalazione libera opzionale per ogni sezione (in coda al pannello "Chiudi caso")
 - **Motore triage 2026-06-28** (vedi `..\DOCUMENTAZIONE_COMPLETA.md` e `..\REPORT_MIGLIORAMENTI_TRIAGE_20260628.md`):
@@ -59,7 +74,29 @@ Note:
 
 - non c'e piu un selettore dataset nella UX;
 - `repair_full_linee_guida_web` estende il dataset piu pulito lato titoli/sezioni con riferimenti web curati in `FONTI_ESTERNE`;
+- la bibliografia esterna resta separata dal testo clinico usato per ricerca e
+  ranking, cosi' titoli e abstract delle fonti non diventano sintomi;
+- per le fonti Wave 1 il manifest puo' scrivere collegamenti solo tramite
+  allowlist esplicite approvate; una fonte senza mapping approvato resta
+  `available-unmapped` e gli eventuali candidati sono solo informativi;
 - i dataset storici restano su disco, ma non sono selezionabili dall'interfaccia.
+
+## Test di regressione correnti
+
+Da root del progetto:
+
+```powershell
+npm run test:triage:regressioni-cliniche
+npm run test:triage:invarianti
+npm run test:ux:invarianti
+npm run test:e2e
+python -m unittest -v test_server_security.py
+python .\test_bibliografia_invarianti.py
+```
+
+Questi controlli verificano contratti tecnici e regressioni note. Non
+costituiscono validazione clinica, prova su dispositivo nativo o verifica di un
+deploy di produzione.
 
 ## Verifica triage (30 casi online)
 

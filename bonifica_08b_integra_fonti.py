@@ -1,11 +1,39 @@
 #!/usr/bin/env python3
 # -*- coding: utf-8 -*-
 """
-Fase 8b - Integra nel dataset le fonti Wave 1 del manifest (indicizzato per posizione voce,
-NON per numero_pagina: molte voci hanno pagina 0). Aggiorna fonti_catalogo, FONTI_ESTERNE e
-genera REPORT_MAPPING_FONTI_LINEE_GUIDA_WEB.md. Mantiene l'invariante fonte_id in catalogo.
+Fase 8b - Integra nel dataset le fonti Wave 1 con mapping fail-closed.
+
+Le associazioni Wave 1 vengono rigenerate da zero. Una voce è candidabile solo se:
+- il nome soddisfa require_name_patterns_any;
+- il nome non soddisfa exclude_name_patterns;
+- il nome soddisfa title_prefixes;
+- esiste almeno una target_section valorizzata;
+- lo score informativo usa solo le target_sections, mai nome o testo_completo.
+
+Un candidato non diventa mai un riferimento: la scrittura è autorizzata soltanto da
+mapping_allowlist_entry_ids. Le allowlist attestano un collegamento bibliografico a
+livello voce, non evidenza claim-level né validazione veterinaria.
+
+Il pass rimuove inoltre due associazioni legacy note come false positive e mantiene
+sincronizzati fonti_esterne, sezioni.FONTI_ESTERNE e l'eventuale blocco omonimo in
+testo_completo.
 """
-import json, re, sys
+import argparse
+import json
+import sys
+
+from bibliography_mapping import (
+    MAPPING_SCOPE,
+    canonical_refs,
+    name_gate_ok,
+    remove_embedded_sections,
+    score_target_sections,
+    synchronize_entry_sources,
+    target_section_text,
+    validate_mapping_policy,
+    validate_unique_source_ids,
+)
+
 sys.stdout.reconfigure(encoding="utf-8")
 
 DB = "veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_farmaci_it_repair_full_linee_guida_web.json"
@@ -16,124 +44,257 @@ WAVE1_IDS = {
     "aafp_isfm_cat_friendly_environment_2022", "aaha_senior_care_2023",
     "aaha_canine_life_stage_2019", "aaha_aafp_feline_life_stage_2021",
     "aaha_diabetes_management_2018_2022", "aaha_selected_endocrinopathies_2023",
+    "aaha_feline_diabetes_management_2026",
     "acvim_mmvd_2019", "acvim_pulmonary_hypertension_2020",
 }
-WORD = re.compile(r"[a-zàèéìòù0-9]+", re.I)
-STOP = set("della delle degli dei nel nei alla allo agli con per una uno che non come anche piu questo questa sono essere stato cane cani gatto gatti animale animali paziente pazienti".split())
+IDENTIFIER_FIELDS = ("doi", "pmid", "pmcid", "isbn")
+
+# Coppie identificate e verificate manualmente nell'audit 2026-07-31.
+# Gli id voce rendono la rimozione deterministica e impediscono fuzzy cleanup estesi.
+KNOWN_FALSE_MAPPINGS = {
+    ("world_small_animal_veterinary_association_global_dental_guidelines", "v-e0583e4cc932"),
+    ("guidelines_for_the_vaccination_of_dogs_and_cats", "v-3a88ba8b191a"),
+}
+
+# Questa sezione era stata generata esclusivamente dal falso mapping Vaccination ->
+# Epilessia. Non contiene testo clinico originario e va rimossa insieme alla fonte.
+KNOWN_FALSE_DERIVED_SECTIONS = {
+    "v-3a88ba8b191a": {"AGGIORNAMENTI_UE", "AGGIORNAMENTI_UE_INLINE"},
+}
+
+def source_catalog_item(source):
+    allowlist = source.get("mapping_allowlist_entry_ids") or []
+    integration_status = "integrated" if allowlist else "available-unmapped"
+    item = {
+        "id": source["id"],
+        "titolo": source.get("title"),
+        "categoria": source.get("category"),
+        "url": source.get("url"),
+        "canonical_url": source.get("canonical_url"),
+        "anno": source.get("year"),
+        "source_kind": "web",
+        "priorita": source.get("priority"),
+        "verified_on": source.get("verified_on"),
+        "integration_status": integration_status,
+        "mapping_status": source.get("mapping_status"),
+        "mapping_scope": source.get("mapping_scope"),
+        "mapping_allowlist_entry_ids": allowlist,
+        "candidate_entry_ids": source.get("candidate_entry_ids") or [],
+        "allow_zero_mapping": bool(source.get("allow_zero_mapping")),
+        "superseded_by_source_id": source.get("superseded_by_source_id"),
+        "supersedes_source_ids": source.get("supersedes_source_ids") or [],
+        "supersession_scope": source.get("supersession_scope"),
+        "source_status": source.get("source_status"),
+        "replaces": source.get("replaces"),
+        "note": source.get("notes"),
+        "title_prefixes": source.get("title_prefixes") or [],
+        "exclude_name_patterns": source.get("exclude_name_patterns") or [],
+        "require_name_patterns_any": source.get("require_name_patterns_any") or [],
+        "sezioni_target": source.get("target_sections") or [],
+    }
+    for field in IDENTIFIER_FIELDS:
+        if source.get(field):
+            item[field] = source[field]
+    return item
 
 
-def toks(s):
-    return {w.lower() for w in WORD.findall(s or "") if len(w) >= 4 and w.lower() not in STOP}
+def source_ref(source, score, matched):
+    ref = {
+        "fonte_id": source["id"],
+        "titolo": source.get("title"),
+        "categoria": source.get("category"),
+        "score": round(score, 1),
+        "termini": matched,
+        "source_kind": "web",
+        "url": source.get("url"),
+        "anno": source.get("year"),
+        "mapping_basis": "explicit-entry-allowlist",
+        "mapping_scope": source.get("mapping_scope"),
+    }
+    for field in IDENTIFIER_FIELDS:
+        if source.get(field):
+            ref[field] = source[field]
+    return ref
+
+
+def render_source_section(refs):
+    lines = []
+    for ref in sorted(refs, key=lambda item: item.get("score", 0), reverse=True):
+        pages = ref.get("pagine") or []
+        location = f"pag. {', '.join(str(page) for page in pages[:6])}" if pages else ("web" if ref.get("url") else "-")
+        line = f"- {ref.get('titolo')} - {location}"
+        terms = ", ".join(ref.get("termini") or [])
+        if terms:
+            line += f" - termini: {terms}"
+        if ref.get("url"):
+            line += f" - {ref.get('url')}"
+        lines.append(line)
+    return "\n".join(lines).strip()
+
+
+def refresh_entry_sources(entry):
+    refs = canonical_refs(entry.get("fonti_esterne") or [])
+    rendered = render_source_section(refs)
+    synchronize_entry_sources(entry, refs, rendered)
+
+
+def build_mapping(db, manifest):
+    manifest_sources = manifest.get("sources", [])
+    validate_unique_source_ids(manifest_sources, context="manifest Wave 1")
+    sources = [source for source in manifest_sources if source.get("id") in WAVE1_IDS]
+    found_ids = {source.get("id") for source in sources}
+    missing = sorted(WAVE1_IDS - found_ids)
+    if missing:
+        raise ValueError(f"fonti Wave 1 mancanti nel manifest: {missing}")
+    for source in sources:
+        validate_mapping_policy(source)
+
+    entries = db.get("voci") or []
+    removed_wave1 = 0
+    removed_known_false = 0
+    for entry in entries:
+        entry_id = entry.get("id")
+        kept = []
+        for ref in (entry.get("fonti_esterne") or []):
+            if not isinstance(ref, dict):
+                continue
+            source_id = ref.get("fonte_id")
+            if source_id in WAVE1_IDS:
+                removed_wave1 += 1
+                continue
+            if (source_id, entry_id) in KNOWN_FALSE_MAPPINGS:
+                removed_known_false += 1
+                continue
+            kept.append(ref)
+        entry["fonti_esterne"] = kept
+
+        for section_name in KNOWN_FALSE_DERIVED_SECTIONS.get(entry_id, set()):
+            sections = entry.get("sezioni") if isinstance(entry.get("sezioni"), dict) else {}
+            sections.pop(section_name, None)
+            entry["sezioni"] = sections
+            entry["testo_completo"] = remove_embedded_sections(entry.get("testo_completo"), {section_name})
+
+    catalog = db.get("fonti_catalogo") if isinstance(db.get("fonti_catalogo"), list) else []
+    catalog_by_id = {item.get("id"): item for item in catalog if isinstance(item, dict) and item.get("id")}
+    entries_by_id = {entry.get("id"): (index, entry) for index, entry in enumerate(entries) if entry.get("id")}
+    report_rows = []
+    added = 0
+
+    for source in sources:
+        source_id = source["id"]
+        item = source_catalog_item(source)
+        if source_id in catalog_by_id:
+            catalog_by_id[source_id].update(item)
+        else:
+            catalog.append(item)
+            catalog_by_id[source_id] = item
+
+        # Lo scoring produce solo candidati per una futura revisione bibliografica.
+        # Non è mai usato come autorizzazione a scrivere un riferimento.
+        candidates = []
+        for index, entry in enumerate(entries):
+            if entry.get("tipo_contenuto") == "farmaco":
+                continue
+            if not name_gate_ok(source, entry.get("nome")):
+                continue
+            target_text = target_section_text(source, entry)
+            if not target_text:
+                continue
+            score, matched = score_target_sections(source, entry)
+            if score >= float(source.get("min_score", 10.0)):
+                candidates.append((score, index, matched))
+
+        candidates.sort(reverse=True, key=lambda value: value[0])
+        candidates = candidates[: int(source.get("per_source_top", 10))]
+
+        mapped = []
+        for entry_id in source.get("mapping_allowlist_entry_ids") or []:
+            resolved = entries_by_id.get(entry_id)
+            if not resolved:
+                raise ValueError(f"{source_id}: entry allowlist inesistente {entry_id}")
+            index, entry = resolved
+            if entry.get("tipo_contenuto") == "farmaco":
+                raise ValueError(f"{source_id}: entry allowlist farmaco non ammessa {entry_id}")
+            if not name_gate_ok(source, entry.get("nome")):
+                raise ValueError(f"{source_id}: entry allowlist non supera name gate {entry_id}")
+            if not target_section_text(source, entry):
+                raise ValueError(f"{source_id}: entry allowlist senza target_sections valorizzate {entry_id}")
+            score, matched = score_target_sections(source, entry)
+            entries[index].setdefault("fonti_esterne", []).append(source_ref(source, score, matched))
+            mapped.append((score, index, matched))
+            added += 1
+        report_rows.append((source, candidates, mapped))
+
+    db["fonti_catalogo"] = catalog
+    for entry in entries:
+        refresh_entry_sources(entry)
+
+    catalog_ids = {item.get("id") for item in catalog if isinstance(item, dict)}
+    used_ids = {
+        ref.get("fonte_id")
+        for entry in entries
+        for ref in (entry.get("fonti_esterne") or [])
+        if isinstance(ref, dict) and ref.get("fonte_id")
+    }
+    orphans = sorted(used_ids - catalog_ids)
+    if orphans:
+        raise ValueError(f"fonte_id orfani: {orphans}")
+
+    stats = {
+        "removed_wave1": removed_wave1,
+        "removed_known_false": removed_known_false,
+        "added_wave1": added,
+        "catalog_count": len(catalog),
+        "used_source_count": len(used_ids),
+        "orphans": orphans,
+    }
+    return report_rows, stats
+
+
+def render_report(report_rows):
+    lines = [
+        "# Mapping fonti linee guida web -> voci (Wave 1)", "",
+        f"Fonti integrate: {len(report_rows)}", "",
+        "| Fonte | Categoria | Priorita | Voci collegate |", "|---|---|---|---:|",
+    ]
+    for source, candidates, mapped in report_rows:
+        lines.append(
+            f"| {str(source.get('title') or '')[:60]} | {source.get('category')} | "
+            f"{source.get('priority')} | {len(mapped)} |"
+        )
+    return "\n".join(lines) + "\n"
 
 
 def main():
-    d = json.load(open(DB, encoding="utf-8"))
-    man = json.load(open(MAN, encoding="utf-8"))
-    sources = [s for s in man["sources"] if s.get("id") in WAVE1_IDS]
-    voci = d["voci"]
+    parser = argparse.ArgumentParser(description="Rigenera mapping bibliografico Wave 1 fail-closed.")
+    parser.add_argument("--db", default=DB)
+    parser.add_argument("--manifest", default=MAN)
+    parser.add_argument("--report", default=REPORT)
+    parser.add_argument("--no-report", action="store_true")
+    parser.add_argument("--check", action="store_true", help="Calcola e valida senza scrivere file.")
+    args = parser.parse_args()
 
-    # pre-tokenizza voci
-    name_tok, full_tok, full_low = [], [], []
-    for v in voci:
-        nt = toks(v.get("nome"))
-        ft = nt | toks(v.get("testo_completo"))
-        for sec in (v.get("sezioni") or {}).values():
-            if isinstance(sec, str):
-                ft |= toks(sec)
-        name_tok.append(nt)
-        full_tok.append(ft)
-        full_low.append(((v.get("nome") or "") + " " + (v.get("testo_completo") or "")).lower())
+    with open(args.db, encoding="utf-8") as handle:
+        db = json.load(handle)
+    with open(args.manifest, encoding="utf-8") as handle:
+        manifest = json.load(handle)
 
-    catalog = d["fonti_catalogo"]
-    cat_ids = {c.get("id") for c in catalog}
-    report = ["# Mapping fonti linee guida web -> voci (Wave 1)", "", f"Fonti integrate: {len(sources)}", "",
-              "| Fonte | Categoria | Priorita | Voci collegate |", "|---|---|---|---:|"]
+    report_rows, stats = build_mapping(db, manifest)
+    print(json.dumps(stats, ensure_ascii=False, sort_keys=True))
+    for source, candidates, mapped in report_rows:
+        names = [db["voci"][index].get("nome") for _, index, _ in mapped]
+        candidate_names = [db["voci"][index].get("nome") for _, index, _ in candidates]
+        print(f"{source['id']}: mapped={len(mapped)} -> {names} | candidates={candidate_names}")
 
-    for s in sources:
-        sid = s["id"]
-        prefixes = [p.lower() for p in (s.get("title_prefixes") or [])]
-        wt = {k.lower(): float(v) for k, v in (s.get("weighted_terms") or {}).items()}
-        kws = [k.lower() for k in (s.get("keywords") or [])]
-        per_top = int(s.get("per_source_top", 10))
-        min_score = float(s.get("min_score", 10.0))
+    if args.check:
+        print("CHECK OK: nessun file scritto.")
+        return
 
-        scored = []
-        for i, v in enumerate(voci):
-            if v.get("tipo_contenuto") == "farmaco":
-                continue
-            if prefixes and not any(nt.startswith(p) for nt in name_tok[i] for p in prefixes):
-                continue
-            sc = 0.0
-            matched = []
-            for term, w in wt.items():
-                pre = term[:6]
-                if any(t == term or t.startswith(pre) for t in full_tok[i]):
-                    sc += w
-                    matched.append(term)
-            for kw in kws:
-                if " " in kw:
-                    if kw in full_low[i]:
-                        sc += 5.0
-                        matched.append(kw)
-            if sc >= min_score:
-                scored.append((sc, i, matched[:6]))
-        scored.sort(reverse=True, key=lambda x: x[0])
-        kept = scored[:per_top]
-
-        # aggiungi al catalogo
-        if sid not in cat_ids:
-            catalog.append({
-                "id": sid, "titolo": s.get("title"), "categoria": s.get("category"),
-                "url": s.get("url"), "canonical_url": s.get("canonical_url"),
-                "anno": s.get("year"), "source_kind": "web", "priorita": s.get("priority"),
-                "verified_on": s.get("verified_on"), "integration_status": "integrated",
-                "source_status": s.get("source_status"), "replaces": s.get("replaces"),
-                "note": s.get("notes"),
-            })
-            cat_ids.add(sid)
-
-        # attacca refs
-        for sc, i, matched in kept:
-            v = voci[i]
-            refs = v.get("fonti_esterne") or []
-            if not any(isinstance(r, dict) and r.get("fonte_id") == sid for r in refs):
-                refs.append({
-                    "fonte_id": sid, "titolo": s.get("title"), "categoria": s.get("category"),
-                    "score": round(sc, 1), "termini": matched, "source_kind": "web",
-                    "url": s.get("url"), "anno": s.get("year"),
-                })
-                v["fonti_esterne"] = refs
-                # rigenera testo sezione FONTI_ESTERNE
-                sez = v.get("sezioni") or {}
-                lines = []
-                for r in sorted(refs, key=lambda x: x.get("score", 0), reverse=True):
-                    loc = ("pag. " + ", ".join(str(p) for p in r.get("pagine", [])[:6])) if r.get("pagine") else ("web" if r.get("url") else "-")
-                    tt = ", ".join(r.get("termini") or [])
-                    line = f"- {r.get('titolo')} - {loc}"
-                    if tt:
-                        line += f" - termini: {tt}"
-                    if r.get("url"):
-                        line += f" - {r.get('url')}"
-                    lines.append(line)
-                sez["FONTI_ESTERNE"] = "\n".join(lines).strip()
-                v["sezioni"] = sez
-        report.append(f"| {s.get('title')[:60]} | {s.get('category')} | {s.get('priority')} | {len(kept)} |")
-
-    d["fonti_catalogo"] = catalog
-
-    # invariante
-    used = set()
-    for v in voci:
-        for r in (v.get("fonti_esterne") or []):
-            if isinstance(r, dict) and r.get("fonte_id"):
-                used.add(r["fonte_id"])
-    orphans = sorted(used - cat_ids)
-    assert not orphans, f"orfani: {orphans}"
-
-    json.dump(d, open(DB, "w", encoding="utf-8"), ensure_ascii=False, indent=None)
-    open(REPORT, "w", encoding="utf-8").write("\n".join(report) + "\n")
-    print("catalogo:", len(catalog), "| fonte_id usati:", len(used), "| orfani:", orphans)
-    print("report:", REPORT)
+    with open(args.db, "w", encoding="utf-8") as handle:
+        json.dump(db, handle, ensure_ascii=False, indent=None)
+    if not args.no_report:
+        with open(args.report, "w", encoding="utf-8") as handle:
+            handle.write(render_report(report_rows))
     print("FASE 8b completata.")
 
 

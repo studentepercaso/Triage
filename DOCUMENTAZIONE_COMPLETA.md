@@ -25,6 +25,32 @@ Stato operativo al momento:
 - progetti nativi gia generati: `android/` e `ios/`
 - archivio file temporanei/storici recenti: `archive_cleanup_20260313/`
 
+### Bonifica motore, bibliografia e server locale 2026-07-31
+
+La revisione piu recente ha reso espliciti alcuni contratti di sicurezza e di
+interpretazione che in precedenza erano impliciti:
+
+- `web/server.py` e' **solo locale**: rifiuta bind non-loopback e non e' un
+  backend di produzione;
+- gli asset statici sono in allowlist (`/web/` e dataset attivo); root del repo,
+  directory, backup, sorgenti e file di persistenza non sono serviti;
+- `Host` e, quando presente, `Origin` devono riferirsi alla stessa origine
+  loopback; i `POST` richiedono `application/json`, un oggetto JSON valido e un
+  corpo non superiore a 1 MiB;
+- nell'input iniziale i sintomi positivi hanno semantica AND; le negazioni
+  influenzano il ranking ma non eliminano definitivamente i candidati;
+- domande successive ed esami discriminanti sono supporti documentali: le
+  risposte e gli esiti annotati aggiornano l'evidenza, senza hard-prune;
+- i riferimenti bibliografici esterni sono esclusi dal testo clinico usato per
+  ricerca e ranking;
+- le fonti Wave 1 possono collegarsi a voci solo tramite allowlist esplicite
+  approvate. Se l'allowlist e' vuota, lo stato e' `available-unmapped`; eventuali
+  candidati di similarita' restano informativi e non vengono scritti nel DB.
+
+I test automatici associati verificano questi contratti tecnici. Non equivalgono
+a validazione clinica, verifica browser/dispositivo nativo o collaudo in
+produzione.
+
 ### Bonifica dataset 2026-06-01
 
 Bonifica editoriale/clinica del dataset attivo (script `bonifica_0X_*.py`, backup `*.backup_prebonifica.json`):
@@ -37,7 +63,12 @@ Bonifica editoriale/clinica del dataset attivo (script `bonifica_0X_*.py`, backu
 - **Fase 5** farmaci: 758 voci `tipo=farmaco` + `escludi_da_triage` (il triage filtra `kind==='disease'`), rimosso suffisso `- Nd`, campo `origine`. La rimozione di `- Nd` ha generato duplicati farmaco poi rifusi (1802→1733, 689 farmaci finali).
 - **Fase 6** lingua: 92 sezioni english-heavy ritradotte (0 residui).
 - **Fase 7** tracciabilità: campo `origine` su tutte le voci; rimosse code bibliografiche/autori dalle sezioni cliniche.
-- **Fase 8** fonti: +10 fonti Wave 1 (manifest + catalogo) via `bonifica_08b_integra_fonti.py` (indicizzazione per posizione voce, non `numero_pagina`).
+- **Fase 8** fonti: 11 fonti Wave 1 rese disponibili nel manifest/catalogo via
+  `bonifica_08b_integra_fonti.py` (indicizzazione per posizione voce, non
+  `numero_pagina`). I collegamenti alle voci sono ammessi soltanto dalle
+  allowlist approvate; le fonti senza collegamenti verificati restano
+  `available-unmapped`. La fonte AAHA 2026 sul diabete felino e' distinta dalla
+  linea guida 2018/2022 e la supersessione e' dichiarata per il solo ambito felino.
 
 Nota: `aggiorna_db_con_fonti.py` ora indicizza per `id`/indice voce (non più `numero_pagina`), così l'aggiunta fonti funziona anche con molte voci a pagina 0.
 
@@ -155,6 +186,8 @@ Note pratiche:
 
 - la UI legge `db.voci`, non `entries`;
 - le fonti esterne esistono sia in forma strutturata (`fonti_esterne`) sia in forma testuale nella sezione `FONTI_ESTERNE`;
+- `FONTI_ESTERNE` e i blocchi bibliografici non entrano nel testo clinico usato
+  dal motore per ricerca, estrazione sintomi o ranking;
 - il dataset attivo e gia localizzato in italiano e include riferimenti web curati.
 
 ## Pipeline dati
@@ -222,7 +255,8 @@ Input tipici:
 
 - baseline clinica gia pulita;
 - fonti locali `*_tradotto_it.json`;
-- manifest di fonti web curate `fonti_web_curate_manifest.json`.
+- manifest di fonti web curate `fonti_web_curate_manifest.json`, con allowlist
+  esplicita delle voci approvate per ogni fonte Wave 1.
 
 Output:
 
@@ -230,6 +264,11 @@ Output:
 - sezione `FONTI_ESTERNE` per ogni voce collegata;
 - aggiornamento di `fonti_catalogo`;
 - report di mapping.
+
+Il matching automatico produce soltanto candidati di revisione. Non puo'
+scrivere un collegamento Wave 1 in assenza di un ID presente nell'allowlist
+approvata. Una fonte senza mapping esplicito resta nel catalogo con stato
+`available-unmapped`, non `integrated`.
 
 Comando raccomandato per rigenerare il dataset attivo:
 
@@ -319,18 +358,36 @@ Endpoint principali:
 - `GET /api/patient-cases`
 - `POST /api/patient-cases`
 - `GET /api/patient-cases/due`
+- `GET /api/case-closures`
+- `POST /api/case-closures`
 
 File di persistenza usati dal server:
 
 - `triage_feedback_server.json`
 - `triage_patients_server.json`
 - `triage_cases_server.json`
+- `triage_case_closures_server.json`
+
+Confine del server:
+
+- bind ammesso soltanto su `localhost` o IPv4 loopback; `0.0.0.0` e gli altri
+  indirizzi non-loopback sono rifiutati;
+- asset statici limitati a `/web/` e al dataset attivo;
+- validazione loopback di `Host` e, se presente, `Origin`;
+- richieste di scrittura limitate a oggetti `application/json` validi, massimo
+  1 MiB;
+- paginazione limitata lato server.
+
+Questo confine protegge l'uso locale ma non trasforma `web/server.py` in un
+backend adatto alla produzione. Per un servizio remoto serve un backend distinto
+con autenticazione, autorizzazioni, TLS, persistenza e audit; vedi
+`web/DEPLOY_ONLINE.md`.
 
 ### Responsabilita dei componenti
 
 `web/server.py`:
 
-- serve file statici;
+- serve in allowlist gli asset della UI e il dataset attivo;
 - espone API JSON locali;
 - salva feedback, pazienti e casi su file JSON;
 - mantiene date reminder e conteggi feedback.
@@ -360,11 +417,19 @@ Il triage e una modalita guidata, non un motore diagnostico definitivo.
 ### Logica di alto livello
 
 1. normalizza testi e sinonimi dei sintomi;
-2. filtra i candidati per segnalamento e sintomo iniziale, escludendo le voci non-diagnostiche (`isTriageExcludedEntry`: farmaci, procedure, lab_test e capitoli `[EM]`);
-3. assegna un punteggio basato su presenza/assenza dei sintomi, distintivita e prior clinico euristico;
-4. converte i punteggi in probabilita relative;
-5. seleziona la domanda successiva con miglior capacita di separare i candidati;
-6. propone esami discriminanti, spiegando cosa cercare, cosa favorisce un esito positivo e cosa favorisce un esito negativo.
+2. filtra i candidati per segnalamento e per la coesistenza di tutti i sintomi
+   iniziali positivi (semantica AND), escludendo le voci non-diagnostiche
+   (`isTriageExcludedEntry`: farmaci, procedure, lab_test e capitoli `[EM]`);
+3. registra le negazioni come evidenza per il ranking, senza usarle per un
+   hard-prune del set iniziale;
+4. assegna un punteggio basato su presenza/assenza dei sintomi, distintivita e prior clinico euristico;
+5. converte i punteggi in probabilita relative;
+6. seleziona la domanda successiva con miglior capacita di separare i candidati;
+7. propone esami discriminanti, spiegando cosa cercare, cosa favorisce un esito positivo e cosa favorisce un esito negativo.
+
+Le risposte alle domande e gli esiti annotati degli esami aggiornano l'evidenza
+usata nel ranking ma non eliminano diagnosi dal set corrente. Sono strumenti di
+supporto documentale, non decisioni diagnostiche automatiche.
 
 ### Dati di supporto al triage
 
@@ -411,11 +476,15 @@ La UI oggi mostra:
 - `Cosa cercare`;
 - `Se POSITIVO`;
 - `Se NEGATIVO`;
-- azioni per applicare l'esito al triage corrente.
+- azioni per registrare l'esito nel triage corrente senza eliminare candidati.
 
 Obiettivo:
 
 - rendere leggibile il significato dell'esame e non solo il suo nome.
+
+L'esito selezionato e' un'annotazione documentale che modifica il ranking. Non
+sostituisce l'interpretazione veterinaria dell'esame e non conferma o esclude da
+solo una diagnosi.
 
 ## Test e verifiche raccomandate
 
@@ -484,6 +553,25 @@ npm run test:triage:invarianti
 
 Exit 0 se tutti gli invarianti passano. Soglie di guardia: profili disease con segnale >= 620 (attuale 634), gap-estrazione non-`[EM]` <= 60 (attuale 44).
 
+### Regressioni clinico-logiche, server e bibliografia
+
+```powershell
+npm run test:triage:regressioni-cliniche
+npm run test:ux:invarianti
+npm run test:e2e
+python -m unittest -v test_server_security.py
+python .\test_bibliografia_invarianti.py
+```
+
+La suite di regressione del triage copre parsing di sintomi/negazioni, semantica
+AND, assenza di hard-prune nelle interazioni e separazione della bibliografia dal
+testo clinico. I test Python verificano il confine loopback/API del server e gli
+invarianti di allowlist/stato/idempotenza della bibliografia.
+
+Sono verifiche automatiche locali: non dimostrano validita clinica, correttezza
+su ogni browser, funzionamento su dispositivo nativo o disponibilita in
+produzione.
+
 ### Audit campionario del 10%
 
 ```powershell
@@ -530,9 +618,11 @@ Documenti centrali:
 Uso consigliato:
 
 1. definire le fonti prioritarie in `BIBLIOGRAFIA_LINEE_GUIDA.md`;
-2. codificare il mapping nel manifest;
+2. codificare nel manifest soltanto gli ID esplicitamente approvati per ogni
+   fonte; lasciare `available-unmapped` una fonte senza mapping verificato;
 3. rigenerare il dataset con `aggiorna_db_con_fonti.py`;
-4. verificare rumore e copertura nel report di mapping;
+4. verificare allowlist, stato, idempotenza, rumore e copertura nel report di
+   mapping e con `test_bibliografia_invarianti.py`;
 5. testare la UI e il triage sul dataset aggiornato.
 
 ## Report e audit gia presenti

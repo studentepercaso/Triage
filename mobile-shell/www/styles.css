@@ -12,13 +12,16 @@
   --panel-solid: #ffffff;
   --border: rgba(31, 52, 53, 0.14);
   --text: #1a2e30;
-  --muted: #51706e;
-  --muted-2: #7a9694;
-  --accent: #0d8a78;
+  --muted: #3f625f;
+  --muted-2: #526e6b;
+  --accent: #087565;
   --accent-light: #10b89c;
-  --accent-2: #d47336;
-  --danger: #c44040;
-  --success: #1b9e5e;
+  --accent-2: #a84d20;
+  --danger: #a52f36;
+  --success: #147746;
+  --warning: #80530d;
+  --on-accent: #ffffff;
+  --on-danger: #ffffff;
   --shadow-sm: 0 2px 8px rgba(31, 52, 53, 0.06);
   --shadow: 0 12px 40px rgba(31, 52, 53, 0.10);
   --shadow-lg: 0 24px 60px rgba(31, 52, 53, 0.14);
@@ -51,6 +54,13 @@
     --text: #e4f0ee;
     --muted: #a3c0bd;
     --muted-2: #7a9f9b;
+    --accent: #35bda7;
+    --accent-2: #df8853;
+    --danger: #ff8c92;
+    --success: #69d69c;
+    --warning: #f1bd70;
+    --on-accent: #062d27;
+    --on-danger: #321014;
     --shadow-sm: 0 2px 8px rgba(0, 0, 0, 0.12);
     --shadow: 0 12px 40px rgba(0, 0, 0, 0.28);
     --shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.42);
@@ -159,7 +169,7 @@ a {
   border-radius: 11px;
   display: grid;
   place-items: center;
-  color: #fff;
+  color: var(--on-accent);
   background:
     radial-gradient(16px 16px at 22% 28%, rgba(255, 255, 255, 0.30), transparent 55%),
     linear-gradient(140deg, var(--accent), color-mix(in oklab, var(--accent) 50%, var(--accent-2)));
@@ -293,7 +303,7 @@ a {
 
 .btn--primary {
   border-color: transparent;
-  color: #fff;
+  color: var(--on-accent);
   background: linear-gradient(135deg, var(--accent), color-mix(in oklab, var(--accent) 55%, var(--accent-2)));
   box-shadow: 0 2px 10px color-mix(in oklab, var(--accent) 25%, transparent);
 }
@@ -462,15 +472,51 @@ a {
   max-width: 780px;
 }
 
+.triage-intro {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  gap: var(--sp-4);
+  margin-bottom: var(--sp-3);
+}
+
+.triage-intro__title {
+  margin: 0;
+  font-family: var(--font-display);
+  font-size: var(--fs-2xl);
+  line-height: 1.2;
+}
+
+.triage-intro__text {
+  margin: 3px 0 0;
+  color: var(--muted);
+  font-size: var(--fs-sm);
+}
+
+.triage-intro__scope {
+  max-width: 310px;
+  padding: 5px 9px;
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  color: var(--muted);
+  background: var(--panel-2);
+  font-size: var(--fs-2xs);
+  text-align: right;
+}
+
 /* ── Type chips ── */
 .type-chips {
   display: flex;
   gap: var(--sp-2);
   padding: 4px 0 12px;
   max-width: 780px;
+  overflow-x: auto;
+  overscroll-behavior-inline: contain;
+  scrollbar-width: thin;
 }
 
 .type-chip {
+  flex: none;
   border: 1px solid var(--border);
   border-radius: 999px;
   background: var(--panel);
@@ -482,6 +528,14 @@ a {
   transition: all var(--transition);
 }
 
+.type-chip:focus-visible,
+.emergency-chip:focus-visible,
+.chip:focus-visible,
+.searchbox__clear:focus-visible {
+  outline: 3px solid color-mix(in oklab, var(--accent) 55%, transparent);
+  outline-offset: 2px;
+}
+
 .type-chip:hover {
   border-color: color-mix(in oklab, var(--accent) 40%, var(--border));
   color: var(--text);
@@ -489,7 +543,7 @@ a {
 
 .type-chip--active {
   background: var(--accent);
-  color: #fff;
+  color: var(--on-accent);
   border-color: var(--accent);
 }
 
@@ -509,12 +563,59 @@ a {
   min-width: 100px;
 }
 
+.triage-active-patient {
+  margin-top: var(--sp-2);
+  padding: 7px 10px;
+  border: 1px solid var(--border);
+  border-radius: var(--radius-xs);
+  color: var(--muted);
+  background: color-mix(in oklab, var(--panel-2) 75%, transparent);
+  font-size: var(--fs-xs);
+}
+
 /* ── Emergency chips ── */
+.emergency-shortcuts {
+  margin-top: var(--sp-3);
+  padding: 10px 12px;
+  border: 1px solid color-mix(in oklab, var(--danger) 30%, var(--border));
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--danger) 5%, var(--panel));
+}
+
+.emergency-shortcuts__head {
+  display: flex;
+  align-items: baseline;
+  gap: var(--sp-2);
+  color: var(--danger);
+  font-size: var(--fs-xs);
+}
+
+.emergency-shortcuts__head span {
+  color: var(--muted);
+  font-weight: 400;
+}
+
 .emergency-chips {
   display: flex;
   gap: var(--sp-2);
   flex-wrap: wrap;
-  padding: 8px 0 4px;
+  padding: 8px 0 0;
+}
+
+.triage-red-flags {
+  margin-top: var(--sp-2);
+  border: 2px solid var(--danger);
+  border-radius: var(--radius-sm);
+  padding: 11px 13px;
+  color: var(--danger);
+  background: color-mix(in oklab, var(--danger) 10%, var(--panel-solid));
+  font-size: var(--fs-sm);
+  line-height: 1.45;
+  box-shadow: 0 3px 14px color-mix(in oklab, var(--danger) 13%, transparent);
+}
+
+.triage-red-flags[hidden] {
+  display: none;
 }
 
 .emergency-chip {
@@ -531,7 +632,7 @@ a {
 
 .emergency-chip:hover {
   background: var(--danger);
-  color: #fff;
+  color: var(--on-danger);
   border-color: var(--danger);
 }
 
@@ -595,6 +696,7 @@ a {
 
 .searchbox__input {
   width: 100%;
+  min-width: 0;
   border: none;
   background: transparent;
   color: var(--text);
@@ -819,6 +921,7 @@ a {
 .result {
   padding: 10px 16px;
   border-bottom: 1px solid color-mix(in oklab, var(--border) 60%, transparent);
+  border-inline-start: 3px solid transparent;
   cursor: pointer;
   transition: background var(--transition);
 }
@@ -829,6 +932,14 @@ a {
 
 .result--active {
   background: color-mix(in oklab, var(--accent) 10%, transparent);
+  border-inline-start-color: var(--accent);
+}
+
+.result[role="option"]:focus-visible {
+  position: relative;
+  z-index: 1;
+  outline: 3px solid color-mix(in oklab, var(--accent) 55%, transparent);
+  outline-offset: -3px;
 }
 
 .result--enter {
@@ -886,6 +997,7 @@ a {
 /* Detail panel */
 .panel-detail {
   overflow: hidden;
+  scroll-margin-top: calc(76px + var(--safe-top));
 }
 
 .panel-detail__header {
@@ -981,6 +1093,22 @@ a {
 .section__body ul+ol,
 .section__body ol+ul {
   margin-top: 8px;
+}
+
+.external-sources__notice {
+  color: var(--muted);
+  font-size: var(--fs-xs);
+}
+
+.external-sources a {
+  overflow-wrap: anywhere;
+  font-weight: 600;
+}
+
+.external-source__meta {
+  margin-top: 2px;
+  color: var(--muted);
+  font-size: var(--fs-2xs);
 }
 
 .section__body ul,
@@ -1410,8 +1538,8 @@ a {
 }
 
 .triage-patient-card__status[data-tone="warn"] {
-  color: #d79f52;
-  border-color: color-mix(in oklab, #d79f52 44%, var(--border));
+  color: var(--warning);
+  border-color: color-mix(in oklab, var(--warning) 44%, var(--border));
 }
 
 .triage-dashboard-card__title {
@@ -1452,8 +1580,8 @@ a {
 }
 
 .triage-dashboard-item--due {
-  border-color: color-mix(in oklab, #d79f52 45%, var(--border));
-  background: color-mix(in oklab, #d79f52 8%, transparent);
+  border-color: color-mix(in oklab, var(--warning) 45%, var(--border));
+  background: color-mix(in oklab, var(--warning) 8%, transparent);
 }
 
 .triage-dashboard-item__head {
@@ -1644,14 +1772,14 @@ a {
 }
 
 .triage-question__badBtn {
-  color: #cc7a2c;
-  border-color: color-mix(in oklab, #cc7a2c 40%, var(--border));
-  background: color-mix(in oklab, #cc7a2c 10%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in oklab, var(--warning) 40%, var(--border));
+  background: color-mix(in oklab, var(--warning) 10%, transparent);
 }
 
 .triage-question__badBtn:hover {
-  color: #e39a4f;
-  border-color: color-mix(in oklab, #e39a4f 45%, var(--border));
+  color: var(--warning);
+  border-color: color-mix(in oklab, var(--warning) 55%, var(--border));
 }
 
 /* Dashboard — compact */
@@ -2279,6 +2407,29 @@ a {
   line-height: 1.45;
 }
 
+.triage-feedback__legacy {
+  border: 1px solid var(--border);
+  border-radius: var(--radius-sm);
+  background: color-mix(in oklab, var(--panel-2) 60%, transparent);
+  padding: 10px;
+}
+
+.triage-feedback__legacy > summary {
+  cursor: pointer;
+  color: var(--text);
+  font-weight: 600;
+}
+
+.triage-feedback__legacyFields {
+  display: grid;
+  gap: var(--sp-2);
+  margin: 10px 0;
+}
+
+.triage-feedback__legacy .triage-feedback__flow {
+  margin-bottom: var(--sp-2);
+}
+
 .triage-feedback__actions {
   display: flex;
   justify-content: space-between;
@@ -2343,9 +2494,9 @@ a {
 }
 
 .triage-feedback__checkItem--warn {
-  color: #d79f52;
-  border-color: color-mix(in oklab, #d79f52 44%, var(--border));
-  background: color-mix(in oklab, #d79f52 8%, transparent);
+  color: var(--warning);
+  border-color: color-mix(in oklab, var(--warning) 44%, var(--border));
+  background: color-mix(in oklab, var(--warning) 8%, transparent);
 }
 
 .triage-feedback__field--hidden {
@@ -2367,8 +2518,8 @@ a {
 }
 
 .triage-feedback__status[data-tone="warn"] {
-  color: #d79f52;
-  border-color: color-mix(in oklab, #d79f52 45%, var(--border));
+  color: var(--warning);
+  border-color: color-mix(in oklab, var(--warning) 45%, var(--border));
 }
 
 #triageFbEntryName[readonly],
@@ -2587,6 +2738,22 @@ a {
 @media (max-width: 760px) {
   .container {
     width: min(1340px, calc(100% - 16px));
+  }
+
+  .triage-intro {
+    flex-direction: column;
+    gap: var(--sp-2);
+  }
+
+  .triage-intro__scope {
+    max-width: none;
+    text-align: left;
+  }
+
+  .emergency-shortcuts__head {
+    align-items: flex-start;
+    flex-direction: column;
+    gap: var(--sp-1);
   }
 
   .tab-nav__btn span {
@@ -2837,5 +3004,51 @@ a {
   .triage-dashboard-card__list {
     max-height: none;
     overflow: visible;
+  }
+}
+
+@media (max-width: 520px) {
+  .topbar__inner {
+    gap: var(--sp-2);
+  }
+
+  .brand__text {
+    display: none;
+  }
+
+  .brand__logo {
+    width: 34px;
+    height: 34px;
+  }
+
+  .tab-nav__btn {
+    padding-inline: 9px;
+  }
+
+  .topbar__actions {
+    gap: 0;
+  }
+
+  .searchbox__icon {
+    display: none;
+  }
+
+  .btn--search {
+    padding-inline: 12px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html:focus-within {
+    scroll-behavior: auto;
+  }
+
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
   }
 }

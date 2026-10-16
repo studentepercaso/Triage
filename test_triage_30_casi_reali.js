@@ -9,10 +9,6 @@ const ROOT = __dirname;
 const DEFAULT_DB = path.join(ROOT, "veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_farmaci_it_repair_full_linee_guida_web.json");
 const DEFAULT_CASES = path.join(ROOT, "triage_cases_30_reali_online.json");
 const DEFAULT_REPORT = path.join(ROOT, "REPORT_TEST_TRIAGE_30_CASI_REALI_LINEE_GUIDA_WEB.md");
-const MANUAL_SYMPTOM_FILTER_MAX_RATIO = 0.3;
-const MANUAL_SYMPTOM_FILTER_MIN_MATCHES = 3;
-const MANUAL_SYMPTOM_FILTER_MIN_TOKENS = 1;
-const MANUAL_SYMPTOM_FILTER_MAX_TOKENS = 20;
 const STRICT_MATCH_MODE = "top1";
 const DEFAULT_MATCH_MODE = "top10";
 
@@ -95,12 +91,19 @@ globalThis.__triageHarness = {
   hasSymptom,
   computeInteractiveWeightedScore,
   computeProbabilitiesFromScores,
+  scoreInteractiveEntries,
+  ensurePathologyProfiles,
   isGenericTriageToken,
   isMatchableSymptomToken,
   isActionableQuestionToken,
   parseClinicalSymptomInput,
   buildSymptomMatchTokens,
-  prettyToken
+  prettyToken,
+  filterInitialTriageCandidates,
+  filterByManualSymptomCandidates,
+  resolveManualSymptomCandidates,
+  recordInteractiveSymptomOutcome,
+  recordManualSymptomEvidence
 };
 `;
 
@@ -240,20 +243,6 @@ function expectedMatchRank(results, pathology, targetKeywords, opts = {}) {
   return 0;
 }
 
-function selectByManualSymptom(h, candidates, symptomRaw) {
-  const symptomNorm = h.normalizeSymptomText(symptomRaw);
-  if (!symptomNorm) return { candidates, applied: false };
-  const parsed = h.parseClinicalSymptomInput(symptomRaw);
-  const tokens = parsed.matchTokens ?? h.extractQueryTokens(symptomNorm);
-  const filtered = tokens.filter((token) => token.length >= MANUAL_SYMPTOM_FILTER_MIN_TOKENS && token.length <= MANUAL_SYMPTOM_FILTER_MAX_TOKENS);
-  if (!filtered.length) return { candidates, applied: false };
-  const yesMatches = candidates.filter((entry) => h.matchesInitialSymptom(entry, symptomNorm, filtered));
-  if (!yesMatches.length || yesMatches.length >= candidates.length) return { candidates, applied: false };
-  if (yesMatches.length < MANUAL_SYMPTOM_FILTER_MIN_MATCHES) return { candidates, applied: false };
-  if (yesMatches.length / candidates.length > MANUAL_SYMPTOM_FILTER_MAX_RATIO) return { candidates, applied: false };
-  return { candidates: yesMatches, applied: true };
-}
-
 function runCase(h, normalized, oneCase, matchMode = DEFAULT_MATCH_MODE) {
   const species = oneCase.species || "all";
   const age = oneCase.age || "all";
@@ -261,17 +250,21 @@ function runCase(h, normalized, oneCase, matchMode = DEFAULT_MATCH_MODE) {
   const firstSymptom = oneCase.first_symptom || "";
   const firstNorm = h.normalizeSymptomText(firstSymptom);
   const firstParsed = h.parseClinicalSymptomInput(firstSymptom);
-  const firstQueryTokens = (firstParsed.matchTokens ?? h.buildSymptomMatchTokens(firstNorm)).filter((x) => h.isMatchableSymptomToken(x)).slice(0, 14);
-  const firstTokens = firstQueryTokens.filter((x) => !h.isGenericTriageToken(x)).slice(0, 10);
+  const firstTokens = (firstParsed.presentMatchTokens ?? [])
+    .filter((x) => h.isMatchableSymptomToken(x))
+    .slice(0, 10);
+  const firstNegTokens = (firstParsed.negatedTokens ?? [])
+    .filter((x) => h.isMatchableSymptomToken(x))
+    .slice(0, 8);
 
   let candidates = normalized.filter(
     (entry) =>
       !h.isTriageExcludedEntry(entry) &&
       h.speciesMatch(entry, species) &&
       h.ageMatch(entry, age) &&
-      h.sexMatch(entry, sex) &&
-      h.matchesInitialSymptom(entry, firstNorm, firstQueryTokens)
+      h.sexMatch(entry, sex)
   );
+  if (firstTokens.length) candidates = h.filterInitialTriageCandidates(candidates, firstTokens);
 
   const initialCount = candidates.length;
   const trace = [];
@@ -286,34 +279,44 @@ function runCase(h, normalized, oneCase, matchMode = DEFAULT_MATCH_MODE) {
     firstSymptom,
     firstSymptomNorm: firstNorm,
     firstSymptomTokens: firstTokens,
+    durationBucket: firstParsed.duration ?? "unknown",
+    severityLevel: firstParsed.severity ?? "unknown",
+    sizeFilter: "all",
+    breedFilter: "",
     candidateIdxs: candidates.map((x) => x.idx),
-    asked: new Set(firstTokens),
+    asked: new Set([...firstTokens, ...firstNegTokens]),
     history: [],
     present: [],
     presentNorms: new Set(),
-    absent: [],
-    absentNorms: new Set(),
+    absent: firstNegTokens.map((token) => `non ${h.prettyToken(token)}`),
+    absentNorms: new Set(firstNegTokens),
+    tokenWeightByNorm: new Map(),
     currentQuestion: null,
     confidenceByIdx: new Map(),
     probabilityByIdx: new Map(),
+    logScoreByIdx: new Map(),
   };
+  const firstWeight = Math.max(0.65, Math.min(1.6, (firstParsed.severityFactor ?? 1) * (firstParsed.durationFactor ?? 1)));
   for (const token of firstTokens) {
-    h.state.interactive.presentNorms.add(token);
-    h.state.interactive.present.push(token);
+    h.state.interactive.tokenWeightByNorm.set(token, firstWeight);
+  }
+  for (const token of firstNegTokens) {
+    h.state.interactive.tokenWeightByNorm.set(token, Math.max(0.62, firstWeight * 0.9));
   }
 
-  const caseSignalTokens = new Set();
+  const casePresentTokens = new Set();
+  const caseAbsentTokens = new Set();
   for (const raw of [firstSymptom, ...(oneCase.additional_symptoms ?? [])]) {
     const parsed = h.parseClinicalSymptomInput(raw);
-    const norm = parsed.normalizedText;
-    if (!norm) continue;
-    for (const token of h.parseClinicalSymptomInput(raw).matchTokens ?? []) caseSignalTokens.add(token);
-    for (const token of parsed.negatedTokens ?? []) caseSignalTokens.add(token);
+    for (const token of parsed.presentMatchTokens ?? []) casePresentTokens.add(token);
+    for (const token of parsed.negatedTokens ?? []) caseAbsentTokens.add(token);
   }
 
   for (let step = 0; step < 8; step++) {
     if (candidates.length <= 1) break;
-    const question = h.pickNextQuestion(candidates, h.state.interactive.asked);
+    const roundScore = h.scoreInteractiveEntries(candidates);
+    h.state.interactive.probabilityByIdx = roundScore.probabilityByIdx;
+    const question = h.pickNextQuestion(candidates, h.state.interactive.asked, roundScore.probabilityByIdx);
     if (!question) break;
 
     const before = candidates.length;
@@ -322,18 +325,16 @@ function runCase(h, normalized, oneCase, matchMode = DEFAULT_MATCH_MODE) {
     const qIsGeneric = !h.isActionableQuestionToken(qNorm);
     if (qIsGeneric) genericQuestions.push(qLabel);
 
-    const yesMatches = candidates.filter((entry) => h.hasSymptom(entry, qNorm, { strict: true }));
+    const questionTokens = new Set([
+      qNorm,
+      h.normalizeSymptomText(qLabel),
+      ...h.buildSymptomMatchTokens(qLabel),
+    ]);
     let answer = "skip";
-    if (caseSignalTokens.has(qNorm) || caseSignalTokens.has(qLabel) || caseSignalTokens.has(qLabel.replace(/\s+/g, "_"))) {
-      if (yesMatches.length > 0) {
-        candidates = yesMatches;
-        answer = "yes";
-        h.state.interactive.presentNorms.add(qNorm);
-        h.state.interactive.present.push(qLabel);
-      }
-    }
+    if ([...questionTokens].some((token) => casePresentTokens.has(token))) answer = "yes";
+    else if ([...questionTokens].some((token) => caseAbsentTokens.has(token))) answer = "no";
 
-    h.state.interactive.asked.add(qNorm);
+    h.recordInteractiveSymptomOutcome(h.state.interactive, question, answer);
     const after = candidates.length;
     if (after > before) monotonic = false;
     trace.push({ label: qLabel, norm: qNorm, answer, before, after, generic: qIsGeneric });
@@ -341,33 +342,25 @@ function runCase(h, normalized, oneCase, matchMode = DEFAULT_MATCH_MODE) {
 
   for (const symptom of oneCase.additional_symptoms ?? []) {
     const before = candidates.length;
-    const selected = selectByManualSymptom(h, candidates, symptom);
-    if (selected.applied) {
-      candidates = selected.candidates;
-    }
-    const norm = h.normalizeSymptomText(symptom);
-    const manualTokens = (h.parseClinicalSymptomInput(symptom).matchTokens ?? [])
-      .filter((x) => !h.isGenericTriageToken(x))
-      .slice(0, 12);
-    for (const t of manualTokens) h.state.interactive.presentNorms.add(t);
-    if (selected.applied && candidates.length > before) monotonic = false;
+    const parsed = h.parseClinicalSymptomInput(symptom);
+    const positive = (parsed.presentMatchTokens ?? []).filter(h.isMatchableSymptomToken).slice(0, 12);
+    const negative = (parsed.negatedTokens ?? []).filter(h.isMatchableSymptomToken).slice(0, 8);
+    const selected = h.filterByManualSymptomCandidates(candidates, symptom, positive, negative);
+    candidates = h.resolveManualSymptomCandidates(candidates, selected, "yes");
+    const localWeight = Math.max(0.65, Math.min(1.6, (parsed.severityFactor ?? 1) * (parsed.durationFactor ?? 1)));
+    h.recordManualSymptomEvidence(h.state.interactive, parsed, "yes", localWeight);
+    h.state.interactive.candidateIdxs = candidates.map((entry) => entry.idx);
+    if (candidates.length > before) monotonic = false;
     if (candidates.length <= 1) break;
   }
 
   h.state.interactive.candidateIdxs = candidates.map((x) => x.idx);
 
-  const scored = candidates.map((entry) => ({ entry, raw: h.computeInteractiveWeightedScore(entry) }));
-  const probabilities = h.computeProbabilitiesFromScores(scored.map((x) => x.raw));
-  const top = scored
-    .map((item, idx) => ({
-      entry: item.entry,
-      probability: Number(probabilities[idx] ?? 0),
-    }))
-    .sort((a, b) => b.probability - a.probability || (a.entry?.name ?? "").localeCompare(b.entry?.name ?? ""))
-    .slice(0, 10);
+  const finalScore = h.scoreInteractiveEntries(candidates);
+  const top = finalScore.results.slice(0, 10);
 
-  const probabilitySum = Number(probabilities.reduce((acc, x) => acc + Number(x || 0), 0).toFixed(4));
-  const probabilityNormOk = Math.abs(probabilitySum - 100) <= 0.05 || probabilities.length === 0;
+  const probabilitySum = Number(finalScore.results.reduce((acc, item) => acc + Number(item.probability || 0), 0).toFixed(4));
+  const probabilityNormOk = Math.abs(probabilitySum - 100) <= 0.05 || finalScore.results.length === 0;
   const finalCount = candidates.length;
   const reduction = initialCount > 0 ? pct(initialCount - finalCount, initialCount) : 0;
   const expectedMatch = expectedMatchRank(top, oneCase.patologia_attesa, oneCase.target_keywords, {
@@ -482,6 +475,7 @@ function main() {
 
   const { normalized } = harness.normalizeEntries(db);
   harness.state.normalized = normalized;
+  harness.ensurePathologyProfiles();
   harness.state.entryByIdx = new Map(normalized.map((entry) => [entry.idx, entry]));
   harness.state.symptomN = normalized.length;
   harness.state.symptomDf = buildSymptomDf(normalized);

@@ -1,124 +1,100 @@
-# Cosa serve per mettere l’app online
+# Messa online: confine del server locale e percorso di produzione
 
-L’app oggi gira in **locale** (localhost). Per usarla da internet (“andare online”) servono questi elementi.
+L'applicazione corrente e' progettata per l'uso **locale**. `web/server.py` e' un
+server di sviluppo e supporto alla UI: non e' un backend di produzione e non va
+esposto direttamente su Internet o sulla rete locale.
 
-> ⚠️ **PREREQUISITO per il binding `0.0.0.0`**: il server **non ha autenticazione**. Prima di metterlo in ascolto su `0.0.0.0` (o comunque di esporlo fuori da localhost) è **obbligatorio** mettere davanti un reverse proxy (Nginx/Caddy) con controllo accessi (login, basic auth o allowlist IP). Senza, chiunque raggiunga la porta può leggere/scrivere dati clinici e scaricare i file del progetto.
->
-> ⚠️ **Il file server statico espone l’INTERA root del progetto**: il server serve tutta la directory passata con `--root` (di default la root del repo), quindi anche il **dataset sotto copyright (~23 MB)** e i file `triage_*_server.json` con **dati clinici** (pazienti, casi, feedback, chiusure). Sul reverse proxy va limitato l’accesso ai soli path necessari (`/web/`, `/api/`, i dataset richiesti dall’app) e bloccato tutto il resto.
+## Stato di sicurezza del server locale
 
----
+Il server applica ora un confine locale esplicito:
 
-## Lato software (modifiche già presenti)
+- accetta il bind solo su `localhost` o su un indirizzo IPv4 di loopback
+  (`127.0.0.0/8`);
+- rifiuta un bind non-loopback, incluso `0.0.0.0`;
+- serve soltanto gli asset necessari sotto `/web/` e il dataset attivo;
+- non espone la root del repository, directory, file nascosti, sorgenti,
+  backup, archivi o file JSON di persistenza;
+- valida `Host` come destinazione loopback e, quando `Origin` e' presente,
+  richiede la stessa origine loopback;
+- sulle API di scrittura accetta solo `application/json`, limita il corpo a
+  1 MiB e richiede un oggetto JSON valido;
+- limita `limit` e `offset` degli endpoint di lettura per evitare richieste
+  senza un limite operativo;
+- restituisce errori generici in caso di errore I/O, senza esporre dettagli del
+  filesystem.
 
-Modifiche applicate al codice per essere più pronti alla produzione:
+Avvio locale:
 
-| Modifica | Descrizione |
-|----------|-------------|
-| **Binding** | Il server accetta `--host` e `--port`. Per ascoltare da altri PC: `python web/server.py --host 0.0.0.0 --port 8000` (o variabili d’ambiente sotto) — **solo dopo** aver soddisfatto il prerequisito di autenticazione/reverse proxy (vedi avviso in cima). |
-| **Variabili d’ambiente** | Valori letti da env se presenti: `VETWEB_HOST`, `VETWEB_PORT`, `VETWEB_ROOT`, `VETWEB_FEEDBACK_FILE`, `VETWEB_PATIENTS_FILE`, `VETWEB_CASES_FILE`, `VETWEB_MAX_FEEDBACK`, `VETWEB_MAX_PATIENTS`, `VETWEB_MAX_CASES`. Esempio: `set VETWEB_HOST=0.0.0.0` (Windows) o `export VETWEB_HOST=0.0.0.0` (Linux) poi avviare il server senza argomenti. |
-| **Security headers** | Su ogni risposta (API e file statici): `X-Content-Type-Options: nosniff`, `X-Frame-Options: SAMEORIGIN`, `Referrer-Policy: strict-origin-when-cross-origin`. |
-
-Cosa **non** è incluso nel server Python:
-
-- **Autenticazione**: nessun login. **NON opzionale** se esponi il server fuori da localhost: è un prerequisito (vedi avviso in cima); va realizzata sul reverse proxy o aggiunta all’app.
-- **CSP**: non impostata dal server perché la UI usa script inline (una CSP restrittiva la romperebbe); va configurata sul **reverse proxy** (con `'unsafe-inline'` finché la UI non viene rivista), insieme a **HSTS**.
-- **CORS**: volutamente assente (same-origin); ok finché frontend e API sono sullo stesso dominio; se in futuro separi dominio frontend/backend andranno intestazioni CORS.
-- **Logging / audit**: solo log standard del server; nessun file di log applicativo.
-- **Rate limiting**: assente; da configurare sul reverse proxy se le API sono raggiungibili da internet.
-
----
-
-## 1. **Hosting (dove gira il server)**
-
-- **Ora**: il server Python (`web/server.py`) gira sul tuo PC; solo tu puoi aprire `http://localhost:8000/web/`.
-- **Online**: serve un **server sempre acceso** su internet. Possibili scelte:
-  - **VPS** (es. DigitalOcean, Hetzner, OVH): hai un server Linux dove installi Python e fai girare `server.py`.
-  - **PaaS** (es. Railway, Render, Fly.io): carichi il codice e loro eseguono il server; spesso hanno tier gratuito.
-  - **Server già tuo** (rete aziendale, NAS, ecc.): apri la porta e fai puntare un dominio (o IP) al server.
-
----
-
-## 2. **Backend: adattare il server per la produzione**
-
-- **Ora**: `ThreadingHTTPServer` + handler custom, adatto a sviluppo/test.
-- **Online** conviene:
-  - **WSGI** (es. Gunicorn) davanti all’app Python, oppure riscrivere le API con Flask/FastAPI e fare servire i file statici (cartella `web/`).
-  - **Binding**: in produzione il server deve ascoltare su `0.0.0.0` (non solo `localhost`) e sulla porta scelta (es. 8000 o 80/443 dietro un reverse proxy). **Solo dopo** aver messo in piedi il reverse proxy con autenticazione/controllo accessi (prerequisito, vedi avviso in cima); in alternativa, meglio tenere il bind su `localhost`/`127.0.0.1` e far esporre solo il proxy.
-
-Esempio avvio “produzione” con Gunicorn (se esponi il handler come app WSGI):
-
-```bash
-gunicorn -w 2 -b 0.0.0.0:8000 web.server:app
+```powershell
+.\start_web.ps1
 ```
 
-(Oppure mantenere `python web/server.py --host 0.0.0.0 --port 8000` se il codice supporta già `--host`.)
+URL previsto:
 
----
+- `http://localhost:8000/web/`
 
-## 3. **HTTPS (obbligatorio in produzione)**
+Un esempio esplicito equivalente e':
 
-- **Ora**: tutto su `http://localhost` (nessun certificato).
-- **Online**: i browser e le policy richiedono **HTTPS**.
-  - **Let’s Encrypt** (gratuito) + **Nginx** o **Caddy** come reverse proxy: il proxy gestisce SSL e inoltra le richieste al server Python sulla porta interna (es. 8000).
-  - Su PaaS (Railway, Render, ecc.) HTTPS è spesso già incluso.
+```powershell
+python .\web\server.py --host 127.0.0.1 --port 8000
+```
 
----
+Non usare `--host 0.0.0.0`: il server lo rifiuta intenzionalmente. Un reverse
+proxy non rende questo handler un backend di produzione e non e' un motivo per
+rimuovere il vincolo loopback.
 
-## 4. **Dati e persistenza**
+## Cosa il server locale non fornisce
 
-- **Ora**:  
-  - Database clinici: file JSON nella root del progetto (es. `dati_ottimizzati_v5_1.json`) serviti dal server.  
-  - Dati utente: `triage_patients_server.json`, `triage_cases_server.json`, `triage_feedback_server.json` scritti sul disco.
-- **Online**:
-  - **File JSON dei dataset**: vanno messi sul server (stessa directory o path configurato) così le richieste tipo `/dati_ottimizzati_v5_1.json` (o il path che usa oggi l’app) continuano a funzionare.
-  - **Persistence pazienti/casi/feedback**:  
-    - Va bene continuare con i file JSON **solo se** il server ha disco persistente e backup.  
-    - Per qualcosa di più robusto: migrare a un **database** (es. SQLite, PostgreSQL) e adattare `server.py` (o una versione Flask/FastAPI) a leggere/scrivere lì invece che sui JSON.
+Il server non include i requisiti necessari per trattare un servizio remoto:
 
----
+- autenticazione, autorizzazioni e gestione delle sessioni;
+- TLS/HTTPS e gestione dei certificati;
+- rate limiting, protezione anti-abuso e policy CORS di produzione;
+- audit applicativo e monitoraggio operativo;
+- database transazionale, cifratura, backup e procedure di ripristino;
+- gestione multi-istanza e concorrenza adatta a carichi reali;
+- governance dei dati clinici, consensi e controlli di accesso per ruolo.
 
-## 5. **Sicurezza e accesso (PREREQUISITO, non opzionale)**
+Gli header difensivi e i controlli di origine del server locale riducono la
+superficie durante lo sviluppo, ma non sostituiscono questi requisiti.
 
-- **Ora**: nessun login; chiunque può usare le API e i dati se arriva al server. Inoltre il file server statico serve **tutta la root del progetto**, inclusi il dataset sotto copyright (~23 MB) e i file `triage_*_server.json` con dati clinici.
-- **Online** (da fare **PRIMA** del binding `0.0.0.0`):
-  - **Autenticazione / controllo accessi**: obbligatoria prima di esporre il server. Minimo: basic auth o allowlist IP sul reverse proxy; meglio: login vero (sessioni, JWT, o “magic link”) per proteggere le API.
-  - **Limitare i path serviti**: sul reverse proxy esporre solo `/web/`, `/api/` e i dataset effettivamente usati dall’app; bloccare il resto della root (in particolare `triage_*_server.json`).
-  - **CSP / HSTS**: da configurare sul reverse proxy. Il server Python non imposta CSP perché la UI usa script inline: una CSP senza `'unsafe-inline'` la romperebbe.
-  - **CORS**: le API usano path relativi (`/api/...`), quindi finché frontend e backend sono sullo **stesso dominio** non serve configurare CORS. Se in futuro separi frontend (es. su altro dominio) e backend, andranno impostate le intestazioni CORS lato server.
-  - **Segreti**: niente API key o password nel frontend (JavaScript); eventuali chiavi solo lato server e in variabili d’ambiente.
+## Architettura necessaria per una versione online
 
----
+Per una pubblicazione remota serve un componente distinto, progettato e
+verificato per la produzione:
 
-## 6. **Configurazione e variabili d’ambiente**
+1. frontend statico pubblicato da un'origine controllata;
+2. API applicativa autenticata, con autorizzazioni per ruolo e validazione
+   server-side di tutti gli input;
+3. database persistente con backup, cifratura e migrazioni versionate;
+4. reverse proxy o piattaforma gestita per HTTPS, header di sicurezza, limiti e
+   logging;
+5. gestione separata di segreti e configurazione;
+6. revisione di privacy, licenze del dataset e trattamento dei dati clinici;
+7. test di sicurezza, carico, ripristino e deploy prima dell'apertura agli
+   utenti.
 
-- **Ora**: path dei file (feedback, pazienti, casi) e root sono passati da `start_web.ps1` / argomenti a `server.py`.
-- **Online**:  
-  - Stessi parametri (root, path dei JSON, porte) possono essere letti da **variabili d’ambiente** (es. `FEEDBACK_FILE`, `PATIENTS_FILE`, `ROOT`) per non hardcodare path e per differenziare sviluppo/produzione.
+La logica delle API locali puo' essere usata come riferimento funzionale, ma va
+portata in un backend adatto: non va resa raggiungibile modificando il bind di
+`web/server.py`.
 
----
+## Dati e file statici
 
-## 7. **Riepilogo: cosa manca per andare online**
+In locale il dataset attivo e' l'unico JSON clinico servito come asset. I file
+`triage_*_server.json` restano file di persistenza del server e non sono
+scaricabili come risorse statiche.
 
-| Cosa | Stato attuale | Da fare |
-|------|----------------|--------|
-| Hosting | Solo locale | Server/VPS o PaaS sempre raggiungibile da internet |
-| Binding | `localhost` | Ascoltare su `0.0.0.0` e porta esposta (o dietro proxy) |
-| HTTPS | Assente | Certificato (es. Let’s Encrypt) + reverse proxy o uso del HTTPS del PaaS |
-| File statici + API | Espone l’intera root del progetto | Limitare i path serviti sul reverse proxy (dataset copyright + `triage_*_server.json`) |
-| Persistenza | JSON su disco | Stesso schema OK; opzionale: migrare a DB |
-| Autenticazione | Nessuna | **PREREQUISITO** del binding `0.0.0.0`: login/controllo accesso sul reverse proxy prima di esporre |
-| CSP / HSTS | Assenti (CSP romperebbe gli script inline della UI) | Configurare sul reverse proxy |
-| Configurazione | Script/argomenti | Usare variabili d’ambiente in produzione |
+In una soluzione online occorre inoltre:
 
----
+- verificare i diritti di distribuzione del dataset e delle fonti;
+- separare asset pubblici, dati applicativi e dati clinici;
+- definire retention, esportazione, cancellazione e backup;
+- evitare dati personali o segreti nel bundle JavaScript.
 
-## 8. **Passi minimi per un “online” base**
+## Criterio di completamento per il deploy
 
-1. **Server** con Python 3 (VPS o PaaS).
-2. **Copiare** sul server: cartella `web/`, i file JSON dei dataset che usi, e `server.py` (e dipendenze, se le aggiungi).
-3. **Mettere davanti** Nginx/Caddy con HTTPS (Let’s Encrypt), **autenticazione/controllo accessi** (basic auth o allowlist IP come minimo), CSP/HSTS e **limitazione dei path serviti** (solo `/web/`, `/api/` e i dataset necessari), che inoltra a `localhost:8000`. **Prerequisito** dei passi successivi.
-4. **Avviare** il server Python in ascolto su `localhost` (default) dietro il proxy; usare `0.0.0.0` (es. `--host 0.0.0.0 --port 8000`) **solo se** il proxy con controllo accessi del punto 3 è già attivo e la porta 8000 non è raggiungibile direttamente da internet (firewall).
-5. **Dominio o IP**: puntare un nome (es. `app.ildominio.it`) o l’IP del server alla macchina.
-6. (Opzionale) **Backup** dei file JSON (o migrazione a DB) e login applicativo vero al posto della basic auth.
-
-Se mi dici se preferisci **VPS** (massimo controllo) o **PaaS** (meno gestione), posso suggerire i comandi/configurazioni passo passo per uno dei due.
+Il fatto che la UI funzioni su `localhost`, che i test automatici passino o che
+il bundle mobile venga generato non dimostra che il sistema sia pronto per la
+produzione. La pubblicazione puo' dirsi completata solo dopo verifica del nuovo
+backend, dell'infrastruttura, dei controlli di accesso e del percorso reale in
+ambiente di destinazione.

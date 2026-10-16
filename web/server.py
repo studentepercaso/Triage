@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 import argparse
+import ipaddress
 import json
 import os
 import re
@@ -9,10 +10,35 @@ from datetime import datetime, timedelta, timezone
 from functools import partial
 from http.server import SimpleHTTPRequestHandler, ThreadingHTTPServer
 from pathlib import Path
-from urllib.parse import parse_qs, urlparse
+from urllib.parse import parse_qs, unquote, urlparse
 
 
 MAX_BODY_BYTES = 1_000_000
+DEFAULT_PAGE_LIMIT = 200
+DUE_PAGE_LIMIT = 100
+MAX_PAGE_LIMIT = 20_000
+MAX_PAGE_OFFSET = 200_000
+
+ACTIVE_DATASET_FILENAME = (
+    "veterinary_database_tradotto_pulito_rimappato_aggiornato_v7_inline_"
+    "farmaci_it_repair_full_linee_guida_web.json"
+)
+
+# Il server viene avviato con la root del repository perche il dataset attivo e
+# un livello sopra ``web/``. Non delegare quindi a SimpleHTTPRequestHandler la
+# scelta dei file: solo la shell dell'app e quel dataset sono pubblici.
+ALLOWED_STATIC_FILES = frozenset(
+    {
+        "/web/index.html",
+        "/web/styles.css",
+        "/web/app.js",
+        "/web/app-config.js",
+        "/web/manifest.webmanifest",
+        "/web/sw.js",
+        "/web/icons/app-icon.svg",
+        f"/{ACTIVE_DATASET_FILENAME}",
+    }
+)
 
 
 def now_iso() -> str:
@@ -24,6 +50,34 @@ def clean_text(value, max_len=4000) -> str:
     if len(text) > max_len:
         text = text[:max_len]
     return text
+
+
+def require_loopback_host(host: str) -> str:
+    """Accetta solo localhost o IPv4 loopback, supportati dal server corrente."""
+    candidate = clean_text(host, 255)
+    address_text = candidate[1:-1] if candidate.startswith("[") and candidate.endswith("]") else candidate
+    if address_text.casefold() == "localhost":
+        return candidate
+    try:
+        address = ipaddress.ip_address(address_text)
+    except ValueError as exc:
+        raise ValueError(
+            "Host non consentito: usare localhost o un indirizzo IP di loopback."
+        ) from exc
+    if not isinstance(address, ipaddress.IPv4Address) or not address.is_loopback:
+        raise ValueError(
+            "Binding rifiutato: usare localhost o un indirizzo IPv4 di loopback."
+        )
+    return candidate
+
+
+def loopback_host_key(host: str) -> str:
+    """Forma canonica usata per confrontare Host e Origin."""
+    candidate = require_loopback_host(host)
+    address_text = candidate[1:-1] if candidate.startswith("[") and candidate.endswith("]") else candidate
+    if address_text.casefold() == "localhost":
+        return "localhost"
+    return ipaddress.ip_address(address_text).compressed
 
 
 # Pattern PII rimossi dai campi a testo libero (sostituiti con "[omesso]").
@@ -453,6 +507,7 @@ def sanitize_closure(payload):
 
     return {
         "closure_id": f"cl-{uuid.uuid4().hex[:12]}",
+        "case_id": case_id,
         "server_received_at": now_iso(),
         "month_bucket": month_bucket(payload.get("created_at") or ""),
         "consent": payload.get("consent") is True,
@@ -527,9 +582,134 @@ class VetWebHandler(SimpleHTTPRequestHandler):
             raise ValueError("Body troppo grande.")
         raw = self.rfile.read(content_len)
         try:
-            return json.loads(raw.decode("utf-8"))
-        except Exception as exc:
-            raise ValueError(f"JSON non valido: {exc}") from exc
+            payload = json.loads(raw.decode("utf-8"))
+        except (UnicodeDecodeError, json.JSONDecodeError) as exc:
+            raise ValueError("JSON non valido.") from exc
+        if not isinstance(payload, dict):
+            raise ValueError("Payload non valido: atteso oggetto JSON.")
+        return payload
+
+    def _send_internal_error(self, context: str, exc: Exception):
+        self.log_error("%s fallito (%s)", context, type(exc).__name__)
+        return self._send_json(500, {"error": "Errore interno del server."})
+
+    def _decoded_path(self, path: str) -> str:
+        try:
+            decoded = unquote(path, errors="strict")
+        except (UnicodeDecodeError, UnicodeEncodeError):
+            return ""
+        if not decoded or "\x00" in decoded or "\\" in decoded:
+            return ""
+        return decoded
+
+    def _static_target_is_safe(self, request_path: str) -> bool:
+        if request_path == "/web/":
+            relative = Path("web/index.html")
+        elif request_path in ALLOWED_STATIC_FILES:
+            relative = Path(request_path.lstrip("/"))
+        else:
+            return False
+
+        root = Path(self.directory).resolve()
+        target = (root / relative).resolve()
+        try:
+            target.relative_to(root)
+        except ValueError:
+            return False
+        return target.is_file()
+
+    def _redirect_to_web(self):
+        self.send_response(302)
+        self.send_header("Location", "/web/")
+        self.send_header("Content-Length", "0")
+        self.send_header("Cache-Control", "no-store")
+        self.end_headers()
+
+    def _serve_allowed_static(self, head_only: bool = False):
+        parsed = urlparse(self.path)
+        request_path = self._decoded_path(parsed.path)
+        if request_path in {"/", "/web"}:
+            return self._redirect_to_web()
+        if not self._static_target_is_safe(request_path):
+            return self.send_error(404, "Risorsa non trovata.")
+        if head_only:
+            return super().do_HEAD()
+        return super().do_GET()
+
+    def list_directory(self, path):
+        # Fail closed anche se in futuro un file index dovesse mancare.
+        self.send_error(404, "Directory listing non disponibile.")
+        return None
+
+    def _is_json_request(self) -> bool:
+        media_type = self.headers.get("Content-Type", "").split(";", 1)[0].strip().lower()
+        return media_type == "application/json"
+
+    def _post_body_is_too_large(self) -> bool:
+        raw_len = self.headers.get("Content-Length", "").strip()
+        return raw_len.isdigit() and int(raw_len) > MAX_BODY_BYTES
+
+    def _request_authority(self):
+        host_values = self.headers.get_all("Host") or []
+        if len(host_values) != 1:
+            raise ValueError("Header Host mancante o duplicato.")
+        authority = host_values[0].strip()
+        if not authority or any(ch.isspace() for ch in authority):
+            raise ValueError("Header Host non valido.")
+        if any(ch in authority for ch in "/\\?#@,"):
+            raise ValueError("Header Host non valido.")
+        parsed = urlparse(f"//{authority}")
+        if not parsed.hostname or parsed.path or parsed.params or parsed.query or parsed.fragment:
+            raise ValueError("Header Host non valido.")
+        try:
+            port = parsed.port
+        except ValueError as exc:
+            raise ValueError("Porta Host non valida.") from exc
+        return loopback_host_key(parsed.hostname), port or 80
+
+    def _enforce_loopback_host(self) -> bool:
+        try:
+            self._request_authority()
+        except ValueError:
+            self._send_json(421, {"error": "Host locale non valido."})
+            return False
+        return True
+
+    def _enforce_same_origin_if_present(self) -> bool:
+        origin_values = self.headers.get_all("Origin") or []
+        if not origin_values:
+            return True
+        if len(origin_values) != 1:
+            self._send_json(403, {"error": "Origin non consentita."})
+            return False
+        origin = origin_values[0].strip()
+        try:
+            if any(ch.isspace() for ch in origin) or "," in origin:
+                raise ValueError("Origin non valido.")
+            parsed = urlparse(origin)
+            if (
+                parsed.scheme.casefold() != "http"
+                or not parsed.hostname
+                or parsed.username is not None
+                or parsed.password is not None
+                or parsed.path not in {"", "/"}
+                or parsed.params
+                or parsed.query
+                or parsed.fragment
+            ):
+                raise ValueError("Origin non valido.")
+            try:
+                origin_port = parsed.port or 80
+            except ValueError as exc:
+                raise ValueError("Porta Origin non valida.") from exc
+            request_host, request_port = self._request_authority()
+            origin_host = loopback_host_key(parsed.hostname)
+            if (origin_host, origin_port) != (request_host, request_port):
+                raise ValueError("Origin non corrispondente.")
+        except ValueError:
+            self._send_json(403, {"error": "Origin non consentita."})
+            return False
+        return True
 
     def _is_feedback_api(self, path: str) -> bool:
         return path.rstrip("/") == "/api/triage-feedback"
@@ -547,11 +727,28 @@ class VetWebHandler(SimpleHTTPRequestHandler):
         return path.rstrip("/") == "/api/case-closures"
 
     def do_OPTIONS(self):
+        if not self._enforce_loopback_host():
+            return
+        parsed = urlparse(self.path)
+        if not any(
+            check(parsed.path)
+            for check in (
+                self._is_feedback_api,
+                self._is_patients_api,
+                self._is_cases_api,
+                self._is_closures_api,
+            )
+        ):
+            return self.send_error(404, "Endpoint non trovato.")
+        if not self._enforce_same_origin_if_present():
+            return
         self.send_response(204)
         self.send_header("Allow", "GET,POST,OPTIONS")
         self.end_headers()
 
     def do_GET(self):
+        if not self._enforce_loopback_host():
+            return
         parsed = urlparse(self.path)
         if self._is_closures_api(parsed.path):
             return self._handle_closures_get(parsed)
@@ -563,21 +760,37 @@ class VetWebHandler(SimpleHTTPRequestHandler):
             return self._handle_patients_get(parsed)
         if self._is_feedback_api(parsed.path):
             return self._handle_feedback_get(parsed)
-        return super().do_GET()
+        return self._serve_allowed_static()
+
+    def do_HEAD(self):
+        if not self._enforce_loopback_host():
+            return
+        return self._serve_allowed_static(head_only=True)
 
     def do_POST(self):
+        if not self._enforce_loopback_host():
+            return
         parsed = urlparse(self.path)
+        handler = None
         if self._is_feedback_api(parsed.path):
-            return self._handle_feedback_post()
-        if self._is_patients_api(parsed.path):
-            return self._handle_patients_post()
-        if self._is_cases_api(parsed.path):
-            return self._handle_cases_post()
-        if self._is_closures_api(parsed.path):
-            return self._handle_closures_post()
-        self.send_error(404, "Endpoint non trovato.")
+            handler = self._handle_feedback_post
+        elif self._is_patients_api(parsed.path):
+            handler = self._handle_patients_post
+        elif self._is_cases_api(parsed.path):
+            handler = self._handle_cases_post
+        elif self._is_closures_api(parsed.path):
+            handler = self._handle_closures_post
+        if handler is None:
+            return self.send_error(404, "Endpoint non trovato.")
+        if not self._enforce_same_origin_if_present():
+            return
+        if not self._is_json_request():
+            return self._send_json(415, {"error": "Content-Type richiesto: application/json."})
+        if self._post_body_is_too_large():
+            return self._send_json(413, {"error": "Body troppo grande."})
+        return handler()
 
-    def _parse_paging(self, parsed):
+    def _parse_paging(self, parsed, default_limit: int = DEFAULT_PAGE_LIMIT):
         query = parse_qs(parsed.query or "")
         try:
             limit = int(query.get("limit", ["0"])[0] or 0)
@@ -587,7 +800,10 @@ class VetWebHandler(SimpleHTTPRequestHandler):
             offset = int(query.get("offset", ["0"])[0] or 0)
         except Exception:
             offset = 0
-        return query, max(0, limit), max(0, offset)
+        safe_default = min(max(1, int(default_limit)), MAX_PAGE_LIMIT)
+        if limit <= 0:
+            limit = safe_default
+        return query, min(limit, MAX_PAGE_LIMIT), min(max(0, offset), MAX_PAGE_OFFSET)
 
     def _handle_feedback_get(self, parsed):
         if self.feedback_store is None:
@@ -640,7 +856,7 @@ class VetWebHandler(SimpleHTTPRequestHandler):
         except ValueError as exc:
             return self._send_json(400, {"error": str(exc)})
         except Exception as exc:
-            return self._send_json(500, {"error": f"Errore server: {exc}"})
+            return self._send_internal_error("Salvataggio feedback", exc)
 
     def _handle_patients_get(self, parsed):
         if self.patient_store is None:
@@ -670,7 +886,7 @@ class VetWebHandler(SimpleHTTPRequestHandler):
         except ValueError as exc:
             return self._send_json(400, {"error": str(exc)})
         except Exception as exc:
-            return self._send_json(500, {"error": f"Errore server: {exc}"})
+            return self._send_internal_error("Salvataggio paziente", exc)
 
     def _handle_cases_get(self, parsed):
         if self.case_store is None:
@@ -700,14 +916,19 @@ class VetWebHandler(SimpleHTTPRequestHandler):
     def _handle_cases_due_get(self, parsed):
         if self.case_store is None:
             return self._send_json(500, {"error": "Store casi non inizializzato."})
-        query, limit, _offset = self._parse_paging(parsed)
+        query, limit, _offset = self._parse_paging(parsed, default_limit=DUE_PAGE_LIMIT)
         pretty = (query.get("pretty", ["0"])[0] or "").lower() in {"1", "true", "yes"}
         patient_id = clean_text(query.get("patient_id", [""])[0], 80)
-        safe_limit = limit if limit > 0 else 100
-        items = self.case_store.list_due_items(patient_id=patient_id, limit=safe_limit)
+        items = self.case_store.list_due_items(patient_id=patient_id, limit=limit)
         return self._send_json(
             200,
-            {"items": items, "total": len(items), "patient_id": patient_id, "server_time": now_iso()},
+            {
+                "items": items,
+                "total": len(items),
+                "limit": limit,
+                "patient_id": patient_id,
+                "server_time": now_iso(),
+            },
             pretty=pretty,
         )
 
@@ -722,7 +943,7 @@ class VetWebHandler(SimpleHTTPRequestHandler):
         except ValueError as exc:
             return self._send_json(400, {"error": str(exc)})
         except Exception as exc:
-            return self._send_json(500, {"error": f"Errore server: {exc}"})
+            return self._send_internal_error("Salvataggio caso", exc)
 
     def _handle_closures_get(self, parsed):
         if self.closure_store is None:
@@ -753,7 +974,7 @@ class VetWebHandler(SimpleHTTPRequestHandler):
         except ValueError as exc:
             return self._send_json(400, {"error": str(exc)})
         except Exception as exc:
-            return self._send_json(500, {"error": f"Errore server: {exc}"})
+            return self._send_internal_error("Salvataggio chiusura", exc)
 
 
 class BoundedThreadingHTTPServer(ThreadingHTTPServer):
@@ -796,12 +1017,13 @@ def run_server(
     closures_file: Path,
     max_closures: int,
 ):
+    host = require_loopback_host(host)
     VetWebHandler.feedback_store = FeedbackStore(feedback_file, max_records=max_feedback)
     VetWebHandler.patient_store = PatientStore(patients_file, max_records=max_patients)
     VetWebHandler.case_store = CaseStore(cases_file, max_records=max_cases)
     VetWebHandler.closure_store = ClosureStore(closures_file, max_records=max_closures)
 
-    handler_factory = partial(VetWebHandler, directory=str(root))
+    handler_factory = partial(VetWebHandler, directory=str(root.resolve()))
     httpd = BoundedThreadingHTTPServer((host, port), handler_factory)
 
     print(f"[OK] Server web attivo su http://{host}:{port}/web/")
@@ -827,7 +1049,11 @@ def run_server(
 def main():
     parser = argparse.ArgumentParser(description="Server locale web + API feedback/pazienti/casi.")
     parser.add_argument("--root", default=os.environ.get("VETWEB_ROOT") or ".", help="Directory root da servire")
-    parser.add_argument("--host", default=os.environ.get("VETWEB_HOST") or "localhost", help="Host (0.0.0.0 per accettare connessioni esterne)")
+    parser.add_argument(
+        "--host",
+        default=os.environ.get("VETWEB_HOST") or "localhost",
+        help="Host locale (localhost o IPv4 loopback; altri binding rifiutati)",
+    )
     parser.add_argument("--port", type=int, default=int(os.environ.get("VETWEB_PORT") or "8000"), help="Porta")
     parser.add_argument("--feedback-file", default=os.environ.get("VETWEB_FEEDBACK_FILE") or "triage_feedback_server.json")
     parser.add_argument("--max-feedback", type=int, default=int(os.environ.get("VETWEB_MAX_FEEDBACK") or "5000"))
